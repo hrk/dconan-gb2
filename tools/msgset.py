@@ -2,7 +2,7 @@
 messages that parse cleanly and are mostly glyph codes."""
 from script2 import tokenize
 from chartab2 import char
-R = open('/home/claude/rom/conan2.gb', 'rb').read()
+R = open(__import__('os').environ.get('CONAN2_ROM', 'conan2.gb'), 'rb').read()
 def off(b, a): return b * 0x4000 + a - 0x4000
 # (bank of table, table addr, n entries, text bank) ; n=None -> read until first pointer target
 SEED_TABLES = [

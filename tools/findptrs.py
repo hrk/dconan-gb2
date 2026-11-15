@@ -1,6 +1,6 @@
 """For every FF-delimited message start in text banks, find 16-bit LE references anywhere in ROM; cluster into tables."""
 from script2 import tokenize
-R = open('/home/claude/rom/conan2.gb', 'rb').read()
+R = open(__import__('os').environ.get('CONAN2_ROM', 'conan2.gb'), 'rb').read()
 import collections
 TEXT_BANKS = (8, 9, 10, 11, 13, 14)
 starts = {}

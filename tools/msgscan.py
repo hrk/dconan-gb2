@@ -1,6 +1,6 @@
 """Enumerate all dialogue messages (FF-delimited, tokenizable) in text banks."""
 from script2 import tokenize
-R = open('/home/claude/rom/conan2.gb', 'rb').read()
+R = open(__import__('os').environ.get('CONAN2_ROM', 'conan2.gb'), 'rb').read()
 TEXT_BANKS = (8, 9, 10, 11, 13, 14)
 def scan():
     msgs = []

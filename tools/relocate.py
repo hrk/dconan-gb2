@@ -43,7 +43,7 @@ def runs_of(msgs):
             runs.append((b, [(a, l, t)]))
     return runs
 
-def build(orig, msgs, new_bytes=None, first_bank=0x10, nbanks=32):
+def build(orig, msgs, new_bytes=None, first_bank=0x10, nbanks=32, bank_end=0x8000):
     """orig: original ROM bytes; msgs: {(bank,addr): (len, toks)};
     new_bytes: {(bank,addr): bytes} replacement content (full message incl. prefix and FF), default = original."""
     from script2 import detokenize
@@ -56,31 +56,37 @@ def build(orig, msgs, new_bytes=None, first_bank=0x10, nbanks=32):
     R[FETCH_AT:FETCH_AT + 3] = bytes([0xC3, HOOK_AT & 0xFF, HOOK_AT >> 8])
     bank, pos = first_bank, 0x4000
     placed = {}
+    def put(data):
+        nonlocal bank, pos
+        o = bank * 0x4000 + pos - 0x4000
+        R[o:o + len(data)] = data
+        pos += len(data)
     for b, run in runs_of(msgs):
-        blobs = []
-        for a, l, t in run:
+        for idx, (a, l, t) in enumerate(run):
             data = (new_bytes or {}).get((b, a)) or bytes(orig[b * 0x4000 + a - 0x4000: b * 0x4000 + a - 0x4000 + l])
             assert data[-1] == 0xFF
-            blobs.append((a, l, t, data))
-        size = sum(len(d) for *_, d in blobs)
-        if size > 0x4000: raise ValueError('run too large for one bank: %02X:%04X %d' % (b, run[0][0], size))
-        if pos + size > 0x8000:
-            bank += 1; pos = 0x4000
-            if bank >= nbanks: raise ValueError('out of ROM space')
-        for a, l, t, data in blobs:
+            assert len(data) <= 0x4000 - 4, 'message too long for a bank %02X:%04X' % (b, a)
+            if pos + len(data) > bank_end - 4:
+                # does not fit: start a new bank. Inside a run, chain the previous copy to this one with a redirect
+                # placed right after the previous FF (for code that continues reading past an FF).
+                nb = bank + 1
+                if nb >= nbanks: raise ValueError('out of ROM space')
+                if idx > 0:
+                    assert pos + 4 <= bank_end
+                    put(bytes([REDIRECT, nb, 0x00, 0x40]))
+                bank, pos = nb, 0x4000
             p = prefix_len(t)
-            # the new copy must start with the same prefix the stub keeps
-            assert data[:p] == bytes(orig[b*0x4000 + a - 0x4000: b*0x4000 + a - 0x4000 + p]), 'prefix changed %02X:%04X' % (b, a)
-            o = bank * 0x4000 + pos - 0x4000
-            R[o:o + len(data)] = data
-            tgt = pos + p
-            stub = bytes(orig[b*0x4000 + a - 0x4000: b*0x4000 + a - 0x4000 + p]) + bytes([REDIRECT, bank, tgt & 0xFF, tgt >> 8])
             so = b * 0x4000 + a - 0x4000
+            assert data[:p] == bytes(orig[so:so + p]), 'prefix changed %02X:%04X' % (b, a)
+            tgt = pos + p
+            stub = bytes(orig[so:so + p]) + bytes([REDIRECT, bank, tgt & 0xFF, tgt >> 8])
             if len(stub) > l:   # too short to redirect (e.g. 'FE FF'): must stay unchanged in place
                 assert data == bytes(orig[so:so + l]), 'message %02X:%04X too short to redirect but changed' % (b, a)
             else:
                 R[so:so + len(stub)] = stub
             placed[(b, a)] = (bank, pos)
-            pos += len(data)
+            put(data)
+        # reserve room so a later split inside the next run always has space for its 4-byte redirect
+        if pos > bank_end - 4: bank, pos = bank + 1, 0x4000
     fix_header(R)
     return R, placed, (bank, pos)

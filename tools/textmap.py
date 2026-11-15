@@ -1,6 +1,6 @@
 """Map text-like regions per bank: runs of bytes that decode as kana/controls, split at FF."""
 from chartab2 import char
-R = open('/home/claude/rom/conan2.gb', 'rb').read()
+R = open(__import__('os').environ.get('CONAN2_ROM', 'conan2.gb'), 'rb').read()
 def score(seg):
     ok = 0
     for c in seg:

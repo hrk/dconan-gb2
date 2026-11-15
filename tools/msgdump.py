@@ -1,6 +1,6 @@
 import sys
 from chartab2 import char
-R = open('/home/claude/rom/conan2.gb', 'rb').read()
+R = open(__import__('os').environ.get('CONAN2_ROM', 'conan2.gb'), 'rb').read()
 def off(bank, a): return bank * 0x4000 + (a - 0x4000)
 TABLES = [('COM', 0x0B, 0x74C9), ('T0', 0x0A, 0x4000), ('T1', 0x0D, 0x4000), ('T2', 0x0E, 0x4000), ('T3', 0x0E, 0x6D85)]
 ARGS = {0xFB: 1, 0xFC: 1, 0xF9: 1, 0xF8: 1}
