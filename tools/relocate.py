@@ -16,6 +16,11 @@ HOOK = bytes.fromhex(
     '2A E0B7 2A E0B8 7E E0B9 18E5'  # redirect: bank, lo, hi; jr 0062
     '47 7D E0B8 7C E0B9 F08E EA0021 78 E1 C9')  # store ptr, restore bank, ret
 ORIG_FETCH = bytes.fromhex('E5F0B86FF0B967F0B7EA00212A47')
+# Code that sets only the text ADDRESS ($FFB8/9) to a hardcoded message, relying on the text bank still being 0B.
+# After a redirect $FFB7 holds a relocated bank, so these are replaced by CALL helper (helper also sets $FFB7).
+# (site, bank, addr): original bytes at site = 3E lo E0 B8 3E hi E0 B9 (8 bytes) -> CD helper + 5 x NOP.
+ADDR_ONLY_SITES = [(0x29E6, 0x0B, 0x580E),   # tutorial: continue with 0B:580E
+                   (0x2AAE, 0x0B, 0x5856)]   # tutorial: continue with 0B:5856
 
 def fix_header(R):
     c = 0
@@ -54,6 +59,16 @@ def build(orig, msgs, new_bytes=None, first_bank=0x10, nbanks=32, bank_end=0x800
     assert all(x == 0xFF for x in R[HOOK_AT:HOOK_AT + len(HOOK)]), 'hook area not free'
     R[HOOK_AT:HOOK_AT + len(HOOK)] = HOOK
     R[FETCH_AT:FETCH_AT + 3] = bytes([0xC3, HOOK_AT & 0xFF, HOOK_AT >> 8])
+    helper_at = HOOK_AT + len(HOOK)
+    for site, tbank, taddr in ADDR_ONLY_SITES:
+        lo, hi = taddr & 0xFF, taddr >> 8
+        orig_code = bytes([0x3E, lo, 0xE0, 0xB8, 0x3E, hi, 0xE0, 0xB9])
+        assert bytes(R[site:site + 8]) == orig_code, 'unexpected code at %04X' % site
+        helper = bytes([0x3E, tbank, 0xE0, 0xB7, 0x3E, lo, 0xE0, 0xB8, 0x3E, hi, 0xE0, 0xB9, 0xC9])
+        assert helper_at + len(helper) <= 0x100 and all(x == 0xFF for x in R[helper_at:helper_at + len(helper)])
+        R[helper_at:helper_at + len(helper)] = helper
+        R[site:site + 8] = bytes([0xCD, helper_at & 0xFF, helper_at >> 8, 0, 0, 0, 0, 0])
+        helper_at += len(helper)
     bank, pos = first_bank, 0x4000
     placed = {}
     def put(data):

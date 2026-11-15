@@ -11,7 +11,8 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - Base ROM: CRC32 `1DC5C31A`, SHA-1 `125db863bad5d48033d0bf94ed808b2b8d34ca2f` (build_patch2.py refuses any other ROM).
 - Free space (trailing FF/00 padding per bank, bytes): b0 0, b1 1668, b2 561, b3 4266, b4 162, b5 3652, b6 2910,
   b7 2164, b8 498, b9 220, b10 264, b11 109, b12 268, b13 2304, b14 1706, b15 1662 (~22 KB total).
-- Bank 0 free area: 0x0061-0x00FF (159 x FF after the interrupt vectors) -> used for the text redirect hook.
+- Bank 0 free area: 0x0061-0x00FF (159 x FF after the interrupt vectors): redirect hook 0x0061-0x008B, address-only
+  helpers 0x008C-0x00A5, rest free.
 
 ## Text: NOT compressed (unlike GB1)
 - Dialogue is stored as plain bytes, message = tokens up to FF. No 128-byte buffer: text is read straight from ROM
@@ -47,7 +48,10 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 ## Where messages come from (pointer sources)
 - 0x2D13: index < 0x80 -> common table 0B:74C9; index >= 0x80 -> per-case table from 0x2D42 by $C92B:
   0A:4000, 0D:4000, 0E:4000, 0E:6D85 (3 cases + hidden case).
-- Hardcoded: 0B:5754 (first dialogue, code 0x2808), 0B:568A (code 0x2718).
+- Hardcoded with bank: 0B:5754 (first dialogue, code 0x2808), 0B:568A (code 0x2718).
+- Hardcoded ADDRESS ONLY (bank assumed to still be 0B): 0B:580E (code 0x29E6) and 0B:5856 (code 0x2AAE), the tutorial.
+  Whole-ROM scan for `3E lo E0 B8 3E hi E0 B9`: the only others are 01:4921 (0x3A19, 0x3B73, bank 1 menu strings,
+  not relocated) and 01:3DD9 (0x3DB8, with bank). Bank 15 (0F:441E) sets bank 0F explicitly: strings from 0F:45B3.
 - Per-case tables in bank 0: 0x24B7 / 0x256A (bank, ptr) -> 0B:4000/4012, 0B:4945/4951, 0B:505E/506A (index $C945).
 - Accusation scenes: 0x20A4/0x20DA set bytecode ptr ($C941 bank, $C942/3), 0x212E message tables per case:
   0A:6B05, 0B:59A9, 09:5B16 (bytecode at 0A:6ACB, 0B:596F, 09:5AE5).
@@ -70,9 +74,15 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   Stress test with banks artificially limited to 6 KB (runs split everywhere): 0 differing screens.
 - Messages shorter than their stub (e.g. 'FE FF') stay in place and must not be translated (build asserts it).
 - ROM expanded to 512 KB (0x148=04), header + global checksum recomputed.
-- Identity test (all messages relocated, unchanged): original vs patched in lockstep from all 4 save states,
+- Identity test (all messages relocated, unchanged): original vs patched in lockstep from all save states,
   random-input seeds x 4000-6000 frames each: **0 differing screens**; redirects confirmed taken (hook counter).
 - Bug caught: prefix length counted the token tag (off by one); identity test could not see it (same bytes), marker test did.
+- BUG 2 (found by the user in playtest, draft 1): the tutorial sets only $FFB8/$FFB9 (to 580E / 5856) and keeps the current
+  $FFB7. After a redirect $FFB7 = relocated bank (0x13), so the game read 13:580E = accusation text mid-sentence.
+  Identity tests could not see it (the JP copy of 580E sits right after 57DF, so the wrong read looked identical).
+  Fix (relocate.ADDR_ONLY_SITES): the 8-byte `ld a/ldh` pair at each site -> CALL helper (sets $FFB7=0B + address) + 5 NOP;
+  original bytes verified before patching. Retrace: 13:55A2 -> 0B:580E (stub) -> 13:55A4. Lesson: tests with unchanged text
+  cannot detect wrong-bank reads when copies keep the original layout; trace the pointer instead (tools/trace_ptr.py).
 
 ## Translation pipeline (same shape as GB1)
 - `make_templates.py` -> translation/bNN.txt, one file per original text bank (b08 notebook, b09 accusation C, b0A case A
@@ -108,15 +118,17 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   TODO: full decoder + bit-exact encoder (portraits, title logo, signs).
 
 ## Tooling
-- PyBoy 2.x runs ROM and the user's save states (01 after title, 02 first dialogue, 03 tutorial in the notebook, 04 game start).
+- PyBoy 2.x runs ROM and the user's save states (01 after title, 02 first dialogue, 03 tutorial in the notebook, 04 game
+  start, tutorial.left/right = tutorial in JP / English ROM).
 - GB1 sm83.py / gbdis.py work unchanged on this ROM.
 - New: chartab2.py, script2.py, msgdump.py, msgset.py, check_overlap.py, relocate.py, translate2.py, fonttool2.py,
   make_templates.py, tl_tool.py, tl_b08/09/0A/0B/0D/0E.py, build_patch2.py, ips.py, dualPyBoy2.py, coverage_report2.py,
-  compare_run.py, count_redirects.py, autoplay2.py, jpdump.py, t_marker.py, t_font2.py, t_portraits.py, test_dual2.py.
+  compare_run.py, count_redirects.py, trace_ptr.py, autoplay2.py, jpdump.py, t_marker.py, t_font2.py, t_portraits.py,
+  test_dual2.py.
 
 ## Open items
 - Non-dialogue text (still JP, and GARBLED in the English ROM because the hiragana glyph slots now hold English letters):
-  title menu, password/config screens, notebook item list and header, culprit list, other menus.
-  Readers: 0x29A0/0x2A6E (bank 0 strings, e.g. title menu at 0x29FE), 0x3A37/0x3B9F (bank 1 strings).
+  title menu, password/config screens, notebook item list and header, culprit list, other menus, bank 15 strings (0F:45B3).
+  Readers: 0x29A0/0x2A6E (bank 0 strings, e.g. title menu at 0x29FE), 0x3A37/0x3B9F (bank 1 strings), 0F:441E.
 - Graphics codec + title logo + kana baked into graphics.
 - Accusation scenes not yet seen in emulation: need save states before each accusation (cases A, B, C, D).
