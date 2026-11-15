@@ -1,12 +1,19 @@
 # GB2 translation file: bank 08 - deduction notebook texts
-# Format: see translate2.py. Replace TODO with English lines; keep every {..} control code.
+# Generated from tools/tl_b08.py by tl_tool.py: edit here OR there, not both (re-running overwrites).
+# Format: see translate2.py.
 
 --- 08:6B50 ---  NOTE.000
 # JP | それと　ワザと　そとに
 # JP | きこえるような
 # JP | おおごえで
 # JP | はなしていたこと・・・
-TODO
+And she
+spoke so
+loudly on
+purpose that
+people
+outside
+could hear…
 
 --- 08:6B76 ---  NOTE.001
 # JP | そして　このだいほんに
@@ -16,7 +23,16 @@ TODO
 # JP | あわないしき・・・
 # JP | これは　なにを　しめす
 # JP | あんごうなんだろう・・・
-TODO
+And the
+strange
+notes left
+in this
+script, and
+the sums
+that don't
+add up… What
+code could
+this be…
 
 --- 08:6BBF ---  NOTE.002
 # JP | たかしさんと　けんかでも
@@ -25,7 +41,16 @@ TODO
 # JP | みるかぎりじゃ　ふたりは
 # JP | なかがよさそうだし・・・
 # JP | いったいどういうことだ？
-TODO
+Were they
+fighting
+with
+Takashi? But
+judging by
+this photo,
+they seem to
+get along…
+What does
+it mean?
 
 --- 08:6C08 ---  NOTE.003
 # JP | ・・・ん？
@@ -40,7 +65,23 @@ TODO
 # JP | しぜんだよな
 # JP | そんなふたりが
 # JP | なんで・・・
-TODO
+…Hm? This
+hat has
+Junko's
+initials on
+it. It's
+more
+natural to
+think it was
+a present
+from Takashi
+than
+something
+she had made
+herself. So
+why would a
+couple like
+that…
 
 --- 08:6C67 ---  NOTE.004
 # JP | ・・・まえのばん
@@ -48,7 +89,17 @@ TODO
 # JP | そとに　きこえるような
 # JP | こえで　たかしさんと
 # JP | はなしていたらしい
-TODO
+…The night
+before,
+Junko seems
+to have
+talked with
+Takashi
+loudly on
+purpose, so
+people
+outside
+could hear.
 
 --- 08:6C9D ---  NOTE.005
 # JP | だけど　しゃしんを
@@ -57,7 +108,15 @@ TODO
 # JP | ・・・てことは
 # JP | けんかしていたわけじゃ
 # JP | なさそうだな
-TODO
+But judging
+by the
+photo, the
+two got
+along well…
+So they
+don't seem
+to have been
+fighting.
 
 --- 08:6CDB ---  NOTE.006
 # JP | はんにんは
@@ -66,13 +125,25 @@ TODO
 # JP | どちらかを　ころすなんて
 # JP | ありえない
 # JP | ことなんだ・・・！
-TODO
+The culprit
+is someone
+else.
+There's no
+way either
+of these
+two would
+kill the
+other…!
 
 --- 08:6D0C ---  NOTE.007
 # JP | ふたりの　しあわせそうな
 # JP | すがたが　うつっている
 # JP | しゃしんか・・・
-TODO
+A photo of
+the two of
+them
+looking
+happy…
 
 --- 08:6D2E ---  NOTE.008
 # JP | ・・・それにしても
@@ -81,7 +152,14 @@ TODO
 # JP | ロミオとジュリエットを
 # JP | やったほうが
 # JP | よかったような・・・
-TODO
+…They really
+make a good
+couple…
+Maybe these
+two should
+have played
+Romeo and
+Juliet…
 
 --- 08:6D65 ---  NOTE.009
 # JP | ・・・さつじんげんばは
@@ -103,29 +181,70 @@ TODO
 # JP | つたえようと　して
 # JP | ダイイングメッセージを
 # JP | のこしてくれたんだ
-TODO
+…The murder
+scene is
+inside the
+hidden door.
+Junko
+probably
+opened the
+library's
+hidden door
+by accident
+while
+practicing
+her lines
+with the
+books. The
+culprit
+found out,
+threatened
+her and
+silenced
+her. So as
+not to drag
+Takashi into
+it, Junko
+left us a
+dying
+message to
+pass on the
+secret.
 
 --- 08:6E33 ---  NOTE.010
 # JP | このちまみれの
 # JP | ビニールシートと
-TODO
+This bloody
+plastic
+sheet and
 
 --- 08:6E44 ---  NOTE.011
 # JP | じげんしきの　ボーガンで
 # JP | さつじんの　トリックは
 # JP | わかった
-TODO
+the timed
+crossbow
+explain the
+murder
+trick.
 
 --- 08:6E62 ---  NOTE.012
 # JP | するとはんにんは・・・
-TODO
+Then the
+culprit is…
 
 --- 08:6E6E ---  NOTE.013
 # JP | ・・・まてよ
 # JP | ボウガンで　ころしたあと
 # JP | けんじゅうで
 # JP | うった・・・？
-TODO
+…Wait. He
+killed her
+with the
+crossbow,
+then shot
+her with a
+gun…?
 
 --- 08:6E91 ---  NOTE.014
 # JP | ・・・ん？
@@ -135,7 +254,16 @@ TODO
 # JP | おい　いったいはんにんは
 # JP | どんなきょうきを
 # JP | つかったんだよ？
-TODO
+…Hm? W-wait
+a minute. A
+crossbow
+and
+ammunition?
+Hey, what
+weapon did
+the culprit
+actually
+use?
 
 --- 08:6ED1 ---  NOTE.015
 # JP | そして
@@ -146,7 +274,19 @@ TODO
 # JP | いちばん　アシが
 # JP | つきやすいのは
 # JP | きょうきだってのによ
-TODO
+And he
+covered her
+with this
+plastic
+sheet and
+shot her
+with a gun…
+Ha! What an
+idiot. The
+weapon is
+the easiest
+thing to
+trace.
 
 --- 08:6F22 ---  NOTE.016
 # JP | ・・・まてよ？　ハハハッ
@@ -156,7 +296,20 @@ TODO
 # JP | だいいち　この
 # JP | ビニールシートの　ちの
 # JP | せつめいがつかないぜ
-TODO
+…Wait?
+Hahaha, what
+was I
+thinking…
+You can't
+kill
+someone with
+ammunition
+alone. And
+it doesn't
+explain the
+blood on
+this plastic
+sheet.
 
 --- 08:6F72 ---  NOTE.017
 # JP | ・・・そして　この
@@ -169,7 +322,23 @@ TODO
 # JP | はんにんは　じゅうの
 # JP | あつかいに　なれた
 # JP | ひとってことになるけど
-TODO
+…And he
+killed her
+with this
+gun… But
+wait a
+minute.
+Would the
+culprit do
+something
+so easy to
+trace? And
+that would
+mean the
+culprit is
+used to
+handling
+guns.
 
 --- 08:6FDB ---  NOTE.018
 # JP | ・・・どうかんがえても
@@ -179,18 +348,37 @@ TODO
 # JP | おろしてまで　くびを
 # JP | つるひつようが
 # JP | あったんだ？
-TODO
+…However I
+think about
+it, it's
+strange. Why
+did the
+chairman go
+to the
+trouble of
+taking down
+the
+chandelier
+to hang
+himself?
 
 --- 08:701C ---  NOTE.019
 # JP | このサーベルといい
-TODO
+This saber,
 
 --- 08:7026 ---  NOTE.020
 # JP | すいみんやくといい{PAGE}
 # JP | じさつするほうほうは
 # JP | いくらでも　あった
 # JP | はずなのに・・・
-TODO
+these
+sleeping
+pills…{PAGE}
+There were
+plenty of
+ways to
+kill
+himself…
 
 --- 08:704F ---  NOTE.021
 # JP | それに　このロープの
@@ -202,11 +390,25 @@ TODO
 # JP | とおしてある
 # JP | あまりに
 # JP | ふしぜんすぎるぜ・・・
-TODO
+And the
+unnatural
+way this
+rope is
+tied… First
+tied to the
+curtain
+rail, then
+run through
+the
+chandelier
+hook. Far
+too
+unnatural…
 
 --- 08:70A3 ---  NOTE.022
 # JP | まさか　これはたさつか？
-TODO
+Could this
+be murder?
 
 --- 08:70B0 ---  NOTE.023
 # JP | かべのサーベルか
@@ -214,7 +416,16 @@ TODO
 # JP | どちらにしても
 # JP | かいちょうは　なぜ
 # JP | じさつしたんだ・・・？
-TODO
+The saber on
+the wall, or
+these
+sleeping
+pills…
+Either way,
+why did the
+chairman
+kill
+himself…?
 
 --- 08:70E1 ---  NOTE.024
 # JP | まてよ・・・！　ゆうべ
@@ -227,7 +438,21 @@ TODO
 # JP | どうとか・・・
 # JP | そのことと　かんけいが
 # JP | あるのか・・・？
-TODO
+Wait…! Last
+night, when
+we were
+hanging
+around here,
+Dr. Nakao
+was really
+angry…
+Something
+about Ms.
+Hikari and
+the
+chairman… Is
+it connected
+to that…?
 
 --- 08:7145 ---  NOTE.025
 # JP | まてよ・・・！
@@ -243,7 +468,22 @@ TODO
 # JP | なのか！？・・・　でも
 # JP | なんだか
 # JP | ひっかかるんだよな・・・
-TODO
+Wait…! What
+does that
+receiver
+off the hook
+mean…? If it
+had been
+left off,
+anyone would
+have
+noticed… I
+see! Someone
+was in this
+room?! …But
+something
+still bugs
+me…
 
 --- 08:71CA ---  NOTE.026
 # JP | ・・・ゆうべ
@@ -254,30 +494,61 @@ TODO
 # JP | おれたちが　あそこを
 # JP | ウロウロしてたとき
 # JP | ひどくおこってたし・・・
-TODO
+…Didn't Dr.
+Nakao say
+something
+last night?
+Something
+about Ms.
+Hikari and
+the
+chairman…
+And he was
+really angry
+when we
+were hanging
+around
+there…
 
 --- 08:7222 ---  NOTE.027
 # JP | そのちょくごの
 # JP | かいちょうのじさつ・・・
-TODO
+And right
+after that,
+the
+chairman's
+suicide…
 
 --- 08:7237 ---  NOTE.028
 # JP | そしてかべの
 # JP | サーベル・・・　ホントに
 # JP | ひとを
 # JP | ころせそうだけど・・・？
-TODO
+And the
+saber on the
+wall… It
+really looks
+like it
+could kill
+someone…?
 
 --- 08:725C ---  NOTE.029
 # JP | かいちょうが
 # JP | じさつした・・・
-TODO
+The chairman
+killed
+himself…
 
 --- 08:726C ---  NOTE.030
 # JP | そして　ほんとうに
 # JP | ひとを　ころせそうな
 # JP | このサーベル・・・
-TODO
+And this
+saber, which
+really
+looks like
+it could
+kill…
 
 --- 08:728B ---  NOTE.031
 # JP | だけど　この
@@ -288,7 +559,19 @@ TODO
 # JP | まさか　すいみんやくを
 # JP | だれかにのまされたって
 # JP | いうのか・・・？
-TODO
+But what
+about these
+sleeping
+pills? The
+chairman
+died by
+hanging… You
+don't mean
+someone
+made him
+take
+sleeping
+pills…?
 
 --- 08:72DF ---  NOTE.032
 # JP | そして　このへやに
@@ -301,7 +584,23 @@ TODO
 # JP | もうすこし　かんがえの
 # JP | ほうこうせいを　きめて
 # JP | みようぜ・・・
-TODO
+And all the
+traces left
+in this
+room… The
+sleeping
+pills, the
+receiver off
+the hook…
+Everything
+starts to
+look
+suspicious.
+Let's decide
+on a
+direction
+for my
+thinking…
 
 --- 08:7343 ---  NOTE.033
 # JP | ・・・なにか　だいじな
@@ -309,7 +608,14 @@ TODO
 # JP | そもそも　オレは
 # JP | なにに　ついて
 # JP | かんがえてたんだっけ？
-TODO
+…Am I
+forgetting
+something
+important?
+What was I
+thinking
+about in the
+first place?
 
 --- 08:7378 ---  NOTE.034
 # JP | ・・・あの
@@ -317,23 +623,35 @@ TODO
 # JP | しめす
 # JP | はいざらの
 # JP | メッセージ・・・
-TODO
+…The ashtray
+message
+pointing to
+where the
+safe is…
 
 --- 08:739A ---  NOTE.035
 # JP | ・・・このかやく
-TODO
+…This
+gunpowder
 
 --- 08:73A3 ---  NOTE.036
 # JP | ・・・この　じゅうじの
 # JP | あんごうメモは・・・？
-TODO
+…And this
+coded note
+with
+crosses…?
 
 --- 08:73BB ---  NOTE.037
 # JP | ・・・ほうせき？
 # JP | これは　なにを
 # JP | しめしているって
 # JP | いうんだ？
-TODO
+…Jewels?
+What are
+they
+supposed to
+point to?
 
 --- 08:73DB ---  NOTE.038
 # JP | そして　れっしゃの
@@ -343,21 +661,40 @@ TODO
 # JP | ・・・てことは　そいつを
 # JP | りようした　トリックも
 # JP | かのうってコトかな？
-TODO
+And the
+train's
+blueprints.
+With these,
+I could
+learn
+everything
+about this
+train… So a
+trick using
+that would
+be possible
+too?
 
 --- 08:742E ---  NOTE.039
 # JP | それに　オレにはほかに
 # JP | かんがえることが
 # JP | あったようなきが
 # JP | するけど・・・
-TODO
+But I feel
+like I had
+something
+else to
+think about…
 
 --- 08:7454 ---  NOTE.040
 # JP | それに
 # JP | このほうせき・・・
 # JP | いったいなにを
 # JP | しめしているんだ？
-TODO
+And these
+jewels… What
+do they
+point to?
 
 --- 08:7474 ---  NOTE.041
 # JP | ちょっとまてよ
@@ -365,7 +702,13 @@ TODO
 # JP | なにを　かんがえてるのか
 # JP | わからなく
 # JP | なってきたぜ？
-TODO
+Wait a
+minute… I'm
+starting to
+lose track
+of what I'm
+thinking
+about.
 
 --- 08:749F ---  NOTE.042
 # JP | ・・・かんがえの
@@ -373,7 +716,14 @@ TODO
 # JP | ズレてきてないか？
 # JP | もういちど
 # JP | かんがえなおそうぜ
-TODO
+…Isn't my
+line of
+thinking
+drifting off
+somewhere?
+Let's think
+it over
+again.
 
 --- 08:74CE ---  NOTE.043
 # JP | あのいしょは　いくつか
@@ -396,7 +746,40 @@ TODO
 # JP | ぶきのみつゆを　していた
 # JP | のは　まちがいなく
 # JP | なかおせんせいだ
-TODO
+The suicide
+note has a
+few odd
+points.
+First, if
+his wife
+killed
+herself over
+her
+relationship
+with Mr.
+Saeki, as
+Dr. Nakao
+says, the
+content of
+the note is
+a little
+strange.{PAGE}
+But… if,
+say, his
+wife had
+been
+smuggling
+guns, the
+note's
+content
+would fit
+perfectly.{PAGE}
+But the one
+actually
+smuggling
+weapons was
+definitely
+Dr. Nakao.
 
 --- 08:7592 ---  NOTE.044
 # JP | もう1つ　おかしなてんは
@@ -407,7 +790,24 @@ TODO
 # JP | だいじな　いしょを
 # JP | ワープロで　かいたり
 # JP | するだろうか？
-TODO
+Another odd
+point is
+that the
+note was
+written on a
+word
+processor.
+Would
+someone who
+carries an
+expensive
+fountain
+pen write an
+important
+suicide
+note on a
+word
+processor?
 
 --- 08:75EB ---  NOTE.045
 # JP | それから　いしょの
@@ -422,7 +822,26 @@ TODO
 # JP | のだとしたら・・・？！
 # JP | でも　まだ
 # JP | そのしょうこがない
-TODO
+And it
+bothers me
+that the
+space under
+the last
+line of the
+note was
+unnaturally
+narrow…{PAGE}
+I see! What
+if someone
+cut it off
+to hide
+something
+written at
+the end of
+this note…?!
+But there's
+no proof
+yet.
 
 --- 08:766F ---  NOTE.046
 # JP | ・・・いしょのあった
@@ -433,7 +852,15 @@ TODO
 # JP | おくさんのカバンのなかに
 # JP | いれたってことに
 # JP | なるけど・・・
-TODO
+…The note
+was in his
+wife's bag.
+If it wasn't
+suicide,
+someone
+else must
+have put it
+in her bag…
 
 --- 08:76C0 ---  NOTE.047
 # JP | ・・・おくさんが
@@ -443,20 +870,42 @@ TODO
 # JP | バーからでたときに
 # JP | つかったハンカチは
 # JP | べつのものだということか
-TODO
+…The
+handkerchief
+she had
+shows no
+sign of use…
+So the
+handkerchief
+she used
+when she
+left the bar
+was a
+different
+one.
 
 --- 08:770C ---  NOTE.048
 # JP | ・・・だけど　オレには
 # JP | まだ　きに　なっていた
 # JP | ことがあったハズだ・・・
-TODO
+…But there
+was
+something
+else
+bothering
+me…
 
 --- 08:7731 ---  NOTE.049
 # JP | ・・・でも　この
 # JP | だんかいで　ちゅうもく
 # JP | するのはやっぱり
 # JP | いしょのことかな・・・
-TODO
+…But at this
+stage, the
+thing to
+focus on is
+the suicide
+note…
 
 --- 08:775B ---  NOTE.050
 # JP | ・・・てことは
@@ -464,14 +913,25 @@ TODO
 # JP | みつければ　なにか
 # JP | わかるかも
 # JP | しれないぜ・・・
-TODO
+…So if I
+find that
+other
+handker-
+chief, I
+might learn
+something…
 
 --- 08:7787 ---  NOTE.051
 # JP | ・・・まてよ？　それに
 # JP | いしょの　ないようで
 # JP | もう1つ　おかしなてんが
 # JP | あったはずだけど・・・
-TODO
+…Wait? There
+was another
+odd point
+in the
+content of
+the note…
 
 --- 08:77B7 ---  NOTE.052
 # JP | ・・・このイニシャルは
@@ -480,7 +940,15 @@ TODO
 # JP | よけいに　いしょの
 # JP | バランスが
 # JP | きになるな・・・
-TODO
+…These
+initials
+look
+natural.
+That makes
+the layout
+of the note
+bother me
+even more…
 
 --- 08:77F1 ---  NOTE.053
 # JP | いしょのじたい・・・
@@ -491,7 +959,23 @@ TODO
 # JP | ハンカチ・・・　ダメだ！
 # JP | もうすこし　かんがえの
 # JP | ほうこうをきめてみようぜ
-TODO
+The note's
+lettering…
+and where
+it was
+found… and
+the
+handkerchief
+with
+initials
+that seems
+to be hers…
+No good!
+Let's decide
+on a
+direction
+for my
+thinking.
 
 --- 08:784B ---  NOTE.054
 # JP | ・・・まさか　いしょの
@@ -503,7 +987,17 @@ TODO
 # JP | このハンカチが
 # JP | どういうことを
 # JP | しめすんだ？
-TODO
+…Surely she
+didn't hide
+the note in
+her bag
+because its
+layout
+looked bad…?
+And what
+does this
+handkerchief
+mean?
 
 --- 08:78A3 ---  NOTE.055
 # JP | なかおせんせいは　バーに
@@ -519,7 +1013,29 @@ TODO
 # JP | はずの　ポーラスターに
 # JP | いれる　パールオニオンが
 # JP | はいっていた
-TODO
+While in the
+bar, Dr.
+Nakao kept
+drinking a
+cocktail
+called a
+Southern
+Cross, with
+an olive.
+Yet when his
+wife died,
+her glass
+was empty,
+and the
+doctor's
+glass had a
+pearl onion,
+which goes
+in the Polar
+Star his
+wife should
+have been
+drinking.
 
 --- 08:7939 ---  NOTE.056
 # JP | あゆみは　おくさんが
@@ -538,7 +1054,30 @@ TODO
 # JP | せんせいの　グラスを
 # JP | のみすぎだといって　1ど
 # JP | とりあげてる
-TODO
+Ayumi says
+that while
+the wife
+was in the
+restroom,
+Dr. Nakao
+once took
+her glass by
+mistake.
+But
+afterwards
+she noticed
+the mistake
+and took her
+own glass
+back.{PAGE}
+Before that,
+she had once
+taken the
+doctor's
+glass away,
+saying he
+was drinking
+too much.
 
 --- 08:79D8 ---  NOTE.057
 # JP | それに　げんばには
@@ -549,7 +1088,19 @@ TODO
 # JP | このグラスは　さいしょ
 # JP | バーにいた　さえきさんが
 # JP | おいていったものでは？
-TODO
+And at the
+scene, one
+empty glass
+was left
+whose owner
+is unknown…
+I see! Maybe
+this glass
+was left by
+Mr. Saeki,
+who was in
+the bar at
+first?
 
 --- 08:7A34 ---  NOTE.058
 # JP | ・・・オッチャンのグラス
@@ -557,7 +1108,14 @@ TODO
 # JP | デザインだ
 # JP | これは　なにかいとてきに
 # JP | きめられたことなのか？
-TODO
+…Except for
+Uncle's, the
+glasses all
+have the
+same design.
+Was that
+decided on
+purpose?
 
 --- 08:7A6D ---  NOTE.059
 # JP | ・・・なかおせんせいが
@@ -566,21 +1124,41 @@ TODO
 # JP | カウンターにうつった
 # JP | ・・・なにか　いみが
 # JP | あったのか・・・？
-TODO
+…After Dr.
+Nakao moved
+to the
+counter, his
+wife moved
+there too…
+Did that
+mean
+something…?
 
 --- 08:7AAD ---  NOTE.060
 # JP | ・・・まてよ　せんせいが
 # JP | あのときなにを　したか
 # JP | かんがえてみたほうが
 # JP | いいんじゃないのか？
-TODO
+…Wait.
+Shouldn't I
+think about
+what the
+doctor did
+at that
+moment?
 
 --- 08:7ADC ---  NOTE.061
 # JP | ・・・まてよ　そのあと
 # JP | ふたりはなにをしたんだ？
 # JP | そこをかんがえて
 # JP | みないか？
-TODO
+…Wait. What
+did those
+two do
+after that?
+Shouldn't I
+think about
+that?
 
 --- 08:7B04 ---  NOTE.062
 # JP | ・・・これじゃダメだ！
@@ -589,7 +1167,15 @@ TODO
 # JP | わからない　つまり
 # JP | それが　じけんをとく
 # JP | カギなんだ・・・！
-TODO
+…This won't
+do! I don't
+know what
+the two key
+people did.
+That's the
+key to
+solving the
+case…!
 
 --- 08:7B42 ---  NOTE.063
 # JP | ・・・だとすると　それが
@@ -597,7 +1183,11 @@ TODO
 # JP | だれだ・・・？　それが
 # JP | わかると
 # JP | いいんだけどな・・・
-TODO
+…Then who
+could have
+done it…?
+If only I
+knew…
 
 --- 08:7B71 ---  NOTE.064
 # JP | ・・・てことは
@@ -606,7 +1196,14 @@ TODO
 # JP | まてよ？
 # JP | そんなコト　だれにきけば
 # JP | いいってんだ？
-TODO
+…So if I
+knew what
+that meant…
+But wait?
+Who am I
+supposed to
+ask about
+that?
 
 --- 08:7BA9 ---  NOTE.065
 # JP | まてよ？　たしか
@@ -617,7 +1214,19 @@ TODO
 # JP | おなじカウンターへ
 # JP | ついたふたり・・・なにか
 # JP | かんけいがあるのか？
-TODO
+Wait? At
+that time,
+only
+Uncle's
+glass was
+different.
+And the two
+who sat at
+the same
+counter as
+Uncle… Is
+there some
+connection?
 
 --- 08:7BFB ---  NOTE.066
 # JP | ・・・すこしおちつこうぜ
@@ -626,29 +1235,36 @@ TODO
 # JP | なにがあったかを
 # JP | かんがえるほうが
 # JP | さきだよな
-TODO
-
---- 08:7C38 ---  (continuation)
-# JP | け4け4ほ4べ4べ4べ424まだ、じょうほうが
-# JP | たりないな
-TODO
+…Let's calm
+down. For
+now, what
+happened to
+those two
+matters
+more than
+everything
+around
+them.
 
 --- 08:7C56 ---  NOTE2.000
 # JP | もうすこし　しょうこを
 # JP | あつめてみよう
-TODO
+Let's gather
+a little
+more
+evidence.
 
 --- 08:7C6A ---  NOTE2.001 NOTE2.002 NOTE2.003
 # JP | よし、すこし
 # JP | かんがえてみるか
-TODO
+Right, let's
+think it
+over a bit.
 
 --- 08:7C7A ---  NOTE2.004
 # JP | かくにんするのか
 # JP | 　OK
 # JP | 　やめておく{F7}
-TODO
-
---- 08:7C8F ---  (continuation)
-# JP | Z4○4ェ4モ4セ4
-TODO
+Confirm?
+ OK
+ Cancel{F7}

@@ -1,10 +1,14 @@
 # GB2 translation file: bank 0A - case table 0A:4000 + accusation scene 0A:6B05
-# Format: see translate2.py. Replace TODO with English lines; keep every {..} control code.
+# Generated from tools/tl_b0A.py by tl_tool.py: edit here OR there, not both (re-running overwrites).
+# Format: see translate2.py.
 
 --- 0A:40B6 ---  CASE_A.000
 # JP | {FB 1D}どうしたのですか？
 # JP | さあ　しめいしてください{F9 01 00 01}
-TODO
+{FB 1D}What's the
+matter? Go
+on, name
+the culprit.{F9 01 00 01}
 
 --- 0A:40D3 ---  CASE_A.001
 # JP | {FB 19}みなさん、はじめまして
@@ -12,82 +16,145 @@ TODO
 # JP | ひかり　きょうこです
 # JP | こんなすばらしいツアーに
 # JP | さんかできて　うれしいわ{F9 01 00 10}{F9 02}
-TODO
+{FB 19}Hello,
+everyone.
+I'm the
+actress
+Kyoko
+Hikari. I'm
+so glad I
+could join
+such a
+wonderful
+tour.{F9 01 00 10}{F9 02}
 
 --- 0A:4112 ---  CASE_A.002
 # JP | {FB 1C}はじめまして
 # JP | こだま　みちるです
 # JP | ひかりさんの
 # JP | マネージャーをしてます{F9 01 01 01}{F9 02}
-TODO
+{FB 1C}Nice to meet
+you. I'm
+Michiru
+Kodama, Ms.
+Hikari's
+manager.{F9 01 01 01}{F9 02}
 
 --- 0A:413E ---  CASE_A.003
 # JP | {FB 14}はじめまして
 # JP | のがみ　たかしといいます
 # JP | じゅんこの　だいがくの
 # JP | せんぱいです{F9 01 01 04}{F9 02}
-TODO
+{FB 14}Nice to meet
+you. I'm
+Takashi
+Nogami. I'm
+Junko's
+senior at
+university.{F9 01 01 04}{F9 02}
 
 --- 0A:416D ---  CASE_A.004
 # JP | {FB 25}みなさん　はじめまして
 # JP | やまて　みか　です
 # JP | ぼうえきの　かいしゃを
 # JP | けいえいしています{F9 01 00 04}{F9 02}
-TODO
+{FB 25}Nice to meet
+you all. I'm
+Mika
+Yamate. I
+run a
+trading
+company.{F9 01 00 04}{F9 02}
 
 --- 0A:41A1 ---  CASE_A.005
 # JP | {FB 22}はじめまして
 # JP | さえき　よういち　です
 # JP | やまてしゃちょうの
 # JP | ひしょをしております{F9 01 00 08}{F9 02}
-TODO
+{FB 22}How do you
+do. I'm
+Yoichi
+Saeki,
+President
+Yamate's
+secretary.{F9 01 00 08}{F9 02}
 
 --- 0A:41D1 ---  CASE_A.006
 # JP | {FB 26}なかおのつまで
 # JP | なかお　けいこ
 # JP | と　もうします{F9 01 01 10}{F9 02}
-TODO
+{FB 26}I am Keiko
+Nakao, the
+doctor's
+wife.{F9 01 01 10}{F9 02}
 
 --- 0A:41F1 ---  CASE_A.007
 # JP | {FB 1F}{F9 14 01 01}それではみなさん
 # JP | 『ジャパネスクごう』の
 # JP | たびを　ごゆっくり
-# JP | おたのしみください{F9 03}グ
-TODO
+# JP | おたのしみください{F9 03 02}
+{FB 1F}{F9 14 01 01}And now,
+everyone,
+please
+enjoy your
+journey
+aboard the
+Japanesque!{F9 03 02}
 
 --- 0A:4223 ---  CASE_A.021
 # JP | {FB 0A}なんだ　むずかしい
 # JP | ほん　ばっかりじゃんか
 # JP | つまんねえの
-TODO
+{FB 0A}Aw, nothing
+but hard
+books in
+here.
+Boring!
 
 --- 0A:4242 ---  CASE_A.022
 # JP | {FB 10}あ！　こっちに
 # JP | かがくのほんが
 # JP | ありますよ！
-TODO
+{FB 10}Oh! There
+are science
+books over
+here!
 
 --- 0A:425B ---  CASE_A.023
 # JP | {FB 08}こどもむきの　ほんは
 # JP | あんまりないのね
-TODO
+{FB 08}There aren't
+many books
+for kids,
+are there?
 
 --- 0A:4271 ---  (continuation)
 # JP | {FB 00}そうだね・・・
 # JP | （ミステリーは
 # JP | けっこう　おいてあるぞ
 # JP | ラッキー！）
-TODO
+{FB 00}I guess not…
+(But there
+are plenty
+of
+mysteries.
+Lucky!)
 
 --- 0A:4296 ---  CASE_A.024
 # JP | {FB 10}まだ　みてみたいほんが
 # JP | あるんですが・・・
-TODO
+{FB 10}There are
+still some
+books I
+want to look
+at…
 
 --- 0A:42AE ---  CASE_A.025
 # JP | {FB 08}もうすこし
 # JP | ここにいようよ
-TODO
+{FB 08}Let's stay
+here a bit
+longer.
 
 --- 0A:42BE ---  CASE_A.020
 # JP | {FB 07}えーっ？！　それじゃ
@@ -124,7 +191,57 @@ TODO
 # JP | {FB 07}ううん、いつも
 # JP | おとうさんや　コナンくん
 # JP | のせわで　たいへんだから{F9 0C 00}
-TODO
+{FB 07}What?! So
+you two are
+engaged?{PAGE}
+{FB 16}{F9 14 01 00}{F9 14 02 00}Yes.{PAGE}
+{FB 14}I'm her
+senior in
+the
+university
+drama club.
+She's
+playing the
+heroine in
+our next
+show, "Romeo
+and Juliet".
+Sadly, I'm
+only
+directing
+it.{PAGE}
+{FB 07}How
+romantic! An
+engaged
+couple
+playing
+Romeo and
+Juliet… I'm
+so jealous.
+Me, I…{PAGE}
+{FB 16}Don't you
+have a
+boyfriend,
+Ran?{PAGE}
+{FB 07}W-well, sort
+of… There's
+this pest
+who ran off
+one day and
+never came
+back…{PAGE}
+{FB 00}(I'm with
+you all the
+time…){PAGE}
+{FB 15}I see. That
+must be
+lonely.{PAGE}
+{FB 07}Not really.
+Looking
+after Dad
+and Conan
+keeps me
+busy.{F9 0C 00}
 
 --- 0A:4431 ---  CASE_A.026
 # JP | {FC 01}{FB 0A}{F9 14 00 00}ここは　つまんねえよ
@@ -137,7 +254,23 @@ TODO
 # JP | {FB 00}どっちにする？
 # JP | 　オレもいっしょにいくよ
 # JP | 　オレはここにいるよ{F9 06}{F7}{FB 00}オレもいっしょにいくよ{FC 00}
-TODO
+{FC 01}{FB 0A}{F9 14 00 00}It's boring
+here. Let's
+go
+somewhere
+else.{PAGE}
+{FB 10}Yeah, it's a
+bit too
+difficult
+for us.{PAGE}
+{FB 08}I want to go
+somewhere
+else too.{PAGE}
+{FB 00}What should
+I do?
+ I'll come
+ I'll stay{F9 06}{F7}{FB 00}I'll come
+with you.{FC 00}
 
 --- 0A:44AD ---  CASE_A.027
 # JP | {FB 00}オレは　もうすこし
@@ -146,13 +279,24 @@ TODO
 # JP | オレたちだけで
 # JP | たんけんしてくるよ{W}
 # JP | {FC 00}
-TODO
+{FB 00}I'll stay
+here a
+little
+longer.{F9 15 02 01}{PAGE}
+{FB 0A}Hmm. Then
+we'll go
+exploring
+on our own!{W}
+{FC 00}
 
 --- 0A:44E4 ---  CASE_A.028
 # JP | {FB 05}{F9 14 00 02}あなたたち
 # JP | もう　おそいから
 # JP | へやにもどりなさい
-TODO
+{FB 05}{F9 14 00 02}You kids,
+it's late.
+Go back to
+your room.
 
 --- 0A:4503 ---  CASE_A.029
 # JP | {FB 05}あっ　もうこんな
@@ -170,19 +314,47 @@ TODO
 # JP | {FB 16}おやすみなさい{PAGE}
 # JP | {FB 14}おやすみ{PAGE}
 # JP | {F9 0E}{FB 05}いくわよ、コナンくん
-TODO
+{FB 05}Oh, look at
+the time… I
+have to put
+Conan and
+the others
+to bed.{PAGE}
+{FB 00}Uh-oh, if
+she finds
+me…{PAGE}
+{F9 0E}{FB 07}Oh, Conan,
+there you
+are! It's
+late. Time
+for bed.{F9 14 03 02}{FB 07}
+Good night,
+you two.{PAGE}
+{FB 16}Good night.{PAGE}
+{FB 14}Good night.{PAGE}
+{F9 0E}{FB 05}Come on,
+Conan.
 
 --- 0A:459E ---  (continuation)
 # JP | {FB 00}（チェッ　これなら
 # JP | あゆみたちと
 # JP | たんけんに
 # JP | いけばよかったぜ・・・）
-TODO
+{FB 00}(Tch. I
+should have
+gone
+exploring
+with Ayumi
+and the
+others…)
 
 --- 0A:45C4 ---  CASE_A.030
 # JP | {FB 12}{F8 88}おはようございます
 # JP | のがみですけど
-TODO
+{FB 12}{F8 88}Good
+morning.
+It's
+Nogami.
 
 --- 0A:45DA ---  (continuation)
 # JP | {FB 05}あら、
@@ -203,13 +375,45 @@ TODO
 # JP | {FB 05}いいえ　きてませんけど
 # JP | ・・・どうしたのかしら
 # JP | じゅんこさん
-TODO
+{FB 05}Oh, good
+morning. Is
+something
+wrong? You
+don't look
+well.{PAGE}
+{FB 12}My head
+feels foggy
+and I feel
+sick… But
+more
+impor-
+tantly, when
+I woke up,
+Junko
+wasn't in
+our room. I
+looked
+everywhere…
+I thought
+she might
+be here with
+you.{PAGE}
+{FB 05}No, she
+hasn't come
+by… I
+wonder what
+happened to
+her.
 
 --- 0A:4688 ---  CASE_A.031
 # JP | {FB 08}{F9 14 00 03}コナンくん！　もうすぐ
 # JP | トンネルに
 # JP | はいるんだって！
-TODO
+{FB 08}{F9 14 00 03}Conan! They
+say we're
+going into
+a tunnel
+soon!
 
 --- 0A:46A9 ---  (continuation)
 # JP | {F8 1D}まもなく　トンネルに
@@ -217,18 +421,32 @@ TODO
 # JP | {FB 00}あれ？　なんだか
 # JP | れっしゃの　スピードが
 # JP | おちてきたような・・・{F8 0E}
-TODO
+{F8 1D}We will
+shortly be
+entering a
+tunnel.{PAGE}
+{FB 00}Huh? Is it
+me, or is
+the train
+slowing
+down…{F8 0E}
 
 --- 0A:46E2 ---  (continuation)
 # JP | {FB 08}{F8 89}{F8 0E}でんしゃ
 # JP | とまっちゃたよ{PAGE}
 # JP | {FB 05}どうかしたのかしら
-TODO
+{FB 08}{F8 89}{F8 0E}The train
+stopped!{PAGE}
+{FB 05}What's going
+on?
 
 --- 0A:4702 ---  (continuation)
 # JP | {FB 0C}どうも　れっしゃの
 # JP | こしょうらしいぞ
-TODO
+{FB 0C}Looks like
+the train's
+broken
+down.
 
 --- 0A:4717 ---  (continuation)
 # JP | {F8 1D}みなさん　たったいま
@@ -249,7 +467,35 @@ TODO
 # JP | きてるかも
 # JP | しれないわよ{PAGE}
 # JP | {FB 12}ああ　そうか！
-TODO
+{F8 1D}Attention,
+everyone. A
+fault has
+occurred in
+the
+Japanesque-
+'s
+electrical
+system, and
+we have made
+an emergency
+stop. For
+your safety,
+please
+gather in
+the dining
+car.{PAGE}
+{FB 00}That's
+Sakai's
+voice, the
+chief
+designer.{PAGE}
+{FB 05}Mr. Nogami,
+Junko might
+already be
+in the
+dining car!{PAGE}
+{FB 12}Oh, you're
+right!
 
 --- 0A:47C6 ---  CASE_A.032
 # JP | {FB 00}ここにも　じゅんこさんは
@@ -285,7 +531,51 @@ TODO
 # JP | {F8 0B}{FB 00}オレも　ちょっと
 # JP | きになるな・・・
 # JP | ついていってみよう
-TODO
+{FB 00}Junko isn't
+here either.{PAGE}
+{FB 12}Junko… Where
+could she
+have gone?{PAGE}
+{FB 2B}Everyone,
+we're about
+to cut all
+power to the
+train for
+repairs.
+It's
+dangerous,
+so please
+don't move
+around.{PAGE}
+{FC 13}{FB 00}Is it really
+safe…? And
+I'm worried
+about where
+Junko is…{PAGE}
+{FB 08}Waah, I'm
+scared!{PAGE}
+{FB 0A}I-I'm not
+scared of
+this…{PAGE}
+{FB 05}It's okay,
+everyone.{PAGE}
+{FB 00}…{PAGE}
+…It's been
+twenty
+minutes
+since the
+blackout…{PAGE}
+{FB 12}I'm going to
+look for
+Junko
+again.{PAGE}
+{F8 0B}{FB 05}Wait, Mr.
+Nogami! I'm
+coming too!{PAGE}
+{F8 0B}{FB 00}Something
+bugs me too…
+I'll follow
+them.
 
 --- 0A:47DB ---  CASE_A.033
 # JP | {FB 12}じゅんこ・・・
@@ -319,7 +609,49 @@ TODO
 # JP | {F8 0B}{FB 00}オレも　ちょっと
 # JP | きになるな・・・
 # JP | ついていってみよう
-TODO
+{FB 12}Junko… Where
+could she
+have gone?{PAGE}
+{FB 2B}Everyone,
+we're about
+to cut all
+power to the
+train for
+repairs.
+It's
+dangerous,
+so please
+don't move
+around.{PAGE}
+{FC 13}{FB 00}Is it really
+safe…? And
+I'm worried
+about where
+Junko is…{PAGE}
+{FB 08}Waah, I'm
+scared!{PAGE}
+{FB 0A}I-I'm not
+scared of
+this…{PAGE}
+{FB 05}It's okay,
+everyone.{PAGE}
+{FB 00}…{PAGE}
+…It's been
+twenty
+minutes
+since the
+blackout…{PAGE}
+{FB 12}I'm going to
+look for
+Junko
+again.{PAGE}
+{F8 0B}{FB 05}Wait, Mr.
+Nogami! I'm
+coming too!{PAGE}
+{F8 0B}{FB 00}Something
+bugs me too…
+I'll follow
+them.
 
 --- 0A:47F7 ---  CASE_A.034
 # JP | {FB 2B}みなさん、これから
@@ -350,57 +682,122 @@ TODO
 # JP | {F8 0B}{FB 00}オレも　ちょっと
 # JP | きになるな・・・
 # JP | ついていってみよう
-TODO
+{FB 2B}Everyone,
+we're about
+to cut all
+power to the
+train for
+repairs.
+It's
+dangerous,
+so please
+don't move
+around.{PAGE}
+{FC 13}{FB 00}Is it really
+safe…? And
+I'm worried
+about where
+Junko is…{PAGE}
+{FB 08}Waah, I'm
+scared!{PAGE}
+{FB 0A}I-I'm not
+scared of
+this…{PAGE}
+{FB 05}It's okay,
+everyone.{PAGE}
+{FB 00}…{PAGE}
+…It's been
+twenty
+minutes
+since the
+blackout…{PAGE}
+{FB 12}I'm going to
+look for
+Junko
+again.{PAGE}
+{F8 0B}{FB 05}Wait, Mr.
+Nogami! I'm
+coming too!{PAGE}
+{F8 0B}{FB 00}Something
+bugs me too…
+I'll follow
+them.
 
 --- 0A:4915 ---  (continuation)
 # JP | {F9 12 E4}{F8 1D}みなさん　しゅうりが
 # JP | おわりました　まもなく
 # JP | はっしゃいたします！{F8 88}
-TODO
+{F9 12 E4}{F8 1D}Attention,
+everyone.
+Repairs are
+complete. We
+will depart
+shortly!{F8 88}
 
 --- 0A:4918 ---  CASE_A.035
 # JP | {F8 1D}みなさん　しゅうりが
 # JP | おわりました　まもなく
 # JP | はっしゃいたします！{F8 88}
-TODO
+{F8 1D}Attention,
+everyone.
+Repairs are
+complete. We
+will depart
+shortly!{F8 88}
 
 --- 0A:493E ---  CASE_A.036 CASE_A.042
 # JP | {FB 13}じゅんこ・・・
 # JP | じゅんこ・・・
-TODO
+{FB 13}Junko…
+Junko…
 
 --- 0A:4950 ---  CASE_A.037
 # JP | {FB 06}じゅんこさん？！
-TODO
+{FB 06}Junko?!
 
 --- 0A:495B ---  CASE_A.041
 # JP | {FB 05}どうして
 # JP | じゅんこさんが・・・
-TODO
+{FB 05}Why would
+Junko…
 
 --- 0A:496D ---  CASE_A.038
 # JP | {FC 02}{FB 00}{F8 89}し、しんでる・・・！！
 # JP | たいへんだ、オッチャンを
 # JP | よんでこなくちゃ{W}
-# JP | {FC 80}{F9 05}{F9 03}ダ
-TODO
+# JP | {FC 80}{F9 05}{F9 03 0A}
+{FC 02}{FB 00}{F8 89}Sh-she's
+dead…!! This
+is bad. I
+have to get
+Uncle!{W}
+{FC 80}{F9 05}{F9 03 0A}
 
 --- 0A:499D ---  CASE_A.039
 # JP | {FB 00}たいへんだ、オッチャンを
 # JP | よんでこなくちゃ{F8 87}{F9 15 02 10}
-TODO
+{FB 00}This is bad.
+I have to
+get Uncle!{F8 87}{F9 15 02 10}
 
 --- 0A:49BB ---  CASE_A.040
 # JP | {FB 00}オッチャン　たいへんだ！
 # JP | じゅんこさんが
 # JP | のどを　さされて
 # JP | しんでる！{PAGE}
-# JP | {FB 0D}なんだとぉ！？{F9 03}デ
-TODO
+# JP | {FB 0D}なんだとぉ！？{F9 03 0D}
+{FB 00}Uncle, it's
+terrible!
+Junko's
+been stabbed
+in the
+throat.
+She's dead!{PAGE}
+{FB 0D}What?!{F9 03 0D}
 
 --- 0A:49EF ---  CASE_A.043
 # JP | {FB 28}・・・・
-TODO
+{FB 28}…
 
 --- 0A:49F6 ---  CASE_A.044
 # JP | {FB 0C}せんせい、じゅんこさんの
@@ -414,7 +811,23 @@ TODO
 # JP | そのときにはもう
 # JP | じゅんこは　へやには
 # JP | いなかったんですから！{F9 0C 02}
-TODO
+{FB 0C}Doctor, when
+did Junko
+die?{F9 11 03 AE}{PAGE}
+{FB 28}Between
+seven and
+eight this
+morning, it
+seems.{PAGE}
+{FB 12}Th-that's
+impossible!
+I woke up
+around
+eight, and
+Junko was
+already gone
+from our
+room!{F9 0C 02}
 
 --- 0A:4A75 ---  CASE_A.045
 # JP | {FB 1E}じゅんこ！
@@ -454,7 +867,72 @@ TODO
 # JP | {FB 12}どうぞ　そんなもの
 # JP | あるわけが
 # JP | ありませんから
-TODO
+{FB 1E}Junko! How
+could anyone
+do
+something so
+cruel…!{F9 14 06 03}{F9 14 07 03} It
+was you!
+Takashi
+Nogami, you
+did this to
+Junko!{PAGE}
+{FB 13}What?!{PAGE}
+{FB 06}That's
+crazy! They
+were
+engaged,
+weren't
+they?!{PAGE}
+{FB 1D}Outsiders,
+stay out of
+this. I'm
+sure his
+father put
+him up to
+it. He
+courted
+Junko and
+waited for
+his chance
+to take
+revenge on
+me!!{PAGE}
+{FB 0C}Mr.
+Chairman,
+please calm
+down.{PAGE}
+{F9 14 06 01}{FB 1D}Look,
+Junko's
+clothes are
+barely
+disturbed.
+That proves
+she was
+killed by
+someone she
+knew well…
+And Mr.
+Mouri,
+where is the
+weapon? I'm
+sure he hid
+it
+somewhere.{PAGE}
+{FB 0C}That's
+ridiculous…{F9 14 05 03}
+Mr. Nogami,
+just to be
+safe, I'll
+have to
+search your
+luggage.{PAGE}
+{FB 12}Go ahead.
+There's no
+way you'll
+find
+anything
+like that.
 
 --- 0A:4C03 ---  (continuation)
 # JP | {FB 0D}あっ？！
@@ -477,7 +955,33 @@ TODO
 # JP | {FB 2B}はっ{PAGE}
 # JP | {FB 13}ちがいます！
 # JP | ボクじゃありません！
-TODO
+{FB 0D}Huh?!
+Wh-what's
+this…{PAGE}
+{F9 14 00 00}{FB 01}A bloody
+knife in
+Takashi's
+bag…!!{PAGE}
+{F9 14 06 03}{FB 1D}That settles
+it. He's the
+culprit! He
+killed Junko
+and made it
+look like a
+robbery!!{PAGE}
+{FB 13}No! It
+wasn't me!!{PAGE}
+{FB 06}That's
+right, this
+is too
+much!!{PAGE}
+{FB 1D}Sakai! Lock
+him up in
+the food
+storeroom!{PAGE}
+{FB 2B}Yes, sir.{PAGE}
+{FB 13}No! It
+wasn't me!
 
 --- 0A:4CD4 ---  (continuation)
 # JP | {FB 1D}{F9 14 06 00}{F9 14 05 03}もうりさん、おわかり
@@ -485,7 +989,13 @@ TODO
 # JP | これで　いぞんは
 # JP | ありませんな？{PAGE}
 # JP | {FB 0C}ハ、ハア・・・
-TODO
+{FB 1D}{F9 14 06 00}{F9 14 05 03}Mr. Mouri, I
+trust you
+understand.
+No
+objections,
+I presume?{PAGE}
+{FB 0C}W-well…
 
 --- 0A:4D0E ---  (continuation)
 # JP | {FB 06}おとうさん！　あんまりよ
@@ -502,11 +1012,33 @@ TODO
 # JP | ・・・オレはとにかく
 # JP | かいちょうに　くわしい
 # JP | はなしを　きいてくる
-TODO
+{FB 06}Dad! This is
+too much!
+There's no
+proof Mr.
+Nogami did
+it!{PAGE}
+{FB 0C}But the
+knife turned
+up in
+Nogami's
+bag…{PAGE}
+{FB 06}Someone must
+have put it
+there to
+frame him!{PAGE}
+{FB 0C}Calm down,
+Ran.
+…Anyway,
+I'm going to
+hear the
+chairman
+out.
 
 --- 0A:4DB5 ---  (continuation)
 # JP | {FB 06}わたしもいくわ！
-TODO
+{FB 06}I'm coming
+too!
 
 --- 0A:4DC0 ---  (continuation)
 # JP | {FB 00}たしかに　らんの
@@ -515,14 +1047,25 @@ TODO
 # JP | おかしい
 # JP | すこし　このへやを
 # JP | しらべてみよう{F9 11 03 AE}
-TODO
+{FB 00}Ran's right.
+Something
+about this
+case is off.
+I'll look
+around this
+room.{F9 11 03 AE}
 
 --- 0A:4DF8 ---  CASE_A.047
 # JP | {FB 00}このじけんは　なにか
 # JP | おかしい
 # JP | すこし　このへやを
 # JP | しらべてみよう
-TODO
+{FB 00}Something
+about this
+case is
+off. I'll
+look around
+this room.
 
 --- 0A:4E1C ---  CASE_A.046
 # JP | {FB 00}ん？　このシーツ・・・
@@ -539,13 +1082,37 @@ TODO
 # JP | ここへ　はこばれたのか？
 # JP | だとしたら　どこで
 # JP | ころされたんだろう？{FC 00}{F9 0B 00}
-TODO
+{FB 00}Hm? This
+sheet… For
+all that
+blood, the
+stain is
+small. And
+for a single
+stab to the
+throat,
+there's no
+blood
+spattered
+on the wall…{PAGE}
+{FB 00}{FC 02}Maybe… Junko
+was killed
+somewhere
+else and
+carried
+here? Then
+where was
+she killed?{FC 00}{F9 0B 00}
 
 --- 0A:4EC6 ---  CASE_A.087
 # JP | {FB 00}とりあえず　たかしさんや
 # JP | みんなの　はなしを
 # JP | きいてみよう
-TODO
+{FB 00}For now,
+I'll go talk
+to Takashi
+and the
+others.
 
 --- 0A:4EE6 ---  CASE_A.051
 # JP | {FB 00}ねえねえ
@@ -563,12 +1130,37 @@ TODO
 # JP | から　9じごろだね{PAGE}
 # JP | {FB 00}ふーん・・・
 # JP | ありがとう{F9 0C 03}
-TODO
+{FB 00}Hey, Mr.
+Mouri told
+me to ask
+where
+everyone was
+and what
+you were
+doing
+between
+seven and
+eight this
+morning.{F9 11 04 34}{PAGE}
+{FB 1A}Ms. Hikari
+and I were
+still in
+our room.{PAGE}
+{FB 20}Everyone
+went to the
+dining car
+from about
+8:30 to
+9:00.{PAGE}
+{FB 00}Hmm… Thanks.{F9 0C 03}
 
 --- 0A:4F87 ---  (continuation)
 # JP | {FB 00}ん？　なんだ　あの2人
 # JP | しりあいなのかな・・・{F9 0D 0F}
-TODO
+{FB 00}Hm? Do those
+two know
+each
+other…?{F9 0D 0F}
 
 --- 0A:4FA4 ---  CASE_A.054
 # JP | {FB 0C}フーム、すると
@@ -589,12 +1181,40 @@ TODO
 # JP | はれましたかな？
 # JP | めいたんていどの{PAGE}
 # JP | {FB 0C}いや　ごもっとも・・・
-TODO
+{FB 0C}Hmm, so Mr.
+Nogami's
+father is
+president of
+a rival
+company.{PAGE}
+{FB 1D}That's
+right.{PAGE}
+{FB 0C}…Then, Mr.
+Kosaka,
+where were
+you between
+seven and
+eight a.m.,
+when the
+crime took
+place?{PAGE}
+{FB 1D}Having
+breakfast in
+the dining
+car with
+Sakai. Does
+that clear
+me, great
+detective?{PAGE}
+{FB 0C}Of course,
+of course…
 
 --- 0A:5060 ---  CASE_A.057
 # JP | {FB 00}たかしさんの　はなしを
 # JP | きいてみよう
-TODO
+{FB 00}I'll go hear
+what Takashi
+has to say.
 
 --- 0A:5075 ---  CASE_A.058
 # JP | {FB 00}カギが　かかってる・・・
@@ -633,13 +1253,76 @@ TODO
 # JP | だれか　きたみたいだ
 # JP | たかしさん
 # JP | またくるからね{F9 0C 04}
-TODO
+{FB 00}It's locked…
+Hello,
+Takashi?
+Can you hear
+me?{PAGE}
+{FB 12}{F9 14 01 01}Yes, I can
+hear you!
+It's Conan,
+right?!
+There's no
+point
+telling a
+kid, but…
+believe me,
+I didn't
+kill Junko!{PAGE}
+{FB 00}…Was
+anything
+unusual
+about Junko
+last night?{PAGE}
+{FB 12}Unusual… Oh,
+yes. Last
+night,
+after we
+came back
+from the
+library,
+Junko
+suddenly
+said she
+didn't want
+to do
+"Romeo and
+Juliet". She
+said she
+wanted to do
+"The
+Merchant of
+Venice"
+instead.
+She'd never
+been that
+selfish
+before…{PAGE}
+{FB 00}"The
+Merchant of
+Venice"…?{F9 15 00 01}{F8 19}{PAGE}
+{FB 12}That's
+right.{PAGE}
+{FB 00}Why would
+Junko
+suddenly
+say that…
+Uh-oh!
+Someone's
+coming.
+Takashi,
+I'll be
+back!{F9 0C 04}
 
 --- 0A:5200 ---  CASE_A.059
 # JP | {FB 00}とりあえず　げんばで
 # JP | しょうこを
 # JP | あつめてみよう
-TODO
+{FB 00}For now,
+I'll gather
+evidence at
+the crime
+scene.
 
 --- 0A:521B ---  CASE_A.060
 # JP | {FB 00}{F8 19}ん？　じゅんこさんの
@@ -672,19 +1355,67 @@ TODO
 # JP | ぜんぜん　まちがってるぞ
 # JP | もしかすると　これは
 # JP | なにかの　あんごう？{FC 00}{F9 15 00 08}
-TODO
+{FB 00}{F8 19}Hm? There's
+something
+under
+Junko's
+pillow… It's
+the script
+for "Romeo
+and Juliet".
+It has the
+name Junko
+Nitta on it…
+It's full
+of notes and
+worn to
+pieces. She
+even marked
+lines that
+aren't
+hers…
+"Louder!",
+huh… So why
+would she
+want to
+change the
+play? Huh?
+There are
+numbers on
+the very
+last page.{W}
+{F8 19}{CLR}{FC 03}{FB 00}Weird. Juice
+and snacks
+can't cost
+this much.
+And these
+sums are
+all wrong.
+Could this
+be some
+kind of
+code?{FC 00}{F9 15 00 08}
 
 --- 0A:535C ---  CASE_A.061
 # JP | {FB 00}ん？　ふたりのしゃしんが
 # JP | あるな
 # JP | ・・・しあわせそうだな{F8 19}{F9 15 00 02}
-TODO
+{FB 00}Hm? A photo
+of the two
+of them…
+They look
+happy.{F8 19}{F9 15 00 02}
 
 --- 0A:5381 ---  CASE_A.062
 # JP | {FB 00}じゅんこさんのボウシだ
 # JP | なにか　じけんに
 # JP | かんけいあるかもしれない{F8 19}{F9 15 00 04}
-TODO
+{FB 00}Junko's hat.
+It might
+have
+something to
+do with the
+case.{F8 19}{F9 15 00 04}
 
 --- 0A:53AB ---  CASE_A.088
 # JP | {FB 00}・・・そういや　らんの
@@ -692,7 +1423,13 @@ TODO
 # JP | {PAGE}
 # JP | おちこんでなきゃ
 # JP | いいんだけど
-TODO
+{FB 00}…Come to
+think of it,
+how's Ran
+doing?{PAGE}
+I hope she's
+not too
+down.
 
 --- 0A:53D5 ---  CASE_A.064
 # JP | {FB 05}おとうさんに
@@ -704,7 +1441,18 @@ TODO
 # JP | あんまりだわ・・・{PAGE}
 # JP | {FB 00}（らんのヤツ　すっかり
 # JP | おちこんでるな・・・）
-TODO
+{FB 05}Dad told me
+not to leave
+the room…
+It's too
+cruel that
+someone as
+kind as
+Junko was
+killed…{PAGE}
+{FB 00}(Ran's
+really
+down…)
 
 --- 0A:5431 ---  CASE_A.063
 # JP | {FB 05}おとうさんに
@@ -716,7 +1464,18 @@ TODO
 # JP | あんまりだわ・・・{PAGE}
 # JP | {FB 00}（らんのヤツ　すっかり
 # JP | おちこんでるな・・・）{F9 0C 05}
-TODO
+{FB 05}Dad told me
+not to leave
+the room…
+It's too
+cruel that
+someone as
+kind as
+Junko was
+killed…{PAGE}
+{FB 00}(Ran's
+really
+down…){F9 0C 05}
 
 --- 0A:5490 ---  (continuation)
 # JP | {FB 17}こんにちは
@@ -743,7 +1502,42 @@ TODO
 # JP | ことがあったら
 # JP | しらせるわ　それじゃね{PAGE}
 # JP | {FB 00}ひかりさん　ありがとう！{F9 11 01 40}{F9 15 00 10}{F9 0D 11}
-TODO
+{FB 17}Hello there,
+little
+detective.{PAGE}
+{FB 00}{F9 14 00 00}{F9 14 01 00}Ms. Hikari,
+what is it?{PAGE}
+{FB 17}I just
+remembered
+something.{PAGE}
+{F8 19}{FB 00}Huh?{PAGE}
+{FB 17}Last night,
+when I
+passed
+Junko's
+room, she
+was yelling
+at that
+Takashi boy
+very
+loudly. I
+thought they
+were having
+a fight.{PAGE}
+{FB 05}That's
+strange.
+They got
+along so
+well before
+that…{PAGE}
+{FB 17}If I notice
+anything
+else, I'll
+let you
+know. Bye
+now.{PAGE}
+{FB 00}Thanks, Ms.
+Hikari!{F9 11 01 40}{F9 15 00 10}{F9 0D 11}
 
 --- 0A:559B ---  (continuation)
 # JP | {FB 00}（ろうかに
@@ -757,27 +1551,50 @@ TODO
 # JP | いえないような　なにかを
 # JP | だれかに　しらせたかった
 # JP | のでは・・・？）{FC 00}
-TODO
+{FB 00}(Loud enough
+to be heard
+in the
+corridor…?
+Quiet
+Junko…?{PAGE}
+{FC 0B}{FB 00}That's it!
+Maybe Junko
+wanted to
+tell someone
+something
+she
+couldn't say
+out loud…?){FC 00}
 
 --- 0A:5611 ---  CASE_A.089
 # JP | {FB 00}さあて　すこしじけんを
 # JP | せいりして　みないか？
-TODO
+{FB 00}Now, shall I
+sort out the
+case a
+little?
 
 --- 0A:562B ---  CASE_A.065
 # JP | {FB 05}コナンくん
 # JP | あんまり　ウロウロ
 # JP | しちゃだめよ
-TODO
+{FB 05}Conan, don't
+wander
+around too
+much.
 
 --- 0A:5644 ---  CASE_A.066
 # JP | {FB 0C}へやでおとなしくしてろ！{F9 0D 13}
-TODO
+{FB 0C}Stay in your
+room and
+behave!{F9 0D 13}
 
 --- 0A:5656 ---  CASE_A.068
 # JP | {FB 00}たかしさんの　はなしを
 # JP | ききに　いきたいのに
-TODO
+{FB 00}I want to go
+talk to
+Takashi…
 
 --- 0A:566F ---  (continuation)
 # JP | {FB 31}だいぶ　おこまりのようね
@@ -810,7 +1627,50 @@ TODO
 # JP | どっちにたのむ？
 # JP | 　あゆみたちにたのむ
 # JP | 　はいばらにたのもうかな{F9 06}{F7}
-TODO
+{FB 31}You seem to
+be in
+trouble,
+great
+detective.{PAGE}
+{FB 00}Hmph. Leave
+me alone.{PAGE}
+{FB 31}Actually, I
+met Junko
+here last
+night too.{PAGE}
+{F8 19}{F9 15 01 01}{FB 00}What?!{PAGE}
+{FB 31}When I was
+about to
+come in, I
+heard voices
+inside. But
+when I
+entered,
+Junko was
+alone. I
+asked if
+someone had
+been there,
+and she said
+she was
+rehearsing
+her lines.
+But she
+seemed a
+little odd.{PAGE}
+{FB 00}Odd how?{PAGE}
+{FB 31}As if she
+were
+frightened
+of
+something.{PAGE}
+{FB 00}…Frightened?
+What does
+that mean…?{PAGE}
+Who should I
+ask?
+ The kids
+ Haibara{F9 06}{F7}
 
 --- 0A:57C1 ---  CASE_A.069
 # JP | {FB 00}ねえ　あゆみちゃん
@@ -818,7 +1678,13 @@ TODO
 # JP | {FB 08}うん！　わかった！{PAGE}
 # JP | {FB 0A}おう！{PAGE}
 # JP | {FB 10}まかせてください！
-TODO
+{FB 00}Hey, Ayumi…
+……{PAGE}
+{FB 08}Okay! Got
+it!{PAGE}
+{FB 0A}Yeah!{PAGE}
+{FB 10}Leave it to
+us!
 
 --- 0A:57F5 ---  CASE_A.071
 # JP | {FB 08}ねえねえ　おじさん{PAGE}
@@ -829,7 +1695,17 @@ TODO
 # JP | {FB 0A}へやまで
 # JP | つれてってくれよ！{PAGE}
 # JP | {FB 0C}チッ！　しょうがねえな
-TODO
+{FB 08}Hey, mister!{PAGE}
+{FB 0C}Hm? What do
+you brats
+want?{PAGE}
+{FB 10}We seem to
+have gotten
+lost.{PAGE}
+{FB 0A}Take us back
+to our room!{PAGE}
+{FB 0C}Tch! Fine,
+fine.
 
 --- 0A:584C ---  CASE_A.070
 # JP | {FB 31}・・・あの　たんていの
@@ -837,7 +1713,13 @@ TODO
 # JP | なんとかしてあげても
 # JP | いいわよ{PAGE}
 # JP | {FB 00}ホ、ホントか？！
-TODO
+{FB 31}…I could
+take care of
+that
+detective
+for you, if
+you like.{PAGE}
+{FB 00}R-really?!
 
 --- 0A:5882 ---  CASE_A.072
 # JP | {FB 31}ねえ、めいたんていの
@@ -854,25 +1736,52 @@ TODO
 # JP | きょうこさんが？！
 # JP | たいへんだ
 # JP | すぐ　いかねば
-TODO
+{FB 31}Excuse me,
+mister
+detective.{PAGE}
+{FB 0C}Heh… What is
+it, little
+lady?{PAGE}
+{FB 31}The actress
+Kyoko Hikari
+said she's
+a fan of
+yours and
+would love
+to talk with
+you.{PAGE}
+{FB 0D}Wh-what?!
+Kyoko?! I
+must go at
+once!
 
 --- 0A:590C ---  (continuation)
 # JP | {FB 00}アホ・・・でも
 # JP | たすかったぜ、はいばら{PAGE}
 # JP | {FB 31}モタモタしてないで
 # JP | はやくいきなさいよ
-TODO
+{FB 00}Idiot… But
+thanks,
+Haibara.{PAGE}
+{FB 31}Stop
+dawdling and
+go.
 
 --- 0A:5939 ---  (continuation)
 # JP | {FB 00}あいかわらず
 # JP | かわいげのない・・・
-TODO
+{FB 00}As charming
+as ever…
 
 --- 0A:594D ---  CASE_A.090
 # JP | {FB 00}とりあえず　たかしさんの
 # JP | はなしを
 # JP | ききにいってみよう
-TODO
+{FB 00}For now,
+let's go
+hear what
+Takashi has
+to say.
 
 --- 0A:596B ---  CASE_A.073
 # JP | {FB 00}たかしさん
@@ -907,7 +1816,53 @@ TODO
 # JP | セリフじゃないよ{PAGE}
 # JP | {FB 00}ありがとう　たかしさん
 # JP | またくるよ{F9 0D 19}
-TODO
+{FB 00}Takashi,
+it's Conan.{F9 14 01 01}
+Did you
+notice
+anything
+else about
+Junko?{PAGE}
+{FB 12}Well, I
+didn't go
+out even
+once until I
+got up after
+eight… but
+Junko stayed
+in bed after
+I went to
+sleep,
+reading the
+script and
+writing
+notes in it
+very
+intently.{PAGE}
+{FB 00}Was she
+muttering
+her lines
+at the time?{PAGE}
+{FB 12}No… she was
+silent the
+whole time.{PAGE}
+{FB 00}Next to this
+line, Junko
+wrote
+"Louder!"{PAGE}
+{FB 12}What line is
+it?{PAGE}
+{FB 00}It says
+"Golden
+slumber".{PAGE}
+{FB 12}That's odd.
+That's not a
+line you'd
+shout.{PAGE}
+{FB 00}Thanks,
+Takashi.
+I'll come
+back.{F9 0D 19}
 
 --- 0A:5AD0 ---  CASE_A.074
 # JP | {FB 00}まちがいない
@@ -918,7 +1873,20 @@ TODO
 # JP | そして　そのことを
 # JP | なんとかして　オレたちに
 # JP | つたえようとしていたんだ
-TODO
+{FB 00}No doubt
+about it.
+Junko
+wasn't
+killed in
+that room,
+but
+somewhere
+else. And
+she was
+trying to
+tell us
+that
+somehow.
 
 --- 0A:5B1E ---  CASE_A.077
 # JP | {FB 00}ここで　じゅんこさんは
@@ -933,7 +1901,23 @@ TODO
 # JP | この　おかしな
 # JP | けいさんしき・・・
 # JP | どういういみなんだろう
-TODO
+{FB 00}Was Junko
+killed here?
+But there
+are no
+bloodstains,
+and no sign
+of anyone
+wiping them
+up… And
+this line,
+"Golden
+slumber",
+and these
+strange
+sums… What
+do they
+mean?
 
 --- 0A:5B95 ---  (continuation)
 # JP | {FB 31}それは　なに？{PAGE}
@@ -953,7 +1937,37 @@ TODO
 # JP | ぶんるいの　ばんごうだ
 # JP | {FC 00}すると　このさいしょの
 # JP | すうじは　えーと・・・
-TODO
+{FB 31}What is
+that?{PAGE}
+{FB 00}A dying
+message
+Junko left
+behind.{PAGE}
+{FB 31}Sounds
+interesting.
+Let me see.
+Hmm… These
+numbers all
+have five
+digits. And
+they're
+split into
+two and
+three
+digits…{PAGE}
+{FC 03}{FB 00}{F8 1B}That's it…!
+I've got
+it!! The
+two digits
+are the
+library's
+book
+classifica-
+tion
+numbers!{FC 00} So
+this first
+number is,
+um…
 
 --- 0A:5C5A ---  (continuation)
 # JP | {FB 31}このほんよ　すると
@@ -978,12 +1992,53 @@ TODO
 # JP | 《もっと　おおごえで！》
 # JP | か・・・よおし
 # JP | 『おうごんのねむり』！
-TODO
+{FB 31}It's this
+book. Then
+what about
+this +?{PAGE}
+{FB 00}+ means add…
+So maybe it
+means push
+this book
+in?{PAGE}
+{FB 31}Then let's
+push this
+book in…
+And this
+book with
+the - sign…{PAGE}
+{FB 00}Minus, so
+let's pull
+it out.{PAGE}
+{FB 31}The answer
+to the sum
+is this
+book.{PAGE}
+{FB 00}This book
+is… [The
+Merchant of
+Venice]!{PAGE}
+{FB 31}This one has
+a -, so take
+it off the
+shelf…{PAGE}
+{FB 00}Now all
+that's left
+is the
+line.
+"Louder!",
+huh… All
+right:
+"Golden
+slumber"!
 
 --- 0A:5D4D ---  (continuation)
 # JP | {FB 00}こ、これは・・・？！{PAGE}
 # JP | {FB 31}かくしとびらだわ！
-TODO
+{FB 00}Wh-what's
+this…?!{PAGE}
+{FB 31}A hidden
+door!
 
 --- 0A:5D67 ---  (continuation)
 # JP | {FC 05}{FB 31}けんじゅうや
@@ -1002,13 +2057,42 @@ TODO
 # JP | {F8 19}{F9 15 01 04}じかんがくると
 # JP | じどうてきに　やを
 # JP | はっしゃするしかけだ{FC 00}
-TODO
+{FC 05}{FB 31}So many
+handguns and
+machine
+guns…{F8 19}{F9 15 01 08}{PAGE}
+{FB 00}Bullets and
+explosives
+too.{F8 19}{F9 15 01 10} So the
+Japanesque
+is really an
+arms-
+smuggling
+train…!{PAGE}
+{FB 31}Look!
+There's a
+bloody
+plastic
+sheet{F8 19}{F9 15 01 02} on the
+floor…{PAGE}
+{FB 00}And over
+here, a
+timed
+crossbow…{F8 19}{F9 15 01 04} It
+fires a bolt
+automati-
+cally when
+the time
+comes.{FC 00}
 
 --- 0A:5E2C ---  (continuation)
 # JP | {FB 00}よし　もうすこし
 # JP | しょうこを
 # JP | あつめよう
-TODO
+{FB 00}Right, let's
+gather a bit
+more
+evidence.
 
 --- 0A:5E43 ---  CASE_A.078
 # JP | {FB 00}ひじょうドアが
@@ -1024,12 +2108,35 @@ TODO
 # JP | そうか・・・！
 # JP | わかったぞ、もう1つの
 # JP | トリックが・・・！{F9 15 02 02}{F9 1C}
-TODO
+{FB 00}The
+emergency
+door is
+open…{PAGE}
+Hm? There's
+a mark on
+the floor
+where it
+opened… It
+wasn't made
+just now…!{PAGE}
+If I
+remember
+right, you
+can pass
+from room to
+room
+through
+these. I
+see…! Now
+I've got the
+other
+trick…!{F9 15 02 02}{F9 1C}
 
 --- 0A:5ED6 ---  CASE_A.079
 # JP | {FB 00}あれ？　カギが
 # JP | かかってる{F9 0C 09}
-TODO
+{FB 00}Huh? It's
+locked.{F9 0C 09}
 
 --- 0A:5EE9 ---  (continuation)
 # JP | {FC 01}{FB 0A}そこには　もう
@@ -1054,7 +2161,41 @@ TODO
 # JP | ケースだけ{PAGE}
 # JP | {FC 00}{FB 00}そうか・・・これは
 # JP | ちょっと　かりとくよ{F9 0D 1C}
-TODO
+{FC 01}{FB 0A}You can't go
+in there
+anymore.{F9 14 00 01}{PAGE}
+{FB 10}The
+conductor
+locked it a
+moment ago.{PAGE}
+{FB 00}Hmm… (Damn,
+there should
+be
+important
+evidence in
+there.){PAGE}
+{FB 08}Conan, I
+found this
+here before
+the
+conductor
+came.{PAGE}
+{FB 00}It's a case
+for an
+announce-
+ment
+cassette
+tape… but
+it's empty.
+Ayumi, did
+you find
+the tape
+anywhere?{PAGE}
+{FB 08}No, just
+this empty
+case.{PAGE}
+{FC 00}{FB 00}I see… Can I
+borrow this?{F9 0D 1C}
 
 --- 0A:5FEA ---  CASE_A.080
 # JP | {FB 20}ぼくは　うみがすきなので
@@ -1077,14 +2218,49 @@ TODO
 # JP | {FB 01}（ヤバイ！　このままでは
 # JP | たかしさんが
 # JP | はんにんにされてしまう）
-TODO
+{FB 20}I love the
+sea, so I
+often go
+abroad for
+yachting and
+surfing.{PAGE}
+{FB 17}For me it's
+Broadway. I
+love New
+York.{PAGE}
+{FB 2B}Nice. For me
+it's Canada.
+Camping and
+hunting by
+the lakes
+was the
+best.{PAGE}
+{FB 00}Hmm… They're
+all rich.{PAGE}
+{FB 2B}By the way,
+I hear the
+police will
+arrive soon.{PAGE}
+{FB 01}(Uh-oh! At
+this rate,
+Takashi
+will be
+blamed for
+the
+murder.)
 
 --- 0A:60C5 ---  CASE_A.081
 # JP | もっとちょうさする？
 # JP | 　する
 # JP | 　しない{F9 06}{F7}{FB 00}もういちど　ぶきこに
 # JP | もどってみるか{F9 0D 1D}
-TODO
+Investigate
+more?
+ Yes
+ No{F9 06}{F7}{FB 00}Let's go
+back to the
+armory
+again.{F9 0D 1D}
 
 --- 0A:60F3 ---  CASE_A.082
 # JP | {FB 1D}ウッ　ウッ・・・
@@ -1115,7 +2291,46 @@ TODO
 # JP | {FB 00}ふーん・・・そっかー
 # JP | ありがとう！
 # JP | かいちょうさん{F9 0B 01}
-TODO
+{FB 1D}Ugh… I'm
+sorry,
+Junko… This
+is all my
+fault…{PAGE}
+{FB 00}(The
+chairman is
+crying…)
+Um… Mr.
+Chairman?{PAGE}
+{FB 1D}{F9 14 01 02}Hm?… Oh,
+you're Mr.
+Mouri's
+boy. What is
+it?{PAGE}
+{FB 00}What is
+"Saito
+Electric"?{PAGE}
+{FB 1D}Saito
+Electric is
+an
+affiliate of
+our Kosaka
+Railway.
+The rescue
+team that
+came when
+the train
+stopped
+earlier
+were Saito
+Electric
+people too.
+Why do you
+know about
+that, boy?{PAGE}
+{FB 00}Hmm… I see.
+Thank you,
+Mr.
+Chairman!{F9 0B 01}
 
 --- 0A:6210 ---  CASE_A.083
 # JP | {FB 00}{F9 14 00 01}{F9 14 01 03}あっ、そうだ！
@@ -1131,14 +2346,36 @@ TODO
 # JP | はんにんだと？！
 # JP | ・・・わかった
 # JP | てはいしよう{F9 0B 00}{F9 0D 1F}
-TODO
+{FB 00}{F9 14 00 01}{F9 14 01 03}Oh, that's
+right! Mr.
+Mouri said
+he's figured
+out who
+really
+killed
+Junko, and
+he wants
+everyone
+gathered in
+the
+library!{PAGE}
+{FB 1D}What?! The
+real
+culprit?!
+…Very well,
+I'll arrange
+it.{F9 0B 00}{F9 0D 1F}
 
 --- 0A:629A ---  CASE_A.084
 # JP | {FB 00}これで　しんはんにんが
 # JP | わかったぞ
 # JP | はやく　オッチャンを
 # JP | よびにいかなくちゃ
-TODO
+{FB 00}Now I know
+the real
+culprit. I
+have to go
+get Uncle!
 
 --- 0A:62C3 ---  CASE_A.085
 # JP | {FB 0D}チクショー！　あと
@@ -1155,7 +2392,27 @@ TODO
 # JP | きてくださいって{PAGE}
 # JP | {FB 0C}かいちょうが・・・？
 # JP | チッ　しょうがねえな{F9 0C 0A}
-TODO
+{FB 0D}Dammit! I
+only needed
+one more…{PAGE}
+{FB 00}(Honestly, a
+grown man…)
+Mister!
+Mister!{PAGE}
+{FB 0C}Shut up,
+Conan. Kids,
+go away!{PAGE}
+{FB 00}The chairman
+says he has
+something
+important to
+tell you, so
+please come
+to the
+library.{PAGE}
+{FB 0C}The
+chairman…?
+Tch, fine.{F9 0C 0A}
 
 --- 0A:635B ---  CASE_A.086
 # JP | {FB 00}ひじょうドアが
@@ -1171,7 +2428,29 @@ TODO
 # JP | そうか！　わかったぞ
 # JP | もうひとつの
 # JP | トリックが・・・！{F9 1C}
-TODO
+{FB 00}The
+emergency
+door is
+open…{PAGE}
+Hm? There's
+a mark on
+the floor
+where it
+opened… It
+wasn't made
+just now…!{PAGE}
+If I
+remember
+right, you
+can pass
+from room to
+room
+through
+these. I
+see! Now
+I've got the
+other
+trick…!{F9 1C}
 
 --- 0A:63E8 ---  CASE_A.008
 # JP | {FB 0D}あーっ、チクショー！
@@ -1181,7 +2460,18 @@ TODO
 # JP | ガキは　はやくねろ！{PAGE}
 # JP | {FB 00}（まったく　いいオトナが
 # JP | ・・・）
-TODO
+{FB 0D}Aaagh,
+dammit! I
+only needed
+one more…
+It's because
+you brats
+talked to
+me! Kids
+should be
+in bed!{PAGE}
+{FB 00}(Honestly, a
+grown man…)
 
 --- 0A:6436 ---  CASE_A.009
 # JP | {FB 20}こんなときまで　しごとの
@@ -1189,7 +2479,14 @@ TODO
 # JP | いいじゃないか
 # JP | ボクは　バーで　1ぱい
 # JP | のんでくるよ
-TODO
+{FB 20}We don't
+have to talk
+about work
+even now, do
+we? I'm
+going to
+the bar for
+a drink.
 
 --- 0A:646B ---  CASE_A.010
 # JP | {FB 23}よく　そんな　ノンキな
@@ -1199,7 +2496,17 @@ TODO
 # JP | わかっているの？{PAGE}
 # JP | {FB 00}ここは　とりこみちゅう
 # JP | らしいな・・・
-TODO
+{FB 23}How can you
+be so
+carefree?
+Do you know
+what state
+our company
+is in right
+now?{PAGE}
+{FB 00}Looks like
+they're busy
+here…
 
 --- 0A:64BC ---  CASE_A.011
 # JP | {FB 00}はいばらの　すがたが
@@ -1214,14 +2521,37 @@ TODO
 # JP | {FB 02}・・・おだいじに
 # JP | へいじにいちゃん
 # JP | （アホか・・・）
-TODO
+{FB 00}I don't see
+Haibara
+anywhere…
+Hey,
+Hattori, are
+you asleep
+already?{PAGE}
+{FB 2D}Don't be
+daft… Cough…
+That cheeky
+brat Haibara
+gave me her
+cold…
+Cough,
+cough!{PAGE}
+{FB 02}…Get well
+soon, Heiji.
+(Idiot…)
 
 --- 0A:653C ---  CASE_A.012
 # JP | {FB 28}しごとがいそがしくて
 # JP | ばんさんかいには
 # JP | でられなかったが　わしが
 # JP | いしの　なかお　だ
-TODO
+{FB 28}I was too
+busy to
+attend the
+dinner
+party, but
+I'm Nakao,
+the doctor.
 
 --- 0A:6569 ---  CASE_A.013
 # JP | {FB 28}{F9 14 01 00}だから　さっきから
@@ -1237,7 +2567,28 @@ TODO
 # JP | {FB 00}（うーん　オッチャン
 # JP | だったら　きっと
 # JP | そうするだろうな・・・）
-TODO
+{FB 28}{F9 14 01 00}As I keep
+telling you,
+I'm only
+taking
+medicine to
+the
+chairman's
+room.{PAGE}
+{FB 26}You say
+that, but
+you're
+going to
+stop at that
+bar on the
+way, aren't
+you? I'm
+coming with
+you.{PAGE}
+{FB 00}(Hmm, Uncle
+would do
+exactly
+that…)
 
 --- 0A:65FC ---  CASE_A.015
 # JP | {FB 19}あら、もうりたんていの
@@ -1257,14 +2608,41 @@ TODO
 # JP | あるの
 # JP | また　あした
 # JP | あそびましょうね
-TODO
+{FB 19}Oh, it's
+Detective
+Mouri's
+kids. Good
+evening.{PAGE}
+{FB 00}Good
+evening, Ms.
+Hikari.{PAGE}
+{FB 09}U-um! I'm a
+huge fan of
+yours, Ms.
+Hikari!{PAGE}
+{FB 11}A-actually,
+so am I!!{PAGE}
+{FB 0B}M-me too, me
+too!!{PAGE}
+{FB 19}Hehe… Thank
+you. But I
+have some
+business to
+discuss now.
+Let's play
+tomorrow.
 
 --- 0A:66A6 ---  CASE_A.014
 # JP | {FB 1A}ゴメンね　せっかく
 # JP | きてくれたのに{PAGE}
 # JP | {FB 02}いいえ　それじゃ
 # JP | おやすみなさい
-TODO
+{FB 1A}Sorry, after
+you came all
+this way.{PAGE}
+{FB 02}That's okay.
+Good night,
+then.
 
 --- 0A:66CE ---  CASE_A.016
 # JP | {FB 2B}せいびのほうが
@@ -1282,7 +2660,32 @@ TODO
 # JP | {FB 00}なんか　むずかしい
 # JP | はなしを　してるみたい
 # JP | だな・・・
-TODO
+{FB 2B}I was too
+busy with
+maintenance
+to attend
+the dinner
+party, but
+I'm Sakai,
+the chief
+designer.{PAGE}
+{FB 1D}{F9 14 02 03}We'll
+discuss that
+matter at
+breakfast
+tomorrow.{PAGE}
+{FB 2B}Understood.
+I'll contact
+you about
+it later
+too.{PAGE}
+{FB 00}Sounds like
+they're
+talking
+about
+something
+compli-
+cated…
 
 --- 0A:670C ---  CASE_A.017
 # JP | {FB 1D}{F9 14 02 03}そのけんに　かんしては
@@ -1294,7 +2697,23 @@ TODO
 # JP | {FB 00}なんか　むずかしい
 # JP | はなしを　してるみたい
 # JP | だな・・・
-TODO
+{FB 1D}{F9 14 02 03}We'll
+discuss that
+matter at
+breakfast
+tomorrow.{PAGE}
+{FB 2B}Understood.
+I'll contact
+you about
+it later
+too.{PAGE}
+{FB 00}Sounds like
+they're
+talking
+about
+something
+compli-
+cated…
 
 --- 0A:677C ---  CASE_A.018
 # JP | {FB 02}こんにちは
@@ -1302,7 +2721,13 @@ TODO
 # JP | {FB 16}こんにちは　たしか
 # JP | コナンくん　ていうのよね
 # JP | よろしく
-TODO
+{FB 02}Hello,
+Junko.{PAGE}
+{FB 16}Hello.
+You're
+Conan,
+right? Nice
+to meet you.
 
 --- 0A:67AA ---  CASE_A.019
 # JP | {FB 02}こんにちは
@@ -1311,12 +2736,22 @@ TODO
 # JP | もうりたんていと
 # JP | いっしょに　いたコだね
 # JP | よろしく
-TODO
+{FB 02}Hello,
+Takashi.{PAGE}
+{FB 14}Hello.
+You're the
+boy who was
+with
+Detective
+Mouri,
+right? Nice
+to meet you.
 
 --- 0A:67DF ---  CASE_A.048
 # JP | {FB 20}せっかくのりょこうが
 # JP | だいなしだな
-TODO
+{FB 20}So much for
+our trip.
 
 --- 0A:67F3 ---  CASE_A.049
 # JP | {FB 17}{F9 14 02 01}{F9 14 03 03}まだ　かれがはんにんだと
@@ -1324,17 +2759,30 @@ TODO
 # JP | ・・・かいちょうさんの
 # JP | ようすもすこしヘンだった
 # JP | じゃない
-TODO
+{FB 17}{F9 14 02 01}{F9 14 03 03}It's not
+decided that
+he's the
+culprit yet…
+And the
+chairman
+was acting a
+little
+strange,
+wasn't he?
 
 --- 0A:6835 ---  CASE_A.050
 # JP | {FB 1A}{F9 14 02 01}{F9 14 03 03}どうして　あんなことに
 # JP | なったのかしら・・・
-TODO
+{FB 1A}{F9 14 02 01}{F9 14 03 03}How could
+this have
+happened…
 
 --- 0A:6856 ---  CASE_A.052
 # JP | {FB 23}どうして　こんなことに
 # JP | なったのかしら・・・
-TODO
+{FB 23}How could
+this have
+happened…
 
 --- 0A:686F ---  CASE_A.053
 # JP | {FB 20}1人で　きたのか・・・？
@@ -1348,13 +2796,36 @@ TODO
 # JP | んだから　しんぱいするな{PAGE}
 # JP | {FB 00}”ボクたちのこと”・・・
 # JP | ってなんのことだ・・・？
-TODO
+{FB 20}You came
+alone…?
+Where's the
+doctor?{PAGE}
+{FB 26}He's busy
+with Junko's
+body… I
+feel uneasy.{PAGE}
+{FB 20}This case
+has nothing
+to do with
+our
+business, so
+don't
+worry.{PAGE}
+{FB 00}"Our
+business"…
+What are
+they talking
+about…?
 
 --- 0A:6900 ---  CASE_A.055
 # JP | {FB 1D}やはり　あのおとこを
 # JP | このツアーに　つれてくる
 # JP | べきじゃなかった・・・
-TODO
+{FB 1D}I never
+should have
+brought
+that man on
+this tour…
 
 --- 0A:6926 ---  CASE_A.056
 # JP | {FB 2B}だから　わたしも
@@ -1366,7 +2837,18 @@ TODO
 # JP | {FB 0C}フーム　すると
 # JP | のがみさんの
 # JP | おとうさんは・・・
-TODO
+{FB 2B}That's what
+I told you.
+The son of
+President
+Nogami of
+Seikyu
+Railway
+can't be
+trusted.{PAGE}
+{FB 0C}Hmm, so Mr.
+Nogami's
+father is…
 
 --- 0A:6987 ---  CASE_A.067
 # JP | {FB 28}やれやれ　せっかくの
@@ -1378,14 +2860,32 @@ TODO
 # JP | {FB 00}ここには　なにも
 # JP | てがかりに　なるような
 # JP | ものは　ないな・・・
-TODO
+{FB 28}Good grief,
+so much for
+my
+vacation.{PAGE}
+{FB 26}It can't be
+helped. The
+chairman's
+granddaugh-
+ter was
+murdered.{PAGE}
+{FB 00}Nothing here
+that could
+be a clue…
 
 --- 0A:69EE ---  CASE_A.075
 # JP | {FB 05}どこにいってたの
 # JP | コナンくん　おとうさんに
 # JP | みつかったら　また
 # JP | しかられるわよ
-TODO
+{FB 05}Where have
+you been,
+Conan? If
+Dad finds
+you, he'll
+scold you
+again.
 
 --- 0A:6A18 ---  CASE_A.076
 # JP | {FB 28}おまえ、あの
@@ -1403,11 +2903,26 @@ TODO
 # JP | いるというので　その
 # JP | おはなしを　きいていた
 # JP | だけです
-TODO
-
---- 0A:6ABB ---  (continuation)
-# JP | カべカべカべカべキべシべキべシべガ
-TODO
+{FB 28}You, how do
+you know
+that Saeki
+man?{PAGE}
+{FB 26}What?…
+Wh-what do
+you mean?{PAGE}
+{FB 28}I heard you
+two were
+whispering
+in the
+dining car.{PAGE}
+{FB 26}It was
+nothing. His
+company
+imports
+jewelry, so
+I was just
+asking him
+about it.
 
 --- 0A:6B2B ---  FINALE_A.000
 # JP | {FB 05}おとうさん！
@@ -1428,7 +2943,36 @@ TODO
 # JP | ますいじゅうで
 # JP | オッチャンを　ねむらせて
 # JP | {FB 0F}・・・{W}
-TODO
+{FB 05}Dad! Is it
+true you
+know who
+the real
+culprit is?!{PAGE}
+{FB 20}Wasn't that
+case already
+closed?{PAGE}
+{FB 17}To hear a
+brilliant
+deduction
+from
+"Sleeping
+Kogoro" in
+person… How
+wonderful!
+Tell us the
+real
+culprit,
+quick.{PAGE}
+{FB 0C}The real
+culprit?
+What on
+earth…{PAGE}
+{FB 04}I put Uncle
+to sleep
+with my
+wristwatch
+tranquilizer
+gun…{FB 0F} …{W}
 
 --- 0A:6BE5 ---  FINALE_A.001
 # JP | {FB 03}・・・わかりましたよ
@@ -1441,7 +2985,23 @@ TODO
 # JP | めいたんてい
 # JP | もうりこごろう　とも
 # JP | あろうものが！{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you, Mr.
+Sakai!{PAGE}
+{FB 2B}Heh… What's
+gotten into
+you? This,
+from the
+great
+detective
+Kogoro
+Mouri!{W}
 
 --- 0A:6C51 ---  FINALE_A.002
 # JP | {FB 03}まず　わたしは
@@ -1483,7 +3043,61 @@ TODO
 # JP | おめにかけましょう
 # JP | コナン、おしえたとおりに
 # JP | ほんを　うごかすんだ{W}
-TODO
+{FB 03}First, I
+noticed that
+the
+bloodstains
+at the scene
+were wrong.
+A single
+stab to the
+throat
+would spill
+a lot of
+blood and
+leave
+spatter on
+the wall…
+Yet the
+stain on the
+sheet was
+small, and
+there was
+hardly any
+blood on the
+wall… In
+other
+words, Junko
+was killed
+somewhere
+else and
+carried to
+her room
+afterwards.{PAGE}
+The culprit
+made it look
+as if
+Takashi had
+taken Junko
+out, led
+her to the
+library, and
+killed her
+right here!{PAGE}
+{FB 2B}Oh? Yet
+there's no
+blood here,
+nor any sign
+it was wiped
+up.{PAGE}
+{FB 03}Then let me
+show you the
+real murder
+scene.
+Conan, move
+the books
+the way I
+taught you.{W}
 
 --- 0A:6DED ---  FINALE_A.003
 # JP | {FC 05}{FB 18}ああっ？！{PAGE}
@@ -1572,14 +3186,149 @@ TODO
 # JP | ながれた　ちは
 # JP | シートの　なかに
 # JP | のこったまま・・・{W}
-TODO
+{FC 05}{FB 18}Ah?!{PAGE}
+{FB 21}Wh-what is
+this…!!{PAGE}
+{FB 24}Guns… and so
+many of
+them…{PAGE}
+{FB 1E}Wh-what is
+the meaning
+of this…
+Who put
+these on my
+Japanesque-
+…?!{PAGE}
+{FB 03}It was Junko
+who told me
+the secret
+of this
+hidden door…{PAGE}
+With the
+coded notes
+in her
+script, by
+selfishly
+asking to
+change our
+next play
+from "Romeo
+and Juliet"
+to "The
+Merchant of
+Venice", and
+by saying it
+unnaturally
+loudly, she
+tried
+somehow to
+pass the
+secret of
+this door
+on to us…{PAGE}
+When she
+learned the
+secret, she
+must have
+been unlucky
+enough to
+be seen by
+the culprit,
+who
+threatened
+to kill
+Takashi if
+she told
+anyone…{PAGE}
+She spoke
+strangely
+loudly, and
+she didn't
+mutter while
+reading her
+script,
+because she
+was afraid
+the culprit
+in the next
+room would
+suspect
+she'd told
+Takashi the
+secret.{PAGE}
+{FB 12}Junko… To
+protect me…{PAGE}
+{FB 03}And inside
+this hidden
+door: a
+bloody
+plastic
+sheet and
+this timed
+crossbow…{PAGE}
+At five
+a.m., Mr.
+Sakai
+entered
+Junko's room
+through the
+emergency
+door.{PAGE}
+He put
+Takashi to
+sleep with
+an
+anesthetic,
+put on
+Takashi's
+jacket to
+pass as
+him, and led
+Junko to the
+library.{PAGE}
+There, he
+knocked
+Junko out
+with the
+anesthetic
+and wrapped
+her in this
+plastic
+sheet.{PAGE}
+Then he set
+the crossbow
+to fire
+automati-
+cally at the
+time of the
+murder.{PAGE}
+When the
+time came,
+the
+crossbow
+fired inside
+the empty
+hidden room
+and struck
+Junko in
+the throat.
+The blood
+stayed
+inside the
+sheet…{W}
 
 --- 0A:714C ---  FINALE_A.004
 # JP | {FB 2B}・・・だいたい　わたしは
 # JP | はんこうの　あったとき
 # JP | かいちょうと　しょくじを
 # JP | していたんですよ{W}
-TODO
+{FB 2B}…Besides, at
+the time of
+the murder,
+I was having
+breakfast
+with the
+chairman.{W}
 
 --- 0A:717E ---  FINALE_A.005
 # JP | {FB 03}そのとおり・・・
@@ -1593,7 +3342,20 @@ TODO
 # JP | げんばに　いなくても
 # JP | じゅんこさんを
 # JP | ころせる　ほうほうが！{W}
-TODO
+{FB 03}Exactly… In
+this case,
+everyone
+except
+Takashi had
+an alibi…
+But I found
+a way to
+kill Junko
+without
+being at the
+scene at
+the time of
+the murder!{W}
 
 --- 0A:71EB ---  FINALE_A.007
 # JP | {FB 03}あなたは　あの
@@ -1634,7 +3396,71 @@ TODO
 # JP | いたんだ　そのこえを
 # JP | ここにいる　ぜんいんが
 # JP | きいているんだからな！{W}
-TODO
+{FB 03}During the
+blackout,
+you went
+back to the
+murder
+scene,
+returned
+Junko in the
+sheet to
+room 301,
+and
+scattered
+the blood
+from the
+sheet
+around the
+room to make
+it look
+right. Then
+you put the
+knife in
+Takashi's
+bag and went
+back to
+your own
+room through
+the same
+emergency
+door you
+came in by…
+That's when
+opening the
+door left a
+mark on the
+floor…{PAGE}
+As for this
+crossbow,
+it's called
+a survival
+trap,
+adapted
+from a trap
+for catching
+animals…
+Mr. Sakai, I
+hear hunting
+is your
+hobby.{PAGE}
+{FB 2B}…Anyone
+could rig
+something
+like that.
+Besides,
+during the
+blackout I
+was in the
+conductor's
+room the
+whole time
+giving
+repair
+orders.
+Everyone
+here heard
+my voice!{W}
 
 --- 0A:7376 ---  FINALE_A.006
 # JP | {FB 03}あなたは　さも
@@ -1662,7 +3488,43 @@ TODO
 # JP | この　なかみは　きっと
 # JP | あなたの　にもつから
 # JP | でてくる　はずだ{W}
-TODO
+{FB 03}You faked a
+breakdown to
+cause the
+blackout so
+you could
+move
+Junko's
+body… And
+while you
+moved it,
+you played a
+running
+repair
+commentary
+you'd
+recorded in
+advance on
+the train's
+announcement
+tape, so it
+seemed you
+were in the
+conductor's
+room!{PAGE}
+Earlier, the
+children
+found this
+empty
+cassette
+case in the
+conductor's
+room. I'm
+sure the
+tape will
+turn up in
+your
+luggage.{W}
 
 --- 0A:7478 ---  FINALE_A.008
 # JP | {FB 03}それに　この
@@ -1675,7 +3537,23 @@ TODO
 # JP | そとで　こうじをするとき
 # JP | あめかぜを　ふせぐために
 # JP | そなえてある　ものです{W}
-TODO
+{FB 03}And this
+plastic
+sheet has
+the name
+"Saito
+Electric"
+on it… These
+sheets are
+kept on
+board to
+keep off
+wind and
+rain when
+work is done
+outside the
+train in an
+emergency.{W}
 
 --- 0A:74E7 ---  FINALE_A.009
 # JP | {FB 03}ていでんの　トリック
@@ -1699,7 +3577,36 @@ TODO
 # JP | ・・・いや
 # JP | オンナってのは　まったく
 # JP | たいしたもんだぜ・・・{W}
-TODO
+{FB 03}Add the
+blackout
+trick… and
+the only
+person who
+could do
+all this is
+you, Mr.
+Sakai…!{PAGE}
+{FB 2B}Well, a fine
+deduction.
+Heh… You
+win. You
+deserve to
+be called a
+great
+detective… I
+thought my
+plan was
+perfect…
+That girl
+didn't even
+change color
+when I came
+to take her
+out…
+Actresses…
+no, women…
+are really
+something…{W}
 
 --- 0A:75C9 ---  FINALE_A.010
 # JP | {FB 03}・・・わかりましたよ
@@ -1727,7 +3634,43 @@ TODO
 # JP | このワシを　てきに
 # JP | まわして　タダですむと
 # JP | おもうなよ・・・！！{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you, Mr.
+Chairman!{PAGE}
+{FB 1D}Wh-what?!
+You say I
+killed my
+own beloved
+granddaugh-
+ter?! Then
+show me
+where your
+proof is!{PAGE}
+{FB 03}The proof…
+isn't
+complete
+yet. But
+once the
+police look
+into it at
+the station,
+it'll be
+clear right
+away.{PAGE}
+{FB 1D}Grr…
+Remember
+this. Don't
+think you
+can make an
+enemy of me
+and get away
+with it…!!{W}
 
 --- 0A:76D3 ---  FINALE_A.014
 # JP | {FB 03}・・・わかりましたよ
@@ -1755,7 +3698,46 @@ TODO
 # JP | もうりこごろうが
 # JP | せけんの　ものわらいに
 # JP | なるひが　たのしみだ{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you, Dr.
+Nakao!{PAGE}
+{FB 29}Wh-what?!
+Me, kill the
+young lady?
+Nonsense!!
+What proof
+do you have
+for such a
+false
+charge?!{PAGE}
+{FB 03}The proof…
+isn't
+complete
+yet. But
+once the
+police look
+into it at
+the station,
+it'll be
+clear right
+away.{PAGE}
+{FB 28}Very well,
+investigate
+all you
+like. I look
+forward to
+the day the
+great Kogoro
+Mouri
+becomes a
+laughing-
+stock.{W}
 
 --- 0A:77DD ---  FINALE_A.018
 # JP | {FB 03}・・・わかりましたよ
@@ -1784,7 +3766,44 @@ TODO
 # JP | わたくしの　べんごしも
 # JP | きていただくように
 # JP | てはいしておきますわ{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you, Keiko!{PAGE}
+{FB 27}Me, the
+culprit…?
+Ohohoho…!!
+What an
+amusing
+thing to
+say, for the
+great
+detective
+Kogoro
+Mouri. Where
+is your
+proof?{PAGE}
+{FB 03}The proof…
+isn't
+complete
+yet. But
+once the
+police look
+into it at
+the station,
+it'll be
+clear right
+away.{PAGE}
+{FB 26}Then I'll
+arrange for
+my lawyer
+to meet us
+at the
+station.{W}
 
 --- 0A:78F3 ---  FINALE_A.012
 # JP | {FB 03}・・・わかりましたよ
@@ -1819,7 +3838,54 @@ TODO
 # JP | だいファンだったのに
 # JP | ・・・それももう
 # JP | おわりですわね{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you, Ms.
+Hikari!{PAGE}
+{FB 17}Me, the
+culprit…?
+Ahahaha… As
+expected of
+a great
+detective.
+What a
+unique
+deduction…
+But although
+I've killed
+people in
+movies, I've
+never become
+a real
+murderer.
+Besides,
+where is
+your proof
+that I'm the
+culprit?{PAGE}
+{FB 03}The proof…
+isn't
+complete
+yet. But
+once the
+police look
+into it at
+the station,
+it'll be
+clear right
+away.{PAGE}
+{FB 17}What a pity,
+Mr. Mouri. I
+was a big
+fan of
+yours… but
+that's over
+now.{W}
 
 --- 0A:7A55 ---  FINALE_A.016
 # JP | {FB 03}・・・わかりましたよ
@@ -1848,7 +3914,43 @@ TODO
 # JP | けいさつに　しらべて
 # JP | もらえば　きっと
 # JP | わかります・・・！！{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you, Ms.
+Kodama!{PAGE}
+{FB 1B}What?!
+M-me?!
+B-but… What
+proof could
+you have to
+say such a
+thing?!{PAGE}
+{FB 03}The proof…
+isn't
+complete
+yet. But
+once the
+police look
+into it at
+the station,
+it'll be
+clear right
+away.{PAGE}
+{FB 1A}This is too
+much… Me,
+kill Junko…
+That's
+impossible.
+If the
+police
+investigate,
+they'll
+see…!!{W}
 
 --- 0A:7B72 ---  FINALE_A.011
 # JP | {FB 03}・・・わかりましたよ
@@ -1876,7 +3978,45 @@ TODO
 # JP | わたしも　えきについたら
 # JP | べんごしを　よんで
 # JP | いただくことにするわ{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you, Ms.
+Yamate!{PAGE}
+{FB 24}Me, the
+culprit…?
+My! So even
+great
+detectives
+make
+mistakes.
+Where on
+earth is
+your proof
+that I'm the
+culprit?{PAGE}
+{FB 03}The proof…
+isn't
+complete
+yet. But
+once the
+police look
+into it at
+the station,
+it'll be
+clear right
+away.{PAGE}
+{FB 23}Is that so?
+Then I'll
+have my
+lawyer
+called once
+we reach
+the station.{W}
 
 --- 0A:7C89 ---  FINALE_A.015
 # JP | {FB 03}・・・わかりましたよ
@@ -1906,7 +4046,50 @@ TODO
 # JP | つぎのえきに　つきしだい
 # JP | べんごしを　よばせて
 # JP | もらうことに　しますよ{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you, Mr.
+Saeki!{PAGE}
+{FB 20}Me, the
+culprit? You
+gather
+everyone
+here, and
+this is
+what you
+come up
+with…
+Ridiculous!
+Where is
+your proof
+that I did
+it?!{PAGE}
+{FB 03}The proof…
+isn't
+complete
+yet. But
+once the
+police look
+into it at
+the station,
+it'll be
+clear right
+away.{PAGE}
+{FB 20}Thanks, but
+that's a
+waste of
+time… I'll
+be calling
+my lawyer
+as soon as
+we reach the
+next
+station.{W}
 
 --- 0A:7DC0 ---  FINALE_A.017
 # JP | {FB 03}・・・わかりましたよ
@@ -1936,7 +4119,48 @@ TODO
 # JP | もらうことに　しましょう{PAGE}
 # JP | {FB 12}お、おねがいします
 # JP | ・・・{W}
-TODO
+{FB 03}…I've worked
+it out. The
+person who
+really
+killed
+Junko. The
+culprit is…
+you,
+Takashi!{PAGE}
+{FB 12}What?! N-no!
+Please, Mr.
+Mouri, look
+into it
+again!!
+Someone
+planted that
+knife to
+frame me!{PAGE}
+{FB 03}To tell the
+truth, I'm
+not quite
+sure you're
+the real
+culprit
+either… But
+for now,
+you're the
+only one
+with both a
+motive and
+evidence
+against you…
+When we
+reach the
+next
+station,
+we'll have
+the police
+look into
+it more
+closely.{PAGE}
+{FB 12}P-please…{W}
 
 --- 0A:7EF7 ---  FINALE_A.013
 # JP | {W}

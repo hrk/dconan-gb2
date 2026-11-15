@@ -67,7 +67,7 @@ NEW_CODE_BASE = 0x20
 CODES = {}
 for i, ch in enumerate(NEW_CHARS): CODES[ch] = NEW_CODE_BASE + i
 # pre-existing GB2 glyphs we keep (code -> glyph = code - 0x78)
-CODES.update({' ': 0xA4, '!': 0x9E, '?': 0xA1, '+': 0xA5, '~': 0xA9})
+CODES.update({' ': 0xA4, '!': 0x9E, '?': 0xA1, '+': 0xA5, '~': 0xA9, '[': 0xB2, ']': 0xB3})
 for i in range(10): CODES[str(i)] = 0x78 + i
 for i in range(26): CODES[chr(65 + i)] = 0x82 + i
 assert max(CODES[c] for c in NEW_CHARS) < 0x58   # stay in the plain-code range 0x19-0x57

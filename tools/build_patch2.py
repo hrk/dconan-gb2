@@ -44,6 +44,8 @@ def main(tdir='../translation', out_rom='../build/conan2_en.gb', out_ips='../bui
     rom_path = os.environ.get('CONAN2_ROM', 'conan2.gb')
     orig = open(rom_path, 'rb').read()
     if hashlib.sha1(orig).hexdigest() != SHA1: raise SystemExit('ERROR: %s is not the expected original ROM' % rom_path)
+    import check_overlap
+    if check_overlap.main(): raise SystemExit('ERROR: a message overlaps a pointer table (see above)')
     seeds, msgs = msgbuild()
     tr = read_translations(tdir)
     new = {}; errors = 0; warnings = 0

@@ -15,6 +15,8 @@ SEED_TABLES = [
     (0x0E, 0x4082, 6, 0x0E), (0x0E, 0x6D8D, 9, 0x0E),
 ]
 HARD = [(0x0B, 0x5754), (0x0B, 0x568A)]
+# Data blocks that happen to parse as text right after a real message (found while translating). The chain stops there.
+NOT_TEXT = {(0x08, 0x7C8F), (0x0A, 0x6ABB), (0x0B, 0x4945), (0x0B, 0x595F), (0x08, 0x7C38), (0x0B, 0x54E4)}
 def good(t):
     ch = sum(1 for x in t if x[0] == 'ch')
     return ch >= 2 and all(char(x[1]) for x in t if x[0] == 'ch')
@@ -32,7 +34,7 @@ def build():
     msgs = {}
     for b, a in sorted(seeds):
         first = True
-        while (b, a) not in msgs:
+        while (b, a) not in msgs and (b, a) not in NOT_TEXT:
             try: t, e = tokenize(R, off(b, a), 0x4000)
             except Exception: break
             if e > off(b, 0x8000): break
