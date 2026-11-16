@@ -54,7 +54,10 @@ def to_lines(toks, glyph=jp_char):
             lines[-1] += '{W}'; lines.append('')
         else: lines[-1] += _tok_str(x)
         i += 1
-    if len(lines) > 1 and lines[-1] == '' : lines.pop()          # message ended right after a break
+    if len(lines) > 1 and lines[-1] == '':
+        lines.pop()
+        if not (lines[-1].endswith('{PAGE}') or lines[-1].endswith('{W}')):
+            lines[-1] += '{NL}'          # trailing FD before FF, written explicitly (blank lines are trimmed)
     return lines
 
 # ---------- template lines -> bytes ----------
@@ -126,6 +129,8 @@ if __name__ == '__main__':
     for (b, a), (l, t) in sorted(msgs.items()):
         lines = to_lines(t)
         back = from_lines(lines, jp_encode)
+        from msgset import is_split
+        if is_split(t): back = back[:-1]          # first part of a split message: no FF
         if back != bytes(R[off(b, a):off(b, a) + l]):
             fails += 1
             if fails <= 5: print('MISMATCH %02X:%04X' % (b, a), lines[:4])

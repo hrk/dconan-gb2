@@ -7,12 +7,12 @@ from relocate import prefix_len
 
 TABLE_NAMES = {
     (0x0B, 0x74C9): 'COM', (0x0A, 0x4000): 'CASE_A', (0x0D, 0x4000): 'CASE_B', (0x0E, 0x4000): 'CASE_C',
-    (0x0E, 0x6D85): 'CASE_D', (0x08, 0x6A8C): 'NOTE', (0x08, 0x7C3C): 'NOTE2', (0x09, 0x5B16): 'FINALE_C',
+    (0x0E, 0x6D85): 'CASE_D', (0x01, 0x4BF6): 'PROFILE', (0x08, 0x6A8C): 'NOTE', (0x08, 0x7C3C): 'NOTE2', (0x09, 0x5B16): 'FINALE_C',
     (0x0A, 0x6B05): 'FINALE_A', (0x0B, 0x59A9): 'FINALE_B',
 }
-BANK_TITLES = {0x08: 'deduction notebook texts', 0x09: 'accusation scene (bytecode table 09:5B16)',
+BANK_TITLES = {0x01: 'character profiles (pause menu)', 0x08: 'deduction notebook texts', 0x09: 'accusation scene (bytecode table 09:5B16)',
                0x0A: 'case table 0A:4000 + accusation scene 0A:6B05', 0x0B: 'common texts, first dialogue, endings',
-               0x0D: 'case table 0D:4000', 0x0E: 'case tables 0E:4000 and 0E:6D85 (hidden case?)'}
+               0x0D: 'case table 0D:4000', 0x0E: 'case tables 0E:4000 and 0E:6D85 (hidden case?)', 0x0F: 'bomb-defusal minigame (hidden case D)'}
 
 def labels():
     lab = {}

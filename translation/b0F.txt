@@ -1,0 +1,142 @@
+# GB2 translation file: bank 0F - bomb-defusal minigame (hidden case D)
+# Generated from tools/tl_b0F.py by tl_tool.py: edit here OR there, not both (re-running overwrites).
+# Format: see translate2.py.
+
+--- 0F:4433 ---  HARDCODED
+# JP | {FB 2D}ちょっとまて　くどう！！
+# JP | このばくだんは・・・
+# JP | まえにオヤジに{PAGE}
+# JP | みせてもろたんと
+# JP | おんなじや！！{PAGE}
+# JP | {FB 01}なに！？
+# JP | ほんとうか　はっとり！{PAGE}
+# JP | {FB 2D}ホンマや！{PAGE}
+{FB 2D}Hold on,
+Kudo!! This
+bomb… It's
+the same as
+one my old
+man showed
+me before!!{PAGE}
+{FB 01}What?!
+Really,
+Hattori?{PAGE}
+{FB 2D}Really!{PAGE}
+
+--- 0F:4485 ---  HARDCODED
+# JP | ええか　このばくだんは
+# JP | ボタンしきに　なっとって{PAGE}
+# JP | 20の　かいじょボタンを
+# JP | おさなあかん{PAGE}
+# JP | どのボタンかは　まいかい
+# JP | かわるんで　わからへん{PAGE}
+# JP | かいじょボタンを　おすと
+# JP | すうじがでる{PAGE}
+# JP | このすうじはそのボタンの
+# JP | まわりに{PAGE}
+# JP | いくつ　さどうボタン
+# JP | があるんかを　しめしとる{PAGE}
+# JP | 4つ　さどうボタンを
+# JP | おしてしまうと
+# JP | アウトや！{PAGE}
+# JP | わかったか？
+# JP | 　はい
+# JP | 　いいえ{F7}
+Listen. This
+bomb works
+with
+buttons.{PAGE}
+Ya gotta
+press the 20
+safe
+buttons.{PAGE}
+Which ones
+they are
+changes
+every time,
+so ya can't
+know.{PAGE}
+Press a safe
+button and a
+number
+shows up.{PAGE}
+That number
+tells ya how
+many
+trigger
+buttons are
+around that
+button.{PAGE}
+Press 4
+trigger
+buttons and
+you're done
+for!{PAGE}
+Got it?
+ Yes
+ No{F7}
+
+--- 0F:4539 ---  HARDCODED
+# JP | {CLR}{FB 00}
+TODO
+
+--- 0F:453D ---  HARDCODED
+# JP | {FB 00}うーん
+# JP | つぎはどれにしよう？{NL}
+{FB 00}Hmm… Which
+one next?{NL}
+
+--- 0F:454F ---  (continuation)
+# JP | {FB 01}ヤベッ！！
+# JP | まちがっちまった！！
+{FB 01}Uh-oh!! I
+got it
+wrong!!
+
+--- 0F:4562 ---  (continuation)
+# JP | よし！！
+# JP | あたってたみたいだ・・・{NL}
+All right!!
+Nailed it…{NL}
+
+--- 0F:4575 ---  HARDCODED
+# JP | {FB 02}フゥ・・・
+# JP | だいじょうぶみたいだ{NL}
+{FB 02}Phew…
+Seems okay.{NL}
+
+--- 0F:4589 ---  (continuation)
+# JP | ビーーーーーーッ
+# JP | セイギョフノウニ
+# JP | ナリマシタ
+# JP | カウントダウンヲ
+# JP | サイカイシマス{W}
+BEEEEEEEP!
+CONTROL
+FAILURE.
+RESUMING
+COUNTDOWN.{W}
+
+--- 0F:45B3 ---  HARDCODED
+# JP | ピピピッ！！
+# JP | ロックカイジョ
+# JP | ゼンキノウヲテイシシマス{W}
+BEEP BEEP!!
+LOCK
+RELEASED.
+ALL
+FUNCTIONS
+HALTED.{W}
+
+--- 0F:45D0 ---  (continuation)
+# JP | {FB 01}しまった！！
+# JP | また　やっちまった・・・
+{FB 01}Damn!! I did
+it again…
+
+--- 0F:45E6 ---  (continuation)
+# JP | {FB 01}・・・
+# JP | もう　あとがない・・・
+{FB 01}… No more
+chances
+left…

@@ -1,0 +1,79 @@
+# GB2 translation file: bank 01 - character profiles (pause menu)
+# Generated from tools/tl_b01.py by tl_tool.py: edit here OR there, not both (re-running overwrites).
+# Format: see translate2.py.
+
+--- 01:4C0A ---  PROFILE.000
+# JP | {FB 1D}こうさか　たけし
+# JP | ジャパネスクごうの
+# JP | かいちょう
+{FB 1D}T. Kosaka
+Chairman of
+Japanesque
+
+--- 01:4C25 ---  PROFILE.001
+# JP | {FB 2B}さかい　そうすけ
+# JP | てつどうぎし
+# JP | こうさかのみぎうで
+{FB 2B}Sosuke Sakai
+Engineer and
+right hand
+
+--- 01:4C41 ---  PROFILE.002
+# JP | {FB 23}やまて　みか
+# JP | ぼうえきかいしゃの
+# JP | しゃちょう
+{FB 23}Mika Yamate
+President of
+trade firm
+
+--- 01:4C5A ---  PROFILE.003
+# JP | {FB 20}さえき　よういち
+# JP | やまてのひしょ
+{FB 20}Yoichi Saeki
+Yamate's
+secretary
+
+--- 01:4C6D ---  PROFILE.004
+# JP | {FB 17}ひかり　きょうこ
+# JP | うれっこじょゆう
+{FB 17}Kyoko Hikari
+Popular
+actress
+
+--- 01:4C81 ---  PROFILE.005
+# JP | {FB 1A}こだま　みちる
+# JP | ひかりの
+# JP | マネージャー
+{FB 1A}M. Kodama
+Hikari's
+manager
+
+--- 01:4C97 ---  PROFILE.006
+# JP | {FB 15}にった　じゅんこ
+# JP | だいがくせい
+# JP | こうさかのまご
+{FB 15}Junko Nitta
+Kosaka's
+grandchild
+
+--- 01:4CB1 ---  PROFILE.007
+# JP | {FB 12}のがみ　たかし
+# JP | だいがくせい
+# JP | にったのこいびと
+{FB 12}T. Nogami
+Junko's
+boyfriend
+
+--- 01:4CCB ---  PROFILE.008
+# JP | {FB 28}なかお　せいじ
+# JP | こうさかのしゅじい
+{FB 28}Seiji Nakao
+Kosaka's
+doctor
+
+--- 01:4CDF ---  PROFILE.009
+# JP | {FB 26}なかお　けいこ
+# JP | なかおいしのつま
+{FB 26}Keiko Nakao
+Wife of
+Dr. Nakao

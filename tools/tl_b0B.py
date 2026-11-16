@@ -194,7 +194,7 @@ TL = {
            "{FB 03}Yes… Ms. Kodama has an alibi… But that alibi was created, no, performed, with a truly brilliant trick…!{PAGE}"
            "Certainly you couldn't have done this alone, Ms. Kodama… But you were always perfectly playing someone's double… The person who is the real star and the culprit of these two murders is… you, Kyoko Hikari!!{PAGE}"
            "{FB 17}Kodama played my double? Hohoho! Mr. Mouri, you really are a man of humor. Do you think she could stand in for me?{PAGE}"
-           "{FB 23}Mr. Mouri, even so…{W}",
+           "{FB 23}Mr. Mouri, even so…",
 # --- first evening (common) ---
 '0B:752D': "{FB 05}You have to listen to the introductions properly.",
 '0B:7545': "{FB 00}(Ran's room and mine is room 3.){PAGE}"

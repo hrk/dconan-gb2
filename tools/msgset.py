@@ -13,8 +13,11 @@ SEED_TABLES = [
     (0x0B, 0x74ED, 5, 0x0B),
     (0x0B, 0x7507, 19, 0x0B), (0x0D, 0x4086, 12, 0x0D),
     (0x0E, 0x4082, 6, 0x0E), (0x0E, 0x6D8D, 9, 0x0E),
+    (0x01, 0x4BF6, None, 0x01),   # character profiles (pause menu -> Profile), code 0x3907
 ]
-HARD = [(0x0B, 0x5754), (0x0B, 0x568A)]
+HARD = [(0x0B, 0x5754), (0x0B, 0x568A),
+        # bank 15 = bomb-defusal minigame (hidden case D), set via 0F:441E/442A (bank 0F explicit)
+        (0x0F, 0x4433), (0x0F, 0x4485), (0x0F, 0x4539), (0x0F, 0x453D), (0x0F, 0x4575), (0x0F, 0x45B3)]
 # Data blocks that happen to parse as text right after a real message (found while translating). The chain stops there.
 NOT_TEXT = {(0x08, 0x7C8F), (0x0A, 0x6ABB), (0x0B, 0x4945), (0x0B, 0x595F), (0x08, 0x7C38), (0x0B, 0x54E4)}
 def good(t):
@@ -42,7 +45,21 @@ def build():
             first = False
             msgs[(b, a)] = (e - off(b, a), t)
             a = a + (e - off(b, a))
+    # entry points INSIDE another message (e.g. 0F:4485 inside 0F:4433): cut the outer message there. Its first part
+    # has no FF and runs on into the next one; relocate keeps them adjacent, so this still works.
+    for (b, a) in sorted(seeds):
+        for (mb, ma), (l, t) in list(msgs.items()):
+            if mb == b and ma < a < ma + l:
+                n = 0; cut = []
+                for x in t:
+                    if ma + n >= a: break
+                    cut.append(x); n += len(x) - 1
+                assert ma + n == a, 'entry %02X:%04X is not on a token boundary' % (b, a)
+                msgs[(mb, ma)] = (n, cut)
     return seeds, msgs
+
+def is_split(t):
+    return not (t and t[-1][0] == 'c' and t[-1][1] == 0xFF)
 if __name__ == '__main__':
     seeds, msgs = build()
     bad = [s for s in seeds if s not in msgs]

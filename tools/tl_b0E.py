@@ -163,11 +163,7 @@ TL = {
            "{FB 2D}Hmm, that's true… Seen that way, the note makes more sense.{PAGE}"
            "{FC 00}So his wife really did kill herself? …Well, fine. We'll hear the rest later.{PAGE}"
            "{FB 28}……",
-'0E:58C4': "{FB 2D}Hey, Kudo…{PAGE}"
-           "{FB 00}Yeah, no doubt about it. Dr. Nakao is lying. When we confronted him, I asked you not to mention the guns were found in the casino.{PAGE}"
-           "{FB 2D}Yeah… And yet Nakao knew the guns were in the casino…{F9 15 00 10}{PAGE}"
-           "{FB 2D}Hey, Kudo, why don't ya sort out the case a bit?{PAGE}"
-           "{FB 00}Good idea.",
+'0E:58C4': "{FB 2D}Hey, Kudo…{PAGE}{FB 00}Yeah, no doubt about it. Dr. Nakao is lying. When we confronted him, I asked you not to mention the guns were found in the casino.{PAGE}{FB 2D}Yeah… And yet Nakao knew the guns were in the casino…{F9 15 00 10}{PAGE}",
 '0E:595B': "{FB 2D}Hey, Kudo, why don't ya sort out the case a bit?{PAGE}"
            "{FB 00}Good idea.",
 '0E:5983': "{FB 00}…For now, let's go around the train again.",
@@ -246,11 +242,7 @@ TL = {
            "{FB 0A}R-really?!{PAGE}"
            "{FB 10}That's the great detective Kogoro Mouri for you!{PAGE}"
            "{FB 05}Then we'll go on ahead to the dining car and wait.",
-'0E:6428': "{FB 00}Oh, that's right, Ayumi!{PAGE}"
-           "{FB 08}{F9 14 04 03}What is it, Conan?{PAGE}"
-           "{FB 00}I have a favor to ask…{PAGE}"
-           "{FB 0A}What's this?! What are you two whispering about?!{PAGE}"
-           "{FB 10}Tell me too!",
+'0E:6428': "{FB 00}Oh, that's right, Ayumi!{PAGE}{FB 08}{F9 14 04 03}What is it, Conan?{PAGE}",
 '0E:644C': "{FB 00}I have a favor to ask…{PAGE}"
            "{FB 0A}What's this?! What are you two whispering about?!{PAGE}"
            "{FB 10}Tell me too!",
@@ -328,9 +320,7 @@ TL = {
 '0E:6EB8': "And someone who nitpicks afterwards is called a critic.",
 '0E:6ED7': "{FB 01}Wh-what?! That voice?!{PAGE}"
            "{FC 11}{FB 01}{F8 85}C-could it be… This feeling…{W}{FC 00}",
-'0E:6F03': "{FB 00}This card is…{PAGE}"
-           "Good day, detective. Did you grasp the truth here? I can see a truth you cannot. A Pandora's box that brings calamity lies hidden on this train. Can you find it? Kaitou Kid{PAGE}"
-           "{FB 01}Kaitou Kid! Is he saying he's here?! {FB 00}And this phrase bothers me. \"A Pandora's box that brings calamity\". What could it be? …Anyway, I'll find Hattori!{F9 0D 01}",
+'0E:6F03': "{FB 00}This card is…{PAGE}Good day, detective. Did you grasp the truth here? I can see a truth you cannot. A Pandora's box that brings calamity lies hidden on this train. Can you find it? Kaitou Kid{PAGE}",
 '0E:6F9A': "{FB 01}Kaitou Kid! Is he saying he's here?! {FB 00}And this phrase bothers me. \"A Pandora's box that brings calamity\". What could it be? …Anyway, I'll find Hattori!{F9 0D 01}",
 '0E:7001': "{FB 00}(I'll keep Kid a secret from Hattori.) Hattori…{PAGE}"
            "{FB 2F}Oh, Kudo! I know, ya want me to get out of here quick. I was just sortin' out the case in my head.{PAGE}"

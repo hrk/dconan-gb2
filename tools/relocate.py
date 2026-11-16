@@ -79,7 +79,8 @@ def build(orig, msgs, new_bytes=None, first_bank=0x10, nbanks=32, bank_end=0x800
     for b, run in runs_of(msgs):
         for idx, (a, l, t) in enumerate(run):
             data = (new_bytes or {}).get((b, a)) or bytes(orig[b * 0x4000 + a - 0x4000: b * 0x4000 + a - 0x4000 + l])
-            assert data[-1] == 0xFF
+            from msgset import is_split
+            assert data[-1] == 0xFF or is_split(t)
             assert len(data) <= 0x4000 - 4, 'message too long for a bank %02X:%04X' % (b, a)
             if pos + len(data) > bank_end - 4:
                 # does not fit: start a new bank. Inside a run, chain the previous copy to this one with a redirect

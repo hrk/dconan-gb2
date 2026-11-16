@@ -11,8 +11,8 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - Base ROM: CRC32 `1DC5C31A`, SHA-1 `125db863bad5d48033d0bf94ed808b2b8d34ca2f` (build_patch2.py refuses any other ROM).
 - Free space (trailing FF/00 padding per bank, bytes): b0 0, b1 1668, b2 561, b3 4266, b4 162, b5 3652, b6 2910,
   b7 2164, b8 498, b9 220, b10 264, b11 109, b12 268, b13 2304, b14 1706, b15 1662 (~22 KB total).
-- Bank 0 free area: 0x0061-0x00FF (159 x FF after the interrupt vectors): redirect hook 0x0061-0x008B, address-only
-  helpers 0x008C-0x00A5, rest free.
+- Bank 0 free area 0x0061-0x00FF (after the interrupt vectors): redirect hook 0x0061-0x008B, address-only helpers
+  0x008C-0x00A5, tutorial list strings, password remark; ~23 bytes left. Bank 2 tail now holds block 5BED (moved).
 
 ## Text: NOT compressed (unlike GB1)
 - Dialogue is stored as plain bytes, message = tokens up to FF. No 128-byte buffer: text is read straight from ROM
@@ -30,6 +30,8 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - The blinking ▼ arrow of a waiting page sits on row 3, cell 12: that glyph is visible half the time
   (JP does this 248 times) -> build WARNING, not error.
 - Choices: question row + option rows with a leading space (cursor column), then {F9 06}{F7}; {F7} restarts the box.
+- A trailing FD before FF matters: after a full 3-row page it starts a 4th row = an extra wait (minigame lines were
+  shortened to 2 rows + newline, as in the JP). Written {NL} at the end of the last line in the translation files.
 
 ## Font / character table (chartab2.py, fonttool2.py)
 - Font: uncompressed 2bpp 8x8 tiles, bank2:0x4C40 (file 0x8C40). Glyph g at 0x8C40 + 16*g (loader 0x1476/0x14EF/0x157F).
@@ -51,16 +53,21 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - Hardcoded with bank: 0B:5754 (first dialogue, code 0x2808), 0B:568A (code 0x2718).
 - Hardcoded ADDRESS ONLY (bank assumed to still be 0B): 0B:580E (code 0x29E6) and 0B:5856 (code 0x2AAE), the tutorial.
   Whole-ROM scan for `3E lo E0 B8 3E hi E0 B9`: the only others are 01:4921 (0x3A19, 0x3B73, bank 1 menu strings,
-  not relocated) and 01:3DD9 (0x3DB8, with bank). Bank 15 (0F:441E) sets bank 0F explicitly: strings from 0F:45B3.
+  not relocated) and 01:3DD9 (0x3DB8, with bank).
 - Per-case tables in bank 0: 0x24B7 / 0x256A (bank, ptr) -> 0B:4000/4012, 0B:4945/4951, 0B:505E/506A (index $C945).
 - Accusation scenes: 0x20A4/0x20DA set bytecode ptr ($C941 bank, $C942/3), 0x212E message tables per case:
   0A:6B05, 0B:59A9, 09:5B16 (bytecode at 0A:6ACB, 0B:596F, 09:5AE5).
 - Notebook (deduction) texts: bank 8 table 0x6A8A/0x6A8C (code 0x16BF), 08:7C38 (code 0x1B17).
+- Character profiles: table 01:4BF6 (code 0x3907, index $C911*2+$C915), 10 messages, one page each.
+- Bomb minigame (hidden case D): bank 15, set via 0F:441E/0F:442A with bank 0F; 11 messages.
 - Bank 9 event-script pointers ($FFC1-3, reader 0x0F5A): tables 09:4F04 / 09:4F79 (helpers 0x145B / 0x1440).
-- Menu / list strings read from the current bank by 0x29A0, 0x2A6E, 0x3A37, 0x3B9F (bank 0/1 strings) -> non-dialogue, TODO.
 - Peek routines that look at a message's first tokens (FC xx, FB xx) before fetching: 0x1153, 0x12E8, 0x282E, 0x3208, 0F:40A2.
-- msgset.py: seeds from all tables above, chained forward through consecutive messages:
-  **548 messages, ~75 KB** in banks 08, 09, 0A, 0B, 0D, 0E.
+- msgset.py: seeds from all tables above, chained forward through consecutive messages: **569 messages** in banks
+  01, 08, 09, 0A, 0B, 0D, 0E, 0F.
+- Entry points INSIDE another message are common (0A:47C6 -> 47DB -> 47F7, 0E:6428 -> 644C, 0E:6F03 -> 6F9A, 0F:4433 ->
+  4485 -> 4539, ...): msgset cuts the outer message there; its first part has no FF and runs on into the next one.
+  relocate keeps them adjacent; the build drops the FF for these parts (msgset.is_split). Their English must stop where
+  the inner message starts.
 - DANGER found while translating: the forward chain had swallowed 6 data blocks whose bytes all happen to be valid glyph
   codes (accusation bytecode 0A:6ABB / 0B:595F, pointer tables 0B:4945 / 0B:54E4 / 08:7C38, data 08:7C8F). A stub there
   would corrupt the game, and random-play identity tests never reached those scenes. Now listed in msgset.NOT_TEXT, and
@@ -81,54 +88,66 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   $FFB7. After a redirect $FFB7 = relocated bank (0x13), so the game read 13:580E = accusation text mid-sentence.
   Identity tests could not see it (the JP copy of 580E sits right after 57DF, so the wrong read looked identical).
   Fix (relocate.ADDR_ONLY_SITES): the 8-byte `ld a/ldh` pair at each site -> CALL helper (sets $FFB7=0B + address) + 5 NOP;
-  original bytes verified before patching. Retrace: 13:55A2 -> 0B:580E (stub) -> 13:55A4. Lesson: tests with unchanged text
-  cannot detect wrong-bank reads when copies keep the original layout; trace the pointer instead (tools/trace_ptr.py).
+  original bytes verified before patching. Lesson: trace the pointer (tools/trace_ptr.py), not only the screens.
+- Save states: every rebuild moves the English text, so a state saved WHILE a message is printing reads the wrong bytes
+  on the next build. States saved with no text on screen (walking around) stay valid.
 
 ## Translation pipeline (same shape as GB1)
-- `make_templates.py` -> translation/bNN.txt, one file per original text bank (b08 notebook, b09 accusation C, b0A case A
-  + accusation A, b0B common/opening/tutorial/endings/ranks + accusation B, b0D case B, b0E case C + hidden case D).
+- `make_templates.py` -> translation/bNN.txt, one file per original text bank (b01 profiles, b08 notebook, b09 accusation C,
+  b0A case A + accusation A, b0B common/opening/tutorial/endings/ranks + accusation B, b0D case B, b0E case C + hidden
+  case D, b0F bomb minigame).
 - Block: `--- BB:AAAA ---  <table refs>`, `# JP | ...` one comment per screen row, then English lines or TODO.
   Lines are joined with FD; a line ending in {PAGE} (FE FA) or {W} (FE) is joined without FD; FF is added automatically.
   Controls written as hex: {FB xx} {FC xx} {F8 xx} {F9 nn ..} {F7} {CLR} {NL} {xx}.
-  translate2.py self-test: all messages JP -> template -> bytes identical.
+  translate2.py self-test: all 569 messages JP -> template -> bytes identical.
 - `build_patch2.py [tdir] [rom] [ips]` (CONAN2_ROM = original): ERROR on row > 12 glyphs, unsupported character,
   control codes different from JP (FB/FC/F8/F9/F7 in order), changed leading prefix, mark-drawing codes, translating a
-  too-short message, message overlapping a pointer table; WARN on a 12-glyph row 3 before a wait. Writes ROM + IPS.
-  Verified with a file of deliberate errors (all caught).
-- **First full draft: 546 / 548 messages translated** (the other 2 are 2-byte {W} messages with no text). 0 errors,
-  0 warnings; English uses banks 0x10-0x16 (110 KB of 256 KB).
+  too-short message, message overlapping a pointer table; WARN on a 12-glyph row 3 before a wait. Then applies
+  nondialogue2 + gfxpatch. Writes ROM + IPS.
+- **Draft 3: 565 / 569 messages translated** (the other 4 have no text). 0 errors, 0 warnings.
 - Drafting: tools/tl_bNN.py hold the English as prose per message (control codes in place); tl_tool.py word-wraps it
-  (12 glyphs/row, 11 on row 3 of a page to keep clear of the arrow; '\n' forced row for choices; leading spaces kept for
-  choice cursors and centred END lines) and writes translation/bNN.txt with the JP comments. Words longer than a row
-  are hyphenated with pyphen (en_US), at least 3 letters on each side. Edit EITHER tl_bNN.py (then rerun it) OR the .txt.
-- Save states taken in the ORIGINAL ROM while a message is printing show that one message as garbage in the English ROM
-  (the pointer is already past the stub, inside the JP bytes). The next message is fine. Make new states on the English ROM.
+  (12 glyphs/row, 11 on row 3 of a page; '\n' forced row; leading spaces kept for choice cursors and centred END lines;
+  trailing '\n' kept as {NL}); pyphen hyphenation for words longer than a row. Edit EITHER tl_bNN.py (rerun) OR the .txt.
+
+## Non-dialogue text (nondialogue2.py, gfxpatch.py)
+- Font-drawn strings (code converter 0x0E6F callers: 0x0BA7 dialogue, 0x1A3D/0x1ABD/0x3A4A/0x3BB2 notebook lists,
+  0x29AC/0x2A7A tutorial list, 0x33A5 pause menu):
+  - Pause menu 01:4032 (rows of 15 and 16 cells, columns 0/9): "Profile  Review / Password". The notebook header
+    ("じけんせいり") reuses the glyph tiles of this string, so it follows automatically.
+  - Notebook items: 30 strings, [FB xx]? + 8 glyphs + FF, per-case lists from 01:48DF; placeholder 01:4921 (spaces).
+  - Tutorial list (table 0x29F3, 5 entries, 8 cells incl. leading space) -> moved to bank 0 free area.
+  - Bank-0 remarks: password screen 0x3DD9 (moved, code 0x3DB8 repointed); culprit selection 0x23DC (in place).
+- Graphics: codec at 0x087B (gfxcodec.py, encoder reproduces the original sizes exactly):
+  block [n][ceil((n+1)/4) mode bytes][data]; per 16-byte tile 2-bit mode MSB-first: 0 zero, 1 raw, 2 mask16 (LE, bit15 =
+  byte0) + non-zero bytes, 3 = mode 2 then b[j+2] ^= b[j] for j 0..13. The SAME codec holds tile maps (16-byte chunks of
+  map bytes) -> menus are maps decoded to $D000 and copied by 0x0809.
+  - Menu tile set 02:6604 at $9000 (signed addressing on these screens): A-Z = map 0x30-0x49, 0-9 = 0x26-0x2F, blank 0x8C.
+  - Maps edited (letters from that tile set): title menu 0F:5B12 (NEW GAME / CONTINUE / OPTIONS), options 0F:5C00 (TEXT
+    SPEED / FAST / NORMAL / SLOW), password entry 0F:57D5 (PASSWORD), password display bank0 0x1B30 (P A S S W O R D,
+    spaced to fit its 136 bytes in place). Text one column right of the JP so the pencil cursor does not cover it.
+  - Headers in block 02:5892 (bank-2 load table at 0x035C: [dest lo][dest hi][src lo][src hi], fixed bank 2):
+    "プロフィール" -> PROFILE (raw maps 0x36CE/0x36E2 and 0x3829/0x3830, tiles 8,9,13,10,11,12; tile 13 was blank/unused),
+    "はんにんしめい" -> CULPRIT (raw map 0x23CE/0x23D5, copied by 0x2274; tiles 0-5). Drawn in a thin 1-px font
+    (header_art.py) matching the original kana. Block grew 859 -> 877 bytes: block 02:5BED (447 bytes) moved to the bank-2
+    tail and its table pointer (0x037A) updated.
+  - Verified on screen: title menu, options, password entry + display, pause menu, PROFILE screen with profile text.
+  - Not yet seen on screen: CULPRIT header and culprit remark, notebook during a case.
 
 ## Coverage (dualPyBoy2.py, coverage_report2.py)
 - Hook bank0 0x0F3E in BOTH ROMs (it is the JP to the redirect in the translated one). Logged when (FFB7, FFB9:FFB8)
   equals a message start or start+prefix -> id `BB:AAAA` (same id as the translation blocks).
 - Limitation: in the translated ROM, a message reached by reading past the previous FF is not logged; the original
   ROM logs it -> default --coverage-from both.
-- coverage_report2.py: per-file table (msgs / translated / seen / seen-but-TODO / to-revise), --missing, --pending, --show.
-  translation-revised.txt works as in GB1.
-
-## Graphics codec (bank0 0x087B, not yet decoded)
-- Input (HL) -> output (DE). Header byte: count = (b>>2 & 0x3F)+1 ... then a 2-bit-per-tile mode stream:
-  mode 0 / 1 (special cases), mode 2 = 16-bit mask + only the non-zero bytes, mode 3 = mode 2 + XOR delta (byte i ^= byte i-2).
-  TODO: full decoder + bit-exact encoder (portraits, title logo, signs).
 
 ## Tooling
-- PyBoy 2.x runs ROM and the user's save states (01 after title, 02 first dialogue, 03 tutorial in the notebook, 04 game
-  start, tutorial.left/right = tutorial in JP / English ROM).
-- GB1 sm83.py / gbdis.py work unchanged on this ROM.
-- New: chartab2.py, script2.py, msgdump.py, msgset.py, check_overlap.py, relocate.py, translate2.py, fonttool2.py,
-  make_templates.py, tl_tool.py, tl_b08/09/0A/0B/0D/0E.py, build_patch2.py, ips.py, dualPyBoy2.py, coverage_report2.py,
-  compare_run.py, count_redirects.py, trace_ptr.py, autoplay2.py, jpdump.py, t_marker.py, t_font2.py, t_portraits.py,
-  test_dual2.py.
+- PyBoy 2.x; GB1 sm83.py (VRAM/WRAM write logs with PC: used to find the menu map writer) and gbdis.py unchanged.
+- New: chartab2, script2, msgdump, msgset, check_overlap, relocate, translate2, fonttool2, make_templates, tl_tool,
+  tl_b01/08/09/0A/0B/0D/0E/0F, build_patch2, ips, nondialogue2, gfxcodec, gfxpatch, header_art, dualPyBoy2,
+  coverage_report2, compare_run, count_redirects, trace_ptr, autoplay2, jpdump, gfxlog/gfxlog2, findblk, t_marker,
+  t_font2, t_portraits, test_dual2.
 
 ## Open items
-- Non-dialogue text (still JP, and GARBLED in the English ROM because the hiragana glyph slots now hold English letters):
-  title menu, password/config screens, notebook item list and header, culprit list, other menus, bank 15 strings (0F:45B3).
-  Readers: 0x29A0/0x2A6E (bank 0 strings, e.g. title menu at 0x29FE), 0x3A37/0x3B9F (bank 1 strings), 0F:441E.
-- Graphics codec + title logo + kana baked into graphics.
-- Accusation scenes not yet seen in emulation: need save states before each accusation (cases A, B, C, D).
+- Title screen logo (名探偵コナン / 疑惑の豪華列車 with furigana) still JP: block 02:43AC. Options: leave, or add an English
+  subtitle (needs tile space; decision for the user).
+- Accusation scenes, CULPRIT header and culprit remark not yet seen on screen: need save states before each accusation.
+- Credits / staff roll not checked yet.

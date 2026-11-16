@@ -60,7 +60,11 @@ def main(tdir='../translation', out_rom='../build/conan2_en.gb', out_ips='../bui
         if data[:p] != bytes(orig[off(*k):off(*k) + p]):
             print('ERROR', where, 'message must start with the same {FC ..}/{FB ..} codes as the JP'); errors += 1; continue
         if l < p + 4: print('ERROR', where, 'message is too short to relocate; leave it TODO'); errors += 1; continue
-        errs, warns = check(jp, data)
+        from msgset import is_split
+        if is_split(jp):                 # first part of a message cut at an inner entry point: runs on, no FF
+            errs, warns = check(jp, data); data = data[:-1]
+        else:
+            errs, warns = check(jp, data)
         for e in errs: print('ERROR', where, e)
         for w in warns: print('warn ', where, w)
         warnings += len(warns)
@@ -68,6 +72,14 @@ def main(tdir='../translation', out_rom='../build/conan2_en.gb', out_ips='../bui
         new[k] = data
     R, placed, end = relocate(orig, msgs, new)
     apply_font(R)
+    import nondialogue2
+    free = 0x61
+    while R[free] != 0xFF or any(R[free:0x100][k] != 0xFF for k in range(0, 0x100 - free)): free += 1
+    nondialogue2.apply(R, free)
+    import gfxpatch
+    gfxpatch.apply(R, 0x7982)
+    gfxpatch.apply_headers(R)
+    gfxpatch.apply0(R)
     fix_header(R)
     open(out_rom, 'wb').write(R)
     open(out_ips, 'wb').write(ips_make(orig, R))

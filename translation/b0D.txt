@@ -452,50 +452,12 @@ this smell…?{W}
 --- 0D:4772 ---  CASE_B.026
 # JP | {FC 07}{FB 2D}おい、くどう
 # JP | ヘンやと　おもわへんか？{PAGE}
-# JP | {FB 00}{FB 00}ああ、このロープの
-# JP | むすびかた・・・
-# JP | なんで、わざわざ
-# JP | カーテンレールに　1ど
-# JP | むすびつけてから
-# JP | シャンデリアの　フックに
-# JP | とおして　あるんだろう？{PAGE}
-# JP | {FB 2D}そうや　くびをつる
-# JP | だけなら　シャンデリアの
-# JP | フックに　ロープを
-# JP | むすびつければ　すむ
-# JP | ・・・どう　かんがえても
-# JP | これは　ただのじさつとは
-# JP | おもわれへんが・・・{FC 00}{F9 15 02 01}{F9 0C 11}{F9 0D 05}{F9 05}{F9 06}
+# JP | {FB 00}
 {FC 07}{FB 2D}Hey, Kudo,
 don't ya
 think it's
 weird?{PAGE}
-{FB 00}{FB 00}Yeah, the
-way this
-rope is
-tied… Why
-tie it to
-the curtain
-rail first,
-then run it
-through the
-chandelier
-hook?{PAGE}
-{FB 2D}Exactly. If
-ya just
-wanted to
-hang
-yerself,
-tyin' the
-rope to the
-chandelier
-hook would
-do… However
-ya look at
-it, this
-ain't a
-simple
-suicide…{FC 00}{F9 15 02 01}{F9 0C 11}{F9 0D 05}{F9 05}{F9 06}
+{FB 00}
 
 --- 0D:478D ---  CASE_B.065 CASE_B.066
 # JP | {FB 00}ああ、このロープの

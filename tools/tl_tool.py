@@ -69,7 +69,9 @@ def wrap(src):
                 lines[-1] += head; newline(); it = tail
             lines[-1] += it; width[0] = len(it)
         pending_space = False
+    trailing_nl = src.endswith('\n')
     while len(lines) > 1 and lines[-1] == '': lines.pop()
+    if trailing_nl: lines[-1] += '{NL}'          # keep a trailing newline (FD before FF) as in the JP
     return lines
 
 BANK_TITLE = {}

@@ -57,29 +57,8 @@ TL = {
            "{FB 00}That's Sakai's voice, the chief designer.{PAGE}"
            "{FB 05}Mr. Nogami, Junko might already be in the dining car!{PAGE}"
            "{FB 12}Oh, you're right!",
-'0A:47C6': "{FB 00}Junko isn't here either.{PAGE}"
-           "{FB 12}Junko… Where could she have gone?{PAGE}"
-           "{FB 2B}Everyone, we're about to cut all power to the train for repairs. It's dangerous, so please don't move around.{PAGE}"
-           "{FC 13}{FB 00}Is it really safe…? And I'm worried about where Junko is…{PAGE}"
-           "{FB 08}Waah, I'm scared!{PAGE}"
-           "{FB 0A}I-I'm not scared of this…{PAGE}"
-           "{FB 05}It's okay, everyone.{PAGE}"
-           "{FB 00}…{PAGE}"
-           "…It's been twenty minutes since the blackout…{PAGE}"
-           "{FB 12}I'm going to look for Junko again.{PAGE}"
-           "{F8 0B}{FB 05}Wait, Mr. Nogami! I'm coming too!{PAGE}"
-           "{F8 0B}{FB 00}Something bugs me too… I'll follow them.",
-'0A:47DB': "{FB 12}Junko… Where could she have gone?{PAGE}"
-           "{FB 2B}Everyone, we're about to cut all power to the train for repairs. It's dangerous, so please don't move around.{PAGE}"
-           "{FC 13}{FB 00}Is it really safe…? And I'm worried about where Junko is…{PAGE}"
-           "{FB 08}Waah, I'm scared!{PAGE}"
-           "{FB 0A}I-I'm not scared of this…{PAGE}"
-           "{FB 05}It's okay, everyone.{PAGE}"
-           "{FB 00}…{PAGE}"
-           "…It's been twenty minutes since the blackout…{PAGE}"
-           "{FB 12}I'm going to look for Junko again.{PAGE}"
-           "{F8 0B}{FB 05}Wait, Mr. Nogami! I'm coming too!{PAGE}"
-           "{F8 0B}{FB 00}Something bugs me too… I'll follow them.",
+'0A:47C6': "{FB 00}Junko isn't here either.{PAGE}",
+'0A:47DB': "{FB 12}Junko… Where could she have gone?{PAGE}",
 '0A:47F7': "{FB 2B}Everyone, we're about to cut all power to the train for repairs. It's dangerous, so please don't move around.{PAGE}"
            "{FC 13}{FB 00}Is it really safe…? And I'm worried about where Junko is…{PAGE}"
            "{FB 08}Waah, I'm scared!{PAGE}"
@@ -90,7 +69,7 @@ TL = {
            "{FB 12}I'm going to look for Junko again.{PAGE}"
            "{F8 0B}{FB 05}Wait, Mr. Nogami! I'm coming too!{PAGE}"
            "{F8 0B}{FB 00}Something bugs me too… I'll follow them.",
-'0A:4915': "{F9 12 E4}{F8 1D}Attention, everyone. Repairs are complete. We will depart shortly!{F8 88}",
+
 '0A:4918': "{F8 1D}Attention, everyone. Repairs are complete. We will depart shortly!{F8 88}",
 # --- the body ---
 '0A:493E': "{FB 13}Junko… Junko…",
@@ -289,10 +268,7 @@ TL = {
            "{FB 19}Hehe… Thank you. But I have some business to discuss now. Let's play tomorrow.",
 '0A:66A6': "{FB 1A}Sorry, after you came all this way.{PAGE}"
            "{FB 02}That's okay. Good night, then.",
-'0A:66CE': "{FB 2B}I was too busy with maintenance to attend the dinner party, but I'm Sakai, the chief designer.{PAGE}"
-           "{FB 1D}{F9 14 02 03}We'll discuss that matter at breakfast tomorrow.{PAGE}"
-           "{FB 2B}Understood. I'll contact you about it later too.{PAGE}"
-           "{FB 00}Sounds like they're talking about something complicated…",
+'0A:66CE': "{FB 2B}I was too busy with maintenance to attend the dinner party, but I'm Sakai, the chief designer.{PAGE}",
 '0A:670C': "{FB 1D}{F9 14 02 03}We'll discuss that matter at breakfast tomorrow.{PAGE}"
            "{FB 2B}Understood. I'll contact you about it later too.{PAGE}"
            "{FB 00}Sounds like they're talking about something complicated…",
@@ -388,7 +364,7 @@ TL = {
 '0A:7DC0': "{FB 03}…I've worked it out. The person who really killed Junko. The culprit is… you, Takashi!{PAGE}"
            "{FB 12}What?! N-no! Please, Mr. Mouri, look into it again!! Someone planted that knife to frame me!{PAGE}"
            "{FB 03}To tell the truth, I'm not quite sure you're the real culprit either… But for now, you're the only one with both a motive and evidence against you… When we reach the next station, we'll have the police look into it more closely.{PAGE}"
-           "{FB 12}P-please…{W}",
+           "{FB 12}P-please…",
 }
 
 if __name__ == '__main__':

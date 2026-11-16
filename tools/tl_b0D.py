@@ -49,9 +49,7 @@ TL = {
 '0D:46B3': "{FB 00}{F8 19}Sleeping pills on the bedside table, huh…{F9 15 00 08}{F9 1B}",
 '0D:46DA': "{FB 00}{F8 19}Huh? This phone's receiver is off the hook. Normally, if a receiver is left off, a loud buzzer goes off to warn you… Who took it off, and when?{F9 15 00 10}{F9 1B}",
 '0D:4752': "{FC 0B}{FB 00}{F8 19}Hm…? What's this smell…?{W}{FC 00}",
-'0D:4772': "{FC 07}{FB 2D}Hey, Kudo, don't ya think it's weird?{PAGE}"
-           "{FB 00}{FB 00}Yeah, the way this rope is tied… Why tie it to the curtain rail first, then run it through the chandelier hook?{PAGE}"
-           "{FB 2D}Exactly. If ya just wanted to hang yerself, tyin' the rope to the chandelier hook would do… However ya look at it, this ain't a simple suicide…{FC 00}{F9 15 02 01}{F9 0C 11}{F9 0D 05}{F9 05}{F9 06}",
+'0D:4772': "{FC 07}{FB 2D}Hey, Kudo, don't ya think it's weird?{PAGE}{FB 00}",
 '0D:478D': "{FB 00}Yeah, the way this rope is tied… Why tie it to the curtain rail first, then run it through the chandelier hook?{PAGE}"
            "{FB 2D}Exactly. If ya just wanted to hang yerself, tyin' the rope to the chandelier hook would do… However ya look at it, this ain't a simple suicide…{FC 00}{F9 15 02 01}{F9 0C 11}{F9 0D 05}{F9 05}{F9 06}",
 '0D:483E': "{FB 00}Uncle should be questioning everyone about now! I'll go too.",

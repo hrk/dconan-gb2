@@ -1570,11 +1570,6 @@ later.{PAGE}
 # JP | なかおは　けんじゅうが
 # JP | カジノにあったことを
 # JP | しっとった・・・{F9 15 00 10}{PAGE}
-# JP | {FB 2D}おい　くどう
-# JP | すこし　じけんを
-# JP | せいりしてみたら
-# JP | どうや？{PAGE}
-# JP | {FB 00}そうだな
 {FB 2D}Hey, Kudo…{PAGE}
 {FB 00}Yeah, no
 doubt about
@@ -1594,12 +1589,6 @@ yet Nakao
 knew the
 guns were in
 the casino…{F9 15 00 10}{PAGE}
-{FB 2D}Hey, Kudo,
-why don't ya
-sort out
-the case a
-bit?{PAGE}
-{FB 00}Good idea.
 
 --- 0E:595B ---  CASE_C.072
 # JP | {FB 2D}おい　くどう
@@ -2312,27 +2301,11 @@ and wait.
 # JP | {FB 00}あっ　そうだ
 # JP | あゆみちゃん！{PAGE}
 # JP | {FB 08}{F9 14 04 03}なあに？　コナンくん{PAGE}
-# JP | {FB 00}ひとつ　おねがいが
-# JP | あるんだけど・・・{PAGE}
-# JP | {FB 0A}なんだなんだ？！
-# JP | おまえら　ふたりで
-# JP | コソコソしやがって！{PAGE}
-# JP | {FB 10}ボクにも　おしえて
-# JP | くださいよ！
 {FB 00}Oh, that's
 right,
 Ayumi!{PAGE}
 {FB 08}{F9 14 04 03}What is it,
 Conan?{PAGE}
-{FB 00}I have a
-favor to
-ask…{PAGE}
-{FB 0A}What's
-this?! What
-are you two
-whispering
-about?!{PAGE}
-{FB 10}Tell me too!
 
 --- 0E:644C ---  CASE_C.063 CASE_C.064
 # JP | {FB 00}ひとつ　おねがいが
@@ -3051,16 +3024,6 @@ feeling…{W}
 # JP | きみにみつけることが
 # JP | できるかな？
 # JP | かいとうキッド{PAGE}
-# JP | {FB 01}かいとうキッド！
-# JP | ヤツがここに
-# JP | いるっていうのか？！
-# JP | {FB 00}それにこのフレーズが
-# JP | きになるな
-# JP | ”わざわいをもたらす
-# JP | パンドラのはこ”
-# JP | いったいなんなんだろう？
-# JP | ・・・とにかく
-# JP | はっとりをさがそう！{F9 0D 01}
 {FB 00}This card
 is…{PAGE}
 Good day,
@@ -3080,21 +3043,6 @@ on this
 train. Can
 you find it?
 Kaitou Kid{PAGE}
-{FB 01}Kaitou Kid!
-Is he saying
-he's here?!{FB 00}
-And this
-phrase
-bothers me.
-"A Pandora's
-box that
-brings
-calamity".
-What could
-it be?
-…Anyway,
-I'll find
-Hattori!{F9 0D 01}
 
 --- 0E:6F9A ---  CASE_D.001
 # JP | {FB 01}かいとうキッド！

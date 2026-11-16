@@ -3269,7 +3269,7 @@ sure.{W}
 # JP | みがわりが　できると
 # JP | おおもい？{PAGE}
 # JP | {FB 23}もうりさん
-# JP | いくらなんでも・・・{W}
+# JP | いくらなんでも・・・
 {FB 0F}Exactly… The
 person who
 killed the
@@ -3357,7 +3357,7 @@ she could
 stand in for
 me?{PAGE}
 {FB 23}Mr. Mouri,
-even so…{W}
+even so…
 
 --- 0B:74C7 ---  FINALE_B.009 FINALE_B.013
 # JP | {W}

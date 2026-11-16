@@ -500,158 +500,16 @@ right!
 --- 0A:47C6 ---  CASE_A.032
 # JP | {FB 00}ここにも　じゅんこさんは
 # JP | いないな{PAGE}
-# JP | {FB 12}じゅんこ・・・
-# JP | いったい　どこへ
-# JP | いったんだろう{PAGE}
-# JP | {FB 2B}みなさん、これから
-# JP | しゅうりのために
-# JP | 1ど　れっしゃのでんきを
-# JP | ぜんぶ　とめます
-# JP | きけんですから　あまり
-# JP | うごきまわらないで
-# JP | ください{PAGE}
-# JP | {FC 13}{FB 00}ほんとうに
-# JP | だいじょうぶなのかな
-# JP | ・・・それに
-# JP | じゅんこさんの　ゆくえも
-# JP | きになる・・・{PAGE}
-# JP | {FB 08}あーん、コワイよー{PAGE}
-# JP | {FB 0A}へ、へいきさ
-# JP | こんなもん・・・{PAGE}
-# JP | {FB 05}だいじょうぶよ、みんな{PAGE}
-# JP | {FB 00}・・・{PAGE}
-# JP | ・・・ていでんに
-# JP | なってから　もう20ぷん
-# JP | たった・・・{PAGE}
-# JP | {FB 12}ボク　もういちど
-# JP | じゅんこを
-# JP | さがしてきます{PAGE}
-# JP | {F8 0B}{FB 05}まって、のがみさん
-# JP | わたしもいく！{PAGE}
-# JP | {F8 0B}{FB 00}オレも　ちょっと
-# JP | きになるな・・・
-# JP | ついていってみよう
 {FB 00}Junko isn't
 here either.{PAGE}
-{FB 12}Junko… Where
-could she
-have gone?{PAGE}
-{FB 2B}Everyone,
-we're about
-to cut all
-power to the
-train for
-repairs.
-It's
-dangerous,
-so please
-don't move
-around.{PAGE}
-{FC 13}{FB 00}Is it really
-safe…? And
-I'm worried
-about where
-Junko is…{PAGE}
-{FB 08}Waah, I'm
-scared!{PAGE}
-{FB 0A}I-I'm not
-scared of
-this…{PAGE}
-{FB 05}It's okay,
-everyone.{PAGE}
-{FB 00}…{PAGE}
-…It's been
-twenty
-minutes
-since the
-blackout…{PAGE}
-{FB 12}I'm going to
-look for
-Junko
-again.{PAGE}
-{F8 0B}{FB 05}Wait, Mr.
-Nogami! I'm
-coming too!{PAGE}
-{F8 0B}{FB 00}Something
-bugs me too…
-I'll follow
-them.
 
 --- 0A:47DB ---  CASE_A.033
 # JP | {FB 12}じゅんこ・・・
 # JP | いったい　どこへ
 # JP | いったんだろう{PAGE}
-# JP | {FB 2B}みなさん、これから
-# JP | しゅうりのために
-# JP | 1ど　れっしゃのでんきを
-# JP | ぜんぶ　とめます
-# JP | きけんですから　あまり
-# JP | うごきまわらないで
-# JP | ください{PAGE}
-# JP | {FC 13}{FB 00}ほんとうに
-# JP | だいじょうぶなのかな
-# JP | ・・・それに
-# JP | じゅんこさんの　ゆくえも
-# JP | きになる・・・{PAGE}
-# JP | {FB 08}あーん、コワイよー{PAGE}
-# JP | {FB 0A}へ、へいきさ
-# JP | こんなもん・・・{PAGE}
-# JP | {FB 05}だいじょうぶよ、みんな{PAGE}
-# JP | {FB 00}・・・{PAGE}
-# JP | ・・・ていでんに
-# JP | なってから　もう20ぷん
-# JP | たった・・・{PAGE}
-# JP | {FB 12}ボク　もういちど
-# JP | じゅんこを
-# JP | さがしてきます{PAGE}
-# JP | {F8 0B}{FB 05}まって、のがみさん
-# JP | わたしもいく！{PAGE}
-# JP | {F8 0B}{FB 00}オレも　ちょっと
-# JP | きになるな・・・
-# JP | ついていってみよう
 {FB 12}Junko… Where
 could she
 have gone?{PAGE}
-{FB 2B}Everyone,
-we're about
-to cut all
-power to the
-train for
-repairs.
-It's
-dangerous,
-so please
-don't move
-around.{PAGE}
-{FC 13}{FB 00}Is it really
-safe…? And
-I'm worried
-about where
-Junko is…{PAGE}
-{FB 08}Waah, I'm
-scared!{PAGE}
-{FB 0A}I-I'm not
-scared of
-this…{PAGE}
-{FB 05}It's okay,
-everyone.{PAGE}
-{FB 00}…{PAGE}
-…It's been
-twenty
-minutes
-since the
-blackout…{PAGE}
-{FB 12}I'm going to
-look for
-Junko
-again.{PAGE}
-{F8 0B}{FB 05}Wait, Mr.
-Nogami! I'm
-coming too!{PAGE}
-{F8 0B}{FB 00}Something
-bugs me too…
-I'll follow
-them.
 
 --- 0A:47F7 ---  CASE_A.034
 # JP | {FB 2B}みなさん、これから
@@ -724,15 +582,9 @@ I'll follow
 them.
 
 --- 0A:4915 ---  (continuation)
-# JP | {F9 12 E4}{F8 1D}みなさん　しゅうりが
-# JP | おわりました　まもなく
-# JP | はっしゃいたします！{F8 88}
-{F9 12 E4}{F8 1D}Attention,
-everyone.
-Repairs are
-complete. We
-will depart
-shortly!{F8 88}
+# JP | {F9 12 E4}
+# (too short to relocate: leave TODO)
+TODO
 
 --- 0A:4918 ---  CASE_A.035
 # JP | {F8 1D}みなさん　しゅうりが
@@ -2651,15 +2503,6 @@ then.
 # JP | しゅっせきできなかったが
 # JP | オレが　せっけい
 # JP | しゅにんの　さかい　だ{PAGE}
-# JP | {FB 1D}{F9 14 02 03}そのけんに　かんしては
-# JP | あしたの　ちょうしょくの
-# JP | ときに　はなしを　しよう{PAGE}
-# JP | {FB 2B}わかりました　あとで
-# JP | わたしの　ほうからも
-# JP | れんらくして　おきます{PAGE}
-# JP | {FB 00}なんか　むずかしい
-# JP | はなしを　してるみたい
-# JP | だな・・・
 {FB 2B}I was too
 busy with
 maintenance
@@ -2669,23 +2512,6 @@ party, but
 I'm Sakai,
 the chief
 designer.{PAGE}
-{FB 1D}{F9 14 02 03}We'll
-discuss that
-matter at
-breakfast
-tomorrow.{PAGE}
-{FB 2B}Understood.
-I'll contact
-you about
-it later
-too.{PAGE}
-{FB 00}Sounds like
-they're
-talking
-about
-something
-compli-
-cated…
 
 --- 0A:670C ---  CASE_A.017
 # JP | {FB 1D}{F9 14 02 03}そのけんに　かんしては
@@ -4118,7 +3944,7 @@ station.{W}
 # JP | もっと　よく　しらべて
 # JP | もらうことに　しましょう{PAGE}
 # JP | {FB 12}お、おねがいします
-# JP | ・・・{W}
+# JP | ・・・
 {FB 03}…I've worked
 it out. The
 person who
@@ -4160,7 +3986,7 @@ the police
 look into
 it more
 closely.{PAGE}
-{FB 12}P-please…{W}
+{FB 12}P-please…
 
 --- 0A:7EF7 ---  FINALE_A.013
 # JP | {W}
