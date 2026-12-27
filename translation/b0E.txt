@@ -7,8 +7,12 @@
 # JP | さあ　しめいしてください{F9 01 00 01}
 {FB 1D}What's the
 matter? Go
-on, name
-the culprit.{F9 01 00 01}
+on, Mr.
+Mouri, call
+on someone
+to
+introduce
+themselves.{F9 01 00 01}
 
 --- 0E:40B1 ---  CASE_C.001
 # JP | {FB 19}みなさん、はじめまして

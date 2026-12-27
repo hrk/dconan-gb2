@@ -4,7 +4,7 @@ from tl_tool import write_bank
 
 TL = {
 # --- introductions at dinner (notebook registration codes F9 01 kept) ---
-'0A:40B6': "{FB 1D}What's the matter? Go on, name the culprit.{F9 01 00 01}",
+'0A:40B6': "{FB 1D}What's the matter? Go on, Mr. Mouri, call on someone to introduce themselves.{F9 01 00 01}",
 '0A:40D3': "{FB 19}Hello, everyone. I'm the actress Kyoko Hikari. I'm so glad I could join such a wonderful tour.{F9 01 00 10}{F9 02}",
 '0A:4112': "{FB 1C}Nice to meet you. I'm Michiru Kodama, Ms. Hikari's manager.{F9 01 01 01}{F9 02}",
 '0A:413E': "{FB 14}Nice to meet you. I'm Takashi Nogami. I'm Junko's senior at university.{F9 01 01 04}{F9 02}",

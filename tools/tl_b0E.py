@@ -4,7 +4,7 @@ Run to regenerate translation/b0E.txt."""
 from tl_tool import write_bank
 
 TL = {
-'0E:4094': "{FB 1D}What's the matter? Go on, name the culprit.{F9 01 00 01}",
+'0E:4094': "{FB 1D}What's the matter? Go on, Mr. Mouri, call on someone to introduce themselves.{F9 01 00 01}",
 '0E:40B1': "{FB 19}Hello, everyone. I'm the actress Kyoko Hikari. I'm so glad I could join such a wonderful tour.{F9 01 00 10}{F9 02}",
 '0E:40F0': "{FB 1C}Nice to meet you. I'm Michiru Kodama, Ms. Hikari's manager.{F9 01 01 01}{F9 02}",
 '0E:411C': "{FB 14}Nice to meet you. I'm Takashi Nogami. I'm Junko's senior at university.{F9 01 01 04}{F9 02}",
