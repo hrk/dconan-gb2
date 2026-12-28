@@ -98,7 +98,7 @@ TURBO_FRAMES = 8                  # emulated frames per UI update while turbo is
 # Tk keysym -> PyBoy button name
 KEY_TO_BUTTON = {
     "Up": "up", "Down": "down", "Left": "left", "Right": "right",
-    "z": "a", "x": "b", "Return": "start", "KP_Enter": "start", "BackSpace": "select",
+    "a": "a", "s": "b", "Return": "start", "KP_Enter": "start", "BackSpace": "select",
 }
 
 
@@ -108,33 +108,45 @@ def norm_key(keysym):
 
 
 # ---------------------------------------------------------------------------------------------
+def parse_ids(text):
+    """Ids from a coverage/revised file: one per line; blank lines and # comments are ignored."""
+    ids = (line.split("#")[0].strip() for line in text.splitlines())
+    return {i for i in ids if i}
+
+
 class Coverage:
     """Append-only log of message ids. Ids already in the file are never written twice."""
 
-    def __init__(self, path):
+    def __init__(self, path, revised_path):
         self.path = path
         self.seen = set()
         self.new = set()                       # ids first seen during this run
+        self.revised = set()                   # ids already revised
+        self.revise_notified = set()           # unrevised ids already announced during this run
         needs_newline = False
         if os.path.exists(path):
             with open(path, "rb") as f:
                 raw = f.read()
             needs_newline = bool(raw) and not raw.endswith(b"\n")
-            for line in raw.decode("utf-8", "replace").splitlines():
-                line = line.strip()
-                if line and not line.startswith("#"):
-                    self.seen.add(line)
+            self.seen = parse_ids(raw.decode("utf-8", "replace"))
         self._fh = open(path, "a", buffering=1, encoding="utf-8")   # line buffered: survives a crash
         if needs_newline:
             self._fh.write("\n")
+        if os.path.exists(revised_path):
+            with open(revised_path, "rb") as f:
+                self.revised = parse_ids(f.read().decode("utf-8", "replace"))
 
     def record(self, sid):
-        if sid in self.seen:
-            return None
-        self.seen.add(sid)
-        self.new.add(sid)
-        self._fh.write(sid + "\n")
-        return sid
+        """-> (is_new, to_revise). to_revise is True only the first time in a run for an unrevised id."""
+        is_new = sid not in self.seen
+        if is_new:
+            self.seen.add(sid)
+            self.new.add(sid)
+            self._fh.write(sid + "\n")
+        to_revise = sid not in self.revised and sid not in self.revise_notified
+        if to_revise:
+            self.revise_notified.add(sid)
+        return is_new, to_revise
 
     def close(self):
         if not self._fh.closed:
@@ -176,9 +188,9 @@ class Emu:
         if sid == self._last and self._fetches <= 8:
             return
         self._last = sid; self._fetches = 0
-        new = self.coverage.record(sid)
+        is_new, to_revise = self.coverage.record(sid)
         if self.on_message:
-            self.on_message(self.name, sid, new is not None)
+            self.on_message(self.name, sid, is_new, to_revise)
 
     def stop(self):
         self.pb.stop()
@@ -224,7 +236,7 @@ class AudioOut:
 class DualRunner:
     """Everything except the GUI: two emulators, shared input, audio selection, coverage."""
 
-    def __init__(self, left_rom, right_rom, coverage_path, coverage_from="right",
+    def __init__(self, left_rom, right_rom, coverage_path, revised_path, coverage_from="right",
                  audio=True, volume=100):
         self.emus = []
         try:
@@ -235,7 +247,7 @@ class DualRunner:
             raise
         self.held = set()                      # buttons the user is holding right now
         self.last_message = None               # (emulator name, id)
-        self.coverage = Coverage(coverage_path)
+        self.coverage = Coverage(coverage_path, revised_path)
         self.seq = {}; self.il = 0; self.ir = 0
         self.verbose_both = False
         for emu in self.emus:
@@ -251,16 +263,19 @@ class DualRunner:
         self._apply_audio_state()
 
     # -- coverage -------------------------------------------------------------------------
-    def _on_message(self, who, sid, is_new):
+    def _on_message(self, who, sid, is_new, to_revise=False):
         self.last_message = (who, sid)
         seq = self.seq.setdefault(who, [])
         seq.append(sid)
         tag = 'NEW' if is_new else '   '
+        color, reset = ("\033[32m", "\033[0m") if is_new else ("", "")      # green, as in dualPyBoy.py
         if who == 'left' or self.verbose_both:
-            print("[MSG] %s %-5s %s  JP: %s" % (tag, who, sid, JP_TEXT.get(sid, '?')))
+            print("%s[MSG] %s %-5s %s  JP: %s%s" % (color, tag, who, sid, JP_TEXT.get(sid, '?'), reset))
         if who == 'right':
             emu = self.emus[1] if len(self.emus) > 1 else self.emus[0]
-            print("[MSG] %s %-5s %s  EN: %s" % (tag, who, sid, english_text(emu.rom_bytes, sid)))
+            print("%s[MSG] %s %-5s %s  EN: %s%s" % (color, tag, who, sid, english_text(emu.rom_bytes, sid), reset))
+        if to_revise:
+            print("\033[36m[COVERAGE] revise %s (%s ROM)\033[0m" % (sid, who))
         # both ROMs get the same input, so they must request the same messages in the same order
         l, r = self.seq.get('left', []), self.seq.get('right', [])
         while self.il < len(l) and self.ir < len(r):
@@ -373,9 +388,9 @@ class DualRunner:
 
 # ---------------------------------------------------------------------------------------------
 class App:
-    HELP = ("Arrows = D-pad, Z = A, X = B, Enter = Start, Backspace = Select\n"
+    HELP = ("Arrows = D-pad, A = A, S = B, Enter = Start, Backspace = Select\n"
             "[M] audio: muted/left/right   [1] left input   [2] right input   [T] turbo\n"
-            "[S] save states   [L] load states   (yellow = audio, green = input attached, red = detached)")
+            "[Z] save states   [L] load states   (yellow = audio, green = input attached, red = detached)")
 
     def __init__(self, runner, scale=3):
         import tkinter as tk
@@ -450,7 +465,7 @@ class App:
         elif key == "t":
             self.turbo = not self.turbo
             r.audio and r.audio.clear()
-        elif key == "s":
+        elif key == "z":
             self.with_dialog(self.save_states)
         elif key == "l":
             self.with_dialog(self.load_states)
@@ -542,6 +557,8 @@ def main():
     ap.add_argument("right_rom", help="translated ROM")
     ap.add_argument("--coverage", default="translation-coverage.txt",
                     help="file the BB:AAAA message ids are appended to (default: %(default)s)")
+    ap.add_argument("--revised", default="translation-revised.txt",
+                    help="file the revised BB:AAAA message ids are read from (default: %(default)s)")
     ap.add_argument("--coverage-from", choices=("right", "left", "both"), default="both",
                     help="which ROM's message reads are logged (default: both)")
     ap.add_argument("--scale", type=int, default=3, help="window zoom factor (default 3)")
@@ -550,7 +567,7 @@ def main():
     args = ap.parse_args()
     n = load_message_starts(args.left_rom)
     print("[COVERAGE] %d known messages, %d English copy entry points" % (n, load_copy_map(args.right_rom)))
-    runner = DualRunner(args.left_rom, args.right_rom, args.coverage, args.coverage_from,
+    runner = DualRunner(args.left_rom, args.right_rom, args.coverage, args.revised, args.coverage_from,
                         audio=not args.no_audio, volume=args.volume)
     try:
         App(runner, max(1, args.scale)).run()
