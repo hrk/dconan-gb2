@@ -82,6 +82,10 @@ def main(tdir='../translation', out_rom='../build/conan2_en.gb', out_ips='../bui
     gfxpatch.apply0(R)
     fix_header(R)
     open(out_rom, 'wb').write(R)
+    # message map for dualPyBoy2: id -> [bank of the copy, address of the copy, prefix length]
+    import json
+    json.dump({'%02X:%04X' % k: [v[0], v[1], prefix_len(msgs[k][1])] for k, v in placed.items()},
+              open(out_rom + '.map', 'w'), indent=0)
     open(out_ips, 'wb').write(ips_make(orig, R))
     used = (end[0] - 0x10) * 0x4000 + (end[1] - 0x4000)
     print('translated %d / %d messages | %d errors, %d warnings | text uses banks 10-%02X (%d KB of 256 KB) | %s, %s (%d bytes)'

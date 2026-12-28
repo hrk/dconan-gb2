@@ -35,6 +35,8 @@ from pyboy import PyBoy
 MSG_HOOK_BANK, MSG_HOOK_ADDR = 0, 0x0F3E
 VAR_BANK, VAR_LO, VAR_HI = 0xFFB7, 0xFFB8, 0xFFB9
 START_IDS = {}            # (bank, addr) -> 'BB:AAAA'; filled by load_message_starts()
+COPY_IDS = {}             # same for the English copies (from <translated rom>.map); only the right ROM uses them
+JP_TEXT = {}              # 'BB:AAAA' -> rendered original Japanese
 
 
 def load_message_starts(original_rom):
@@ -42,12 +44,53 @@ def load_message_starts(original_rom):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from msgset import build
     from relocate import prefix_len
+    from script2 import render
     _, msgs = build()
     for (b, a), (l, t) in msgs.items():
         sid = '%02X:%04X' % (b, a)
         START_IDS[(b, a)] = sid
         START_IDS.setdefault((b, a + prefix_len(t)), sid)
+        JP_TEXT[sid] = render(t)
     return len(msgs)
+
+
+def load_copy_map(translated_rom):
+    """<rom>.map is written by build_patch2.py: id -> [bank, copy address, prefix length]."""
+    import json
+    path = translated_rom + '.map'
+    if not os.path.exists(path):
+        print('[COVERAGE] no %s: continuation messages of the translated ROM will not be logged' % path)
+        return 0
+    for sid, (b, a, p) in json.load(open(path)).items():
+        COPY_IDS[(b, a)] = sid
+        COPY_IDS.setdefault((b, a + p), sid)
+    return len(COPY_IDS)
+
+
+_EN = None
+def english_text(rom, sid):
+    """Render the English actually stored in the translated ROM (follows the stub at the original address)."""
+    global _EN
+    from script2 import tokenize
+    from fonttool2 import CODES
+    if _EN is None: _EN = {v: k for k, v in CODES.items()}
+    b, a = int(sid[:2], 16), int(sid[3:], 16)
+    o = b * 0x4000 + a - 0x4000
+    for _ in range(4):                                  # skip FC/FB prefix, follow B8 redirect
+        if rom[o] == 0xB8:
+            nb, lo, hi = rom[o + 1], rom[o + 2], rom[o + 3]; o = nb * 0x4000 + (lo | hi << 8) - 0x4000; break
+        if rom[o] in (0xFB, 0xFC): o += 2; continue
+        break
+    try: t, _ = tokenize(rom, o, 4000)
+    except Exception as ex: return '<%s>' % ex
+    out = []
+    for x in t:
+        if x[0] == 'ch': out.append(_EN.get(x[1], '<%02X>' % x[1]))
+        elif x[1] == 0xFD: out.append(' ')
+        elif x[1] == 0xFF: break
+        elif x[1] == 0xFE: out.append(' | ')
+        elif x[1] == 0xFB: out.append('<%02X>' % x[2])
+    return ''.join(out)
 
 FRAME_TIME = 1 / 59.7275          # Game Boy frame rate
 TURBO_FRAMES = 8                  # emulated frames per UI update while turbo is on
@@ -113,6 +156,8 @@ class Emu:
         self.coverage = None
         self.on_message = None
         self._last = None
+        self._fetches = 0
+        self.rom_bytes = open(path, 'rb').read()
 
     def attach_coverage(self, coverage, on_message=None):
         self.coverage = coverage
@@ -122,12 +167,15 @@ class Emu:
     def _message_hook(self, _ctx):
         m = self.pb.memory
         key = (m[VAR_BANK], m[VAR_LO] | (m[VAR_HI] << 8))
-        sid = START_IDS.get(key)
+        self._fetches += 1
+        sid = START_IDS.get(key) or (COPY_IDS.get(key) if self.name == 'right' else None)
         if sid is None:                        # not at the start of a message
             return
-        if key == self._last:                  # same message start fetched again (e.g. after a peek)
+        # the same message is reached at start, start+prefix (after FB xx) and, in the translated ROM, at the copy
+        # after the redirect: all within a few fetches. A real repeat comes after the whole message was read.
+        if sid == self._last and self._fetches <= 8:
             return
-        self._last = key
+        self._last = sid; self._fetches = 0
         new = self.coverage.record(sid)
         if self.on_message:
             self.on_message(self.name, sid, new is not None)
@@ -188,6 +236,8 @@ class DualRunner:
         self.held = set()                      # buttons the user is holding right now
         self.last_message = None               # (emulator name, id)
         self.coverage = Coverage(coverage_path)
+        self.seq = {}; self.il = 0; self.ir = 0
+        self.verbose_both = False
         for emu in self.emus:
             if coverage_from in (emu.name, "both"):
                 emu.attach_coverage(self.coverage, self._on_message)
@@ -203,8 +253,30 @@ class DualRunner:
     # -- coverage -------------------------------------------------------------------------
     def _on_message(self, who, sid, is_new):
         self.last_message = (who, sid)
-        if is_new:
-            print("[COVERAGE] new %s (%s ROM) -> %d total" % (sid, who, len(self.coverage.seen)))
+        seq = self.seq.setdefault(who, [])
+        seq.append(sid)
+        tag = 'NEW' if is_new else '   '
+        if who == 'left' or self.verbose_both:
+            print("[MSG] %s %-5s %s  JP: %s" % (tag, who, sid, JP_TEXT.get(sid, '?')))
+        if who == 'right':
+            emu = self.emus[1] if len(self.emus) > 1 else self.emus[0]
+            print("[MSG] %s %-5s %s  EN: %s" % (tag, who, sid, english_text(emu.rom_bytes, sid)))
+        # both ROMs get the same input, so they must request the same messages in the same order
+        l, r = self.seq.get('left', []), self.seq.get('right', [])
+        while self.il < len(l) and self.ir < len(r):
+            a, b = l[self.il], r[self.ir]
+            if a == b:
+                self.il += 1; self.ir += 1; continue
+            if self.ir and b == r[self.ir - 1]:
+                print("[DIVERGENCE] translated ROM shows %s AGAIN (original ROM went on to %s)" % (b, a))
+                self.ir += 1; continue
+            if self.il and a == l[self.il - 1]:
+                print("[DIVERGENCE] original ROM shows %s again (translated ROM went on to %s)" % (a, b))
+                self.il += 1; continue
+            print("[DIVERGENCE] message #%d: original ROM %s, translated ROM %s" % (self.il + 1, a, b))
+            print("             JP %s: %s" % (a, JP_TEXT.get(a, '?')))
+            print("             JP %s: %s" % (b, JP_TEXT.get(b, '?')))
+            self.il += 1; self.ir += 1
 
     # -- audio ----------------------------------------------------------------------------
     def _apply_audio_state(self):
@@ -477,7 +549,7 @@ def main():
     ap.add_argument("--volume", type=int, default=100, help="audio volume 0-100")
     args = ap.parse_args()
     n = load_message_starts(args.left_rom)
-    print("[COVERAGE] %d known messages" % n)
+    print("[COVERAGE] %d known messages, %d English copy entry points" % (n, load_copy_map(args.right_rom)))
     runner = DualRunner(args.left_rom, args.right_rom, args.coverage, args.coverage_from,
                         audio=not args.no_audio, volume=args.volume)
     try:
