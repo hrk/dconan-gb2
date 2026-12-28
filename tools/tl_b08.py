@@ -6,6 +6,7 @@ from tl_tool import write_bank
 
 TL = {
 # --- case A ---
+'08:6B12': "The night before she was killed, Junko suddenly said she wanted to change Romeo and Juliet to The Merchant of Venice.",
 '08:6B50': "And she spoke so loudly on purpose that people outside could hear…",
 '08:6B76': "And the strange notes left in this script, and the sums that don't add up… What code could this be…",
 '08:6BBF': "Were they fighting with Takashi? But judging by this photo, they seem to get along… What does it mean?",
@@ -81,6 +82,7 @@ TL = {
 '08:7BA9': "Wait? At that time, only Uncle's glass was different. And the two who sat at the same counter as Uncle… Is there some connection?",
 '08:7BFB': "…Let's calm down. For now, what happened to those two matters more than everything around them.",
 # --- notebook prompts ---
+'08:7C46': "I don't have enough information yet.",
 '08:7C56': "Let's gather a little more evidence.",
 '08:7C6A': "Right, let's think it over a bit.",
 '08:7C7A': "Confirm?\n OK\n Cancel{F7}",

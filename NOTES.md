@@ -46,6 +46,8 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - English: a-z and , . ' " : ; - ( ) / & < > … = GB1 art, codes 0x20-0x47 (plain, glyph = code+0x30, overwriting hiragana).
   Kept GB2 glyphs: A-Z (82-9B), 0-9 (78-81), space A4, ! 9E, ? A1, + A5, ~ A9, [ B2, ] B3.
 - Unused codes in the whole script: 94, A8, B8. B8 is the REDIRECT code.
+- Symptom to remember: an UNDUMPED JP message in the English ROM shows as random lowercase/punctuation (hiragana codes
+  now draw English glyphs) -> "garbage text" in playtest = a message missing from msgset.
 
 ## Where messages come from (pointer sources)
 - 0x2D13: index < 0x80 -> common table 0B:74C9; index >= 0x80 -> per-case table from 0x2D42 by $C92B:
@@ -57,12 +59,20 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - Per-case tables in bank 0: 0x24B7 / 0x256A (bank, ptr) -> 0B:4000/4012, 0B:4945/4951, 0B:505E/506A (index $C945).
 - Accusation scenes: 0x20A4/0x20DA set bytecode ptr ($C941 bank, $C942/3), 0x212E message tables per case:
   0A:6B05, 0B:59A9, 09:5B16 (bytecode at 0A:6ACB, 0B:596F, 09:5AE5).
-- Notebook (deduction) texts: bank 8 table 0x6A8A/0x6A8C (code 0x16BF), 08:7C38 (code 0x1B17).
+- Notebook (deduction) texts: bank 8 table 08:6A8A, 68 entries (code 0x16BF), and 08:7C38, 7 entries (code 0x1B17).
+  BUG 3 (found by the user in playtest, draft 4): the seeds were 6A8C/67 and 7C3C/5, i.e. they skipped entry 0 of each
+  table, so 08:6B12 (first Romance notebook entry) and 08:7C46 ("まだ、じょうほうが たりないな", shown when examining
+  the notebook too early) were never dumped and showed as garbage. Fixed in draft 5 (571 messages). Lesson: take a
+  table's start and size from the code that indexes it (`LD HL,table / ADD HL,BC / LD A,(HL+) / LDH ($FFB8),A`), never
+  from the first pointer that looks right; a table ends where its first target begins (7C38 + 7*2 = 7C46: an 8th
+  'entry' would be message bytes). Whole-ROM scan for that lookup pattern finds only 0x16BF, 0x1B17 and the tutorial
+  list 0x29F3: all covered now.
 - Character profiles: table 01:4BF6 (code 0x3907, index $C911*2+$C915), 10 messages, one page each.
 - Bomb minigame (hidden case D): bank 15, set via 0F:441E/0F:442A with bank 0F; 11 messages.
 - Bank 9 event-script pointers ($FFC1-3, reader 0x0F5A): tables 09:4F04 / 09:4F79 (helpers 0x145B / 0x1440).
-- Peek routines that look at a message's first tokens (FC xx, FB xx) before fetching: 0x1153, 0x12E8, 0x282E, 0x3208, 0F:40A2.
-- msgset.py: seeds from all tables above, chained forward through consecutive messages: **569 messages** in banks
+- Peek routines that look at a message's first tokens (FC xx, FB xx) before fetching: 0x1153, 0x12E8, 0x282E, 0x3208,
+  0F:40A2. All checked: they consume only the FC/FB prefix, which the stubs keep -> safe with the redirect.
+- msgset.py: seeds from all tables above, chained forward through consecutive messages: **571 messages** in banks
   01, 08, 09, 0A, 0B, 0D, 0E, 0F.
 - Entry points INSIDE another message are common (0A:47C6 -> 47DB -> 47F7, 0E:6428 -> 644C, 0E:6F03 -> 6F9A, 0F:4433 ->
   4485 -> 4539, ...): msgset cuts the outer message there; its first part has no FF and runs on into the next one.
@@ -91,6 +101,8 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   original bytes verified before patching. Lesson: trace the pointer (tools/trace_ptr.py), not only the screens.
 - Save states: every rebuild moves the English text, so a state saved WHILE a message is printing reads the wrong bytes
   on the next build. States saved with no text on screen (walking around) stay valid.
+- build_patch2.py also writes `<rom>.map` (JSON id -> [copy bank, copy addr, prefix len]); dualPyBoy2 reads it to print
+  the English next to the JP for each message.
 
 ## Translation pipeline (same shape as GB1)
 - `make_templates.py` -> translation/bNN.txt, one file per original text bank (b01 profiles, b08 notebook, b09 accusation C,
@@ -99,15 +111,17 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - Block: `--- BB:AAAA ---  <table refs>`, `# JP | ...` one comment per screen row, then English lines or TODO.
   Lines are joined with FD; a line ending in {PAGE} (FE FA) or {W} (FE) is joined without FD; FF is added automatically.
   Controls written as hex: {FB xx} {FC xx} {F8 xx} {F9 nn ..} {F7} {CLR} {NL} {xx}.
-  translate2.py self-test: all 569 messages JP -> template -> bytes identical.
+  translate2.py self-test: all 571 messages JP -> template -> bytes identical.
 - `build_patch2.py [tdir] [rom] [ips]` (CONAN2_ROM = original): ERROR on row > 12 glyphs, unsupported character,
   control codes different from JP (FB/FC/F8/F9/F7 in order), changed leading prefix, mark-drawing codes, translating a
   too-short message, message overlapping a pointer table; WARN on a 12-glyph row 3 before a wait. Then applies
   nondialogue2 + gfxpatch. Writes ROM + IPS.
-- **Draft 3: 565 / 569 messages translated** (the other 4 have no text). 0 errors, 0 warnings.
+- **Draft 5: 567 / 571 messages translated** (the other 4 have no text). 0 errors, 0 warnings.
 - Drafting: tools/tl_bNN.py hold the English as prose per message (control codes in place); tl_tool.py word-wraps it
   (12 glyphs/row, 11 on row 3 of a page; '\n' forced row; leading spaces kept for choice cursors and centred END lines;
   trailing '\n' kept as {NL}); pyphen hyphenation for words longer than a row. Edit EITHER tl_bNN.py (rerun) OR the .txt.
+- Playtest fixes so far: draft 4 - 0A:40B6 / 0D:40A2 / 0E:4094 しめい = "call on someone (to introduce themselves)", not
+  "name the culprit". Draft 5 - two notebook messages added (BUG 3).
 
 ## Non-dialogue text (nondialogue2.py, gfxpatch.py)
 - Font-drawn strings (code converter 0x0E6F callers: 0x0BA7 dialogue, 0x1A3D/0x1ABD/0x3A4A/0x3BB2 notebook lists,
@@ -131,23 +145,30 @@ Translation: Claude drafts everything, the user refines while playing. See claud
     (header_art.py) matching the original kana. Block grew 859 -> 877 bytes: block 02:5BED (447 bytes) moved to the bank-2
     tail and its table pointer (0x037A) updated.
   - Verified on screen: title menu, options, password entry + display, pause menu, PROFILE screen with profile text.
-  - Not yet seen on screen: CULPRIT header and culprit remark, notebook during a case.
+  - Not yet seen on screen: CULPRIT header and culprit remark.
+  - Notebook screen header "じけんせいり" (graphic, top right) is still JP: seen in the user's draft-4 save state.
 
 ## Coverage (dualPyBoy2.py, coverage_report2.py)
 - Hook bank0 0x0F3E in BOTH ROMs (it is the JP to the redirect in the translated one). Logged when (FFB7, FFB9:FFB8)
   equals a message start or start+prefix -> id `BB:AAAA` (same id as the translation blocks).
 - Limitation: in the translated ROM, a message reached by reading past the previous FF is not logged; the original
   ROM logs it -> default --coverage-from both.
+- Each new message prints its id with the JP and the English text (English via `<translated rom>.map`), plus a
+  two-cursor divergence check (translated ROM shows X AGAIN / original shows X again / mismatch). English text is
+  slower to print, so lockstep runs drift: divergences are hints, not proof.
 
 ## Tooling
 - PyBoy 2.x; GB1 sm83.py (VRAM/WRAM write logs with PC: used to find the menu map writer) and gbdis.py unchanged.
 - New: chartab2, script2, msgdump, msgset, check_overlap, relocate, translate2, fonttool2, make_templates, tl_tool,
   tl_b01/08/09/0A/0B/0D/0E/0F, build_patch2, ips, nondialogue2, gfxcodec, gfxpatch, header_art, dualPyBoy2,
   coverage_report2, compare_run, count_redirects, trace_ptr, autoplay2, jpdump, gfxlog/gfxlog2, findblk, t_marker,
-  t_font2, t_portraits, test_dual2.
+  t_font2, t_portraits, test_dual2, test_dual3.
 
 ## Open items
 - Title screen logo (名探偵コナン / 疑惑の豪華列車 with furigana) still JP: block 02:43AC. Options: leave, or add an English
   subtitle (needs tile space; decision for the user).
+- Notebook screen header じけんせいり still JP (graphic).
+- User report (draft 3): same Conan-Kogoro dialogue shown twice after the first body. Not reproduced yet; waiting for a
+  dualPyBoy2 log of the repeat.
 - Accusation scenes, CULPRIT header and culprit remark not yet seen on screen: need save states before each accusation.
 - Credits / staff roll not checked yet.
