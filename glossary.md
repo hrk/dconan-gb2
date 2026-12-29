@@ -1,8 +1,16 @@
 # GB2 translation glossary (Giwaku no Gouka Ressha)
 
-Names: original Japanese names, Western order (Name Surname). Honorifics dropped; "Mr./Ms./Dr." used in polite speech
-where they fit. Conan calls Kogoro "Uncle" (おっちゃん/オッチャン), kids call him "mister" (おじさん).
+Names: original Japanese names, Western order (Name Surname).
 Heiji speaks Kansai dialect -> rendered with dropped g's and "ya" ("Don't ya think…", "anythin'").
+
+## Honorifics
+The limit of 12 characters per line makes for the choice to drop honorifics: "Mr./Ms./Dr." used in polite speech
+where they fit. Conan calls Kogoro "Uncle" (おっちゃん/オッチャン), kids call him "mister" (おじさん).
+
+There'll be an experimental version with honorifics kept,
+exactly where the JP uses them (Junko-san, Conan-kun, Ayumi-chan, Ran-neechan, Nakao-sensei); bare names stay bare.
+The full list and the role/kinship terms still in English are in `honorifics.md`.
+
 
 ## Portraits ({FB xx}) - verified with a contact sheet (tools/t_portraits.py)
 | id | character | notes |
@@ -22,7 +30,7 @@ Heiji speaks Kansai dialect -> rendered with dropped g's and "ya" ("Don't ya thi
 | 20-22 | Yoichi Saeki | Yamate's secretary; culprit in case C |
 | 23-25 | Mika Yamate | president of a trading company; Saeki's accomplice in case C |
 | 26-27 | Keiko Nakao | the doctor's wife (victim in case C) |
-| 28-2A | Dr. Nakao | the chairman's physician; arms smuggler (victim in case B) |
+| 28-2A | Dr. Nakao / Nakao-sensei | the chairman's physician; arms smuggler (victim in case B) |
 | 2B-2C | Sakai | chief designer of the train; culprit in case A |
 | 2D-2F | Heiji Hattori | |
 | 30 | Kaitou Kid | hidden case D |
