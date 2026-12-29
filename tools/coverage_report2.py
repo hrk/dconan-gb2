@@ -6,7 +6,8 @@ which are translated (translation/bNN.txt) and which were re-read after playing 
     python3 coverage_report2.py --missing         # seen in play but still TODO
     python3 coverage_report2.py --pending         # seen + translated but not yet revised
     python3 coverage_report2.py --show 0A:40D3    # print the block of one message
-Options: --coverage FILE  --revised FILE  --tdir DIR"""
+Options: --coverage FILE  --revised FILE (default: in the current directory)
+         --tdir DIR (default: translation/ next to tools/, wherever you run it from)"""
 import argparse, os, re, glob
 HDR = re.compile(r'^--- ([0-9A-F]{2}:[0-9A-F]{4}) ---')
 
@@ -36,11 +37,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--coverage', default='translation-coverage.txt')
     ap.add_argument('--revised', default='translation-revised.txt')
-    ap.add_argument('--tdir', default='../translation')
+    # translation/ sits next to tools/: find it from the script's own location, not from the current directory
+    ap.add_argument('--tdir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'translation'))
     ap.add_argument('--missing', action='store_true'); ap.add_argument('--pending', action='store_true')
     ap.add_argument('--show')
     a = ap.parse_args()
-    B = blocks(a.tdir); seen = ids_in(a.coverage); rev = ids_in(a.revised)
+    B = blocks(a.tdir)
+    if not B:
+        raise SystemExit('no translation files (bNN.txt) found in %s: use --tdir' % os.path.abspath(a.tdir))
+    seen = ids_in(a.coverage); rev = ids_in(a.revised)
     if a.show:
         print('\n'.join(B[a.show.upper()][1]).rstrip()); return
     if a.missing or a.pending:
@@ -58,6 +63,8 @@ def main():
         tot = [x + y for x, y in zip(tot, row)]
         print('%-8s %6d %6d %6d %8d %8d' % (f, *row))
     print('%-8s %6d %6d %6d %8d %8d' % ('TOTAL', *tot))
+    bad = [k for k in seen | rev if not re.match(r'^[0-9A-F]{2}:[0-9A-F]{4}$', k)]
+    if bad: print('WARNING: ids not in GB2 format BB:AAAA (a GB1 SnnMnnn file?):', ' '.join(sorted(bad)[:10]))
     unknown = seen - set(B)
     if unknown: print('ids in coverage log without a block:', ' '.join(sorted(unknown)))
 

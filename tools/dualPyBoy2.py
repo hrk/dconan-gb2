@@ -29,14 +29,17 @@ from pyboy import PyBoy
 # The first fetch of a message always happens at its ORIGINAL address (pointer tables are unchanged;
 # in the translated ROM that is the stub), possibly after its leading {FC xx}/{FB xx} was consumed by a
 # peek routine. So (bank, ptr) is looked up among message starts and start+prefix positions.
-# Limitation: in the translated ROM, a message reached by reading on past the previous FF is read from the
-# relocated copy and is not logged; the original ROM (left) logs it. Use --coverage-from both (default).
+# In the translated ROM, a message reached by reading on past the previous FF is read from the relocated
+# copy: those positions are found by following every stub in the translated ROM (load_copy_map), so both
+# ROMs log every message. (Before Dec 2026 this needed <rom>.map next to the ROM; without it, a run logged
+# from the right ROM only missed every follow-on message, e.g. 0B:766E/7725/7743 after 0B:7618.)
 # ---------------------------------------------------------------------------------------------
 MSG_HOOK_BANK, MSG_HOOK_ADDR = 0, 0x0F3E
 VAR_BANK, VAR_LO, VAR_HI = 0xFFB7, 0xFFB8, 0xFFB9
 START_IDS = {}            # (bank, addr) -> 'BB:AAAA'; filled by load_message_starts()
-COPY_IDS = {}             # same for the English copies (from <translated rom>.map); only the right ROM uses them
+COPY_IDS = {}             # same for the English copies (read from the translated ROM stubs); only the right ROM uses them
 JP_TEXT = {}              # 'BB:AAAA' -> rendered original Japanese
+PREFIX = {}               # 'BB:AAAA' -> length of the FC/FB prefix kept in front of the stub
 
 
 def load_message_starts(original_rom):
@@ -50,21 +53,38 @@ def load_message_starts(original_rom):
         sid = '%02X:%04X' % (b, a)
         START_IDS[(b, a)] = sid
         START_IDS.setdefault((b, a + prefix_len(t)), sid)
+        PREFIX[sid] = prefix_len(t)
         JP_TEXT[sid] = render(t)
     return len(msgs)
 
 
 def load_copy_map(translated_rom):
-    """<rom>.map is written by build_patch2.py: id -> [bank, copy address, prefix length]."""
+    """Where each English copy lives in the translated ROM: id -> (bank, addr). Read straight from the ROM by
+    following every stub (original address + prefix = B8 bank lo hi, pointing past the same prefix in the copy),
+    so no side file is needed and it can never belong to another build. <rom>.map (written by build_patch2.py),
+    if present, is only cross-checked."""
     import json
+    rom = open(translated_rom, 'rb').read()
+    found = {}
+    for (b, a), sid in START_IDS.items():
+        p = PREFIX.get(sid)
+        if p is None or (b, a) != (int(sid[:2], 16), int(sid[3:], 16)):
+            continue                                  # only the real start entries
+        o = b * 0x4000 + a - 0x4000 + p
+        if o + 3 < len(rom) and rom[o] == 0xB8:
+            nb, na = rom[o + 1], rom[o + 2] | rom[o + 3] << 8
+            found[sid] = (nb, na - p)
+    if not found:
+        print('[COVERAGE] %s has no redirect stubs: is it really the translated ROM?' % translated_rom)
     path = translated_rom + '.map'
-    if not os.path.exists(path):
-        print('[COVERAGE] no %s: continuation messages of the translated ROM will not be logged' % path)
-        return 0
-    for sid, (b, a, p) in json.load(open(path)).items():
+    if os.path.exists(path):
+        bad = [k for k, (mb, ma, mp) in json.load(open(path)).items() if k in found and found[k] != (mb, ma)]
+        if bad:
+            print('[COVERAGE] %s does not match this ROM (%d ids differ): ignored, using the ROM itself' % (path, len(bad)))
+    for sid, (b, a) in found.items():
         COPY_IDS[(b, a)] = sid
-        COPY_IDS.setdefault((b, a + p), sid)
-    return len(COPY_IDS)
+        COPY_IDS.setdefault((b, a + PREFIX[sid]), sid)
+    return len(found)
 
 
 _EN = None

@@ -78,6 +78,8 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   4485 -> 4539, ...): msgset cuts the outer message there; its first part has no FF and runs on into the next one.
   relocate keeps them adjacent; the build drops the FF for these parts (msgset.is_split). Their English must stop where
   the inner message starts.
+- Messages reached only by reading on past the previous FF are common too (0B:7618 -> 766E -> 7725 -> 7743, the room
+  banter before dinner): no pointer anywhere, they are "chain" entries in msgset.
 - DANGER found while translating: the forward chain had swallowed 6 data blocks whose bytes all happen to be valid glyph
   codes (accusation bytecode 0A:6ABB / 0B:595F, pointer tables 0B:4945 / 0B:54E4 / 08:7C38, data 08:7C8F). A stub there
   would corrupt the game, and random-play identity tests never reached those scenes. Now listed in msgset.NOT_TEXT, and
@@ -101,8 +103,8 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   original bytes verified before patching. Lesson: trace the pointer (tools/trace_ptr.py), not only the screens.
 - Save states: every rebuild moves the English text, so a state saved WHILE a message is printing reads the wrong bytes
   on the next build. States saved with no text on screen (walking around) stay valid.
-- build_patch2.py also writes `<rom>.map` (JSON id -> [copy bank, copy addr, prefix len]); dualPyBoy2 reads it to print
-  the English next to the JP for each message.
+- build_patch2.py also writes `<rom>.map` (JSON id -> [copy bank, copy addr, prefix len]). Since Dec 2026 dualPyBoy2 no
+  longer needs it (it reads the stubs from the ROM); it only cross-checks it when present.
 
 ## Translation pipeline (same shape as GB1)
 - `make_templates.py` -> translation/bNN.txt, one file per original text bank (b01 profiles, b08 notebook, b09 accusation C,
@@ -116,10 +118,13 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   control codes different from JP (FB/FC/F8/F9/F7 in order), changed leading prefix, mark-drawing codes, translating a
   too-short message, message overlapping a pointer table; WARN on a 12-glyph row 3 before a wait. Then applies
   nondialogue2 + gfxpatch. Writes ROM + IPS.
-- **Draft 5: 567 / 571 messages translated** (the other 4 have no text). 0 errors, 0 warnings.
+- **Draft 5: 567 / 571 messages translated** (the other 4 have no text). 0 errors, 0 warnings. This is the main line.
 - Drafting: tools/tl_bNN.py hold the English as prose per message (control codes in place); tl_tool.py word-wraps it
   (12 glyphs/row, 11 on row 3 of a page; '\n' forced row; leading spaces kept for choice cursors and centred END lines;
   trailing '\n' kept as {NL}); pyphen hyphenation for words longer than a row. Edit EITHER tl_bNN.py (rerun) OR the .txt.
+- Honorifics: a variant with the JP honorifics kept (draft 6: tools/honor.py, claude/honorifics.md, English in
+  tools/honorifics_variant/tl_bNN.py) was made and set aside by the user for a possible special edition, to be redone
+  once the main text is final. The main line stays WITHOUT honorifics (draft 5 text).
 - Playtest fixes so far: draft 4 - 0A:40B6 / 0D:40A2 / 0E:4094 しめい = "call on someone (to introduce themselves)", not
   "name the culprit". Draft 5 - two notebook messages added (BUG 3).
 
@@ -151,24 +156,33 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 ## Coverage (dualPyBoy2.py, coverage_report2.py)
 - Hook bank0 0x0F3E in BOTH ROMs (it is the JP to the redirect in the translated one). Logged when (FFB7, FFB9:FFB8)
   equals a message start or start+prefix -> id `BB:AAAA` (same id as the translation blocks).
-- Limitation: in the translated ROM, a message reached by reading past the previous FF is not logged; the original
-  ROM logs it -> default --coverage-from both.
-- Each new message prints its id with the JP and the English text (English via `<translated rom>.map`), plus a
-  two-cursor divergence check (translated ROM shows X AGAIN / original shows X again / mismatch). English text is
-  slower to print, so lockstep runs drift: divergences are hints, not proof.
+- In the translated ROM a follow-on message (reached by reading on past the previous FF) is read from the relocated
+  copy. dualPyBoy2 finds every copy by following the stubs in the translated ROM itself (load_copy_map), so both ROMs
+  log every message, with or without `<rom>.map`.
+- BUG 4 (user report, Dec 2026, draft 5): the user's log went 0B:7618 -> 77A4, missing 766E / 7725 / 7743.
+  Reproduced headless (dualPyBoy2's own DualRunner, same save state, auto-A): with `<rom>.map` absent (it had to be the
+  ROM's exact file name + .map) and only the right ROM logging (left detached or out of step, or --coverage-from right),
+  every follow-on message was dropped. With the map, or with the left ROM in step, all 5 were logged. Fixed: copies
+  are now read from the ROM. Lesson: a tool that depends on a side file must not fail quietly when it is missing.
+- GB1's coverage_report.py (SnnMnnn ids, translation/s*.txt) cannot read GB2 files; the GB2 tool is
+  coverage_report2.py, which now warns about ids not in BB:AAAA format. A coverage file is cumulative (ids are added
+  once, across runs, in first-seen order).
+- Each new message prints its id with the JP and the English text, plus a two-cursor divergence check (translated
+  ROM shows X AGAIN / original shows X again / mismatch). English text is slower to print, so lockstep runs drift:
+  divergences are hints, not proof.
 
 ## Tooling
 - PyBoy 2.x; GB1 sm83.py (VRAM/WRAM write logs with PC: used to find the menu map writer) and gbdis.py unchanged.
 - New: chartab2, script2, msgdump, msgset, check_overlap, relocate, translate2, fonttool2, make_templates, tl_tool,
   tl_b01/08/09/0A/0B/0D/0E/0F, build_patch2, ips, nondialogue2, gfxcodec, gfxpatch, header_art, dualPyBoy2,
   coverage_report2, compare_run, count_redirects, trace_ptr, autoplay2, jpdump, gfxlog/gfxlog2, findblk, t_marker,
-  t_font2, t_portraits, test_dual2, test_dual3.
+  t_font2, t_portraits, test_dual2, test_dual3, honor, hon_scan, show_seg.
 
 ## Open items
 - Title screen logo (名探偵コナン / 疑惑の豪華列車 with furigana) still JP: block 02:43AC. Options: leave, or add an English
   subtitle (needs tile space; decision for the user).
 - Notebook screen header じけんせいり still JP (graphic).
-- User report (draft 3): same Conan-Kogoro dialogue shown twice after the first body. Not reproduced yet; waiting for a
-  dualPyBoy2 log of the repeat.
+- User report (draft 3): same Conan-Kogoro dialogue shown twice after the first body. Not reproduced by the user in
+  later playthroughs; not reproduced headless either.
 - Accusation scenes, CULPRIT header and culprit remark not yet seen on screen: need save states before each accusation.
 - Credits / staff roll not checked yet.
