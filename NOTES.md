@@ -117,14 +117,15 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - `build_patch2.py [tdir] [rom] [ips]` (CONAN2_ROM = original): ERROR on row > 12 glyphs, unsupported character,
   control codes different from JP (FB/FC/F8/F9/F7 in order), changed leading prefix, mark-drawing codes, translating a
   too-short message, message overlapping a pointer table; WARN on a 12-glyph row 3 before a wait. Then applies
-  nondialogue2 + gfxpatch. Writes ROM + IPS.
-- **Draft 5: 567 / 571 messages translated** (the other 4 have no text). 0 errors, 0 warnings. This is the main line.
+  nondialogue2 + gfxpatch + make_title. Writes ROM + IPS.
+- **Draft 7 = draft 5 text (567 / 571 messages translated; the other 4 have no text) + English title screen.**
+  0 errors, 0 warnings. This is the main line.
 - Drafting: tools/tl_bNN.py hold the English as prose per message (control codes in place); tl_tool.py word-wraps it
   (12 glyphs/row, 11 on row 3 of a page; '\n' forced row; leading spaces kept for choice cursors and centred END lines;
   trailing '\n' kept as {NL}); pyphen hyphenation for words longer than a row. Edit EITHER tl_bNN.py (rerun) OR the .txt.
 - Honorifics: a variant with the JP honorifics kept (draft 6: tools/honor.py, claude/honorifics.md, English in
   tools/honorifics_variant/tl_bNN.py) was made and set aside by the user for a possible special edition, to be redone
-  once the main text is final. The main line stays WITHOUT honorifics (draft 5 text).
+  once the main text is final. The main line stays WITHOUT honorifics.
 - Playtest fixes so far: draft 4 - 0A:40B6 / 0D:40A2 / 0E:4094 しめい = "call on someone (to introduce themselves)", not
   "name the culprit". Draft 5 - two notebook messages added (BUG 3).
 
@@ -140,7 +141,11 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   block [n][ceil((n+1)/4) mode bytes][data]; per 16-byte tile 2-bit mode MSB-first: 0 zero, 1 raw, 2 mask16 (LE, bit15 =
   byte0) + non-zero bytes, 3 = mode 2 then b[j+2] ^= b[j] for j 0..13. The SAME codec holds tile maps (16-byte chunks of
   map bytes) -> menus are maps decoded to $D000 and copied by 0x0809.
+  - Graphics groups: CALL $0308 with A = group; group list pointers at 0x033B -> lists of load-table indices (FF-ended)
+    in bank 0 at 0x0349.. : 0=[0,4] title, 1=[0,3,5], 2=[0,5], 3=[6], 4=[7], 5=[0,2], 6=[2]. Load table 0x035C, 4 bytes
+    per entry [dest lo][dest hi][src lo][src hi], source always bank 2. Entry 1 (= 43AC, like entry 4) is used by no group.
   - Menu tile set 02:6604 at $9000 (signed addressing on these screens): A-Z = map 0x30-0x49, 0-9 = 0x26-0x2F, blank 0x8C.
+    The menus drawn after the title use only index 0x8C from the $8800 range (left over from the title tiles).
   - Maps edited (letters from that tile set): title menu 0F:5B12 (NEW GAME / CONTINUE / OPTIONS), options 0F:5C00 (TEXT
     SPEED / FAST / NORMAL / SLOW), password entry 0F:57D5 (PASSWORD), password display bank0 0x1B30 (P A S S W O R D,
     spaced to fit its 136 bytes in place). Text one column right of the JP so the pencil cursor does not cover it.
@@ -149,9 +154,29 @@ Translation: Claude drafts everything, the user refines while playing. See claud
     "はんにんしめい" -> CULPRIT (raw map 0x23CE/0x23D5, copied by 0x2274; tiles 0-5). Drawn in a thin 1-px font
     (header_art.py) matching the original kana. Block grew 859 -> 877 bytes: block 02:5BED (447 bytes) moved to the bank-2
     tail and its table pointer (0x037A) updated.
-  - Verified on screen: title menu, options, password entry + display, pause menu, PROFILE screen with profile text.
+  - Verified on screen: title screen, title menu, options, password entry + display, pause menu, PROFILE screen.
   - Not yet seen on screen: CULPRIT header and culprit remark.
   - Notebook screen header "じけんせいり" (graphic, top right) is still JP: seen in the user's draft-4 save state.
+
+## Title screen (make_title.py, Dec 2026)
+- Fonts and layout by the user (make_title.py: TITLE = 7-row Mincho-style caps with grey anti-aliasing, SUB = 3-px sans;
+  '.' white '#' black '+' dark '-' light). Region (25,57)-(136,82) inside the logo frame: "THE SUSPICIOUS" /
+  "GORGEOUS TRAIN" / "English fan translation v1.0" (VERSION constant), each centred.
+- Storage: tiles = block 02:43AC (173 tiles, 2196 bytes, ends exactly at the font 02:4C40), group 0 load-table entry 4
+  (src ptr 0x036E; entry 1 ptr 0x0362 names it too), loaded at $8800, signed addressing (index 0x80-0xFF = tiles 0-127,
+  0x00-0x7F = tiles 128+). Map = raw 20x18 at bank1 0x62C4, copied by 01:5F7B (LD HL,$62C4 / DE $9800 / BC $1412 /
+  CALL $0809). BGP E4. Rendering block + map reproduces the PyBoy screenshot pixel for pixel, so the tool needs no
+  emulator: make_title.render_rom(R).
+- apply(R) (called by build_patch2 after gfxpatch.apply_headers): render JP from ROM -> draw English -> every changed
+  8x8 cell becomes a tile (identical cells share one; tiles used only by changed cells are recycled, then unused block
+  indices 0x21-0x27, then the block is extended from 0x2D); tile 0x8C is never touched (menus). Map patched in place;
+  block in place if it fits, else bank-2 free tail with both load-table pointers updated. Self-check: rendering the
+  patched ROM must equal the English image.
+- Result: 55 cells changed (incl. 13 cells of the frame's bottom row, reached by the subtitle's descenders: those were
+  all the shared tile 0x2B, so each got its own tile), 52 new tiles, block 173 -> 178 tiles, 2154 bytes, still in place.
+  Verified in PyBoy: the English ROM's title screen equals title_en.png exactly; the menus after it are unchanged.
+- `python3 make_title.py` (any directory) keeps the user's debug outputs (title_en*.png, subtitle_font_specimen*.png)
+  from title_jp.png, or from the ROM if that file is absent; it also writes title_en_rom.png = what the patched ROM shows.
 
 ## Coverage (dualPyBoy2.py, coverage_report2.py)
 - Hook bank0 0x0F3E in BOTH ROMs (it is the JP to the redirect in the translated one). Logged when (FFB7, FFB9:FFB8)
@@ -164,9 +189,9 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   ROM's exact file name + .map) and only the right ROM logging (left detached or out of step, or --coverage-from right),
   every follow-on message was dropped. With the map, or with the left ROM in step, all 5 were logged. Fixed: copies
   are now read from the ROM. Lesson: a tool that depends on a side file must not fail quietly when it is missing.
-- GB1's coverage_report.py (SnnMnnn ids, translation/s*.txt) cannot read GB2 files; the GB2 tool is
-  coverage_report2.py, which now warns about ids not in BB:AAAA format. A coverage file is cumulative (ids are added
-  once, across runs, in first-seen order).
+- coverage_report2.py looked for ../translation relative to the CURRENT directory: run from the project root it found
+  no files and printed all zeros. Now it finds translation/ next to tools/ wherever it is run from, and stops with an
+  error if no bNN.txt is found. (GB1's coverage_report.py cannot read GB2 files.) A coverage file is cumulative.
 - Each new message prints its id with the JP and the English text, plus a two-cursor divergence check (translated
   ROM shows X AGAIN / original shows X again / mismatch). English text is slower to print, so lockstep runs drift:
   divergences are hints, not proof.
@@ -174,13 +199,12 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 ## Tooling
 - PyBoy 2.x; GB1 sm83.py (VRAM/WRAM write logs with PC: used to find the menu map writer) and gbdis.py unchanged.
 - New: chartab2, script2, msgdump, msgset, check_overlap, relocate, translate2, fonttool2, make_templates, tl_tool,
-  tl_b01/08/09/0A/0B/0D/0E/0F, build_patch2, ips, nondialogue2, gfxcodec, gfxpatch, header_art, dualPyBoy2,
+  tl_b01/08/09/0A/0B/0D/0E/0F, build_patch2, ips, nondialogue2, gfxcodec, gfxpatch, header_art, make_title, dualPyBoy2,
   coverage_report2, compare_run, count_redirects, trace_ptr, autoplay2, jpdump, gfxlog/gfxlog2, findblk, t_marker,
   t_font2, t_portraits, test_dual2, test_dual3, honor, hon_scan, show_seg.
 
 ## Open items
-- Title screen logo (名探偵コナン / 疑惑の豪華列車 with furigana) still JP: block 02:43AC. Options: leave, or add an English
-  subtitle (needs tile space; decision for the user).
+- Title screen: the big 名探偵コナン logo stays as is (only the subtitle under it is translated).
 - Notebook screen header じけんせいり still JP (graphic).
 - User report (draft 3): same Conan-Kogoro dialogue shown twice after the first body. Not reproduced by the user in
   later playthroughs; not reproduced headless either.

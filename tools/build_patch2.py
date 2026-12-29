@@ -79,6 +79,8 @@ def main(tdir='../translation', out_rom='../build/conan2_en.gb', out_ips='../bui
     import gfxpatch
     gfxpatch.apply(R, 0x7982)
     gfxpatch.apply_headers(R)
+    import make_title                      # English title under the logo (fonts/layout in make_title.py)
+    make_title.apply(R)
     gfxpatch.apply0(R)
     fix_header(R)
     open(out_rom, 'wb').write(R)
