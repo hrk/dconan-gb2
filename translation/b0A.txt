@@ -10,8 +10,7 @@ matter? Go
 on, Mr.
 Mouri, call
 on someone
-to
-introduce
+to introduce
 themselves.{F9 01 00 01}
 
 --- 0A:40D3 ---  CASE_A.001
@@ -22,15 +21,13 @@ themselves.{F9 01 00 01}
 # JP | さんかできて　うれしいわ{F9 01 00 10}{F9 02}
 {FB 19}Hello,
 everyone.
-I'm the
-actress
-Kyoko
+I'm the ac-
+tress Kyoko
 Hikari. I'm
 so glad I
 could join
-such a
-wonderful
-tour.{F9 01 00 10}{F9 02}
+such a won-
+derful tour.{F9 01 00 10}{F9 02}
 
 --- 0A:4112 ---  CASE_A.002
 # JP | {FB 1C}はじめまして
@@ -64,9 +61,8 @@ university.{F9 01 01 04}{F9 02}
 # JP | けいえいしています{F9 01 00 04}{F9 02}
 {FB 25}Nice to meet
 you all. I'm
-Mika
-Yamate. I
-run a
+Mika Yamate.
+I run a
 trading
 company.{F9 01 00 04}{F9 02}
 
@@ -75,9 +71,8 @@ company.{F9 01 00 04}{F9 02}
 # JP | さえき　よういち　です
 # JP | やまてしゃちょうの
 # JP | ひしょをしております{F9 01 00 08}{F9 02}
-{FB 22}How do you
-do. I'm
-Yoichi
+{FB 22}A pleasure.
+I'm Yoichi
 Saeki,
 President
 Yamate's
@@ -87,9 +82,8 @@ secretary.{F9 01 00 08}{F9 02}
 # JP | {FB 26}なかおのつまで
 # JP | なかお　けいこ
 # JP | と　もうします{F9 01 01 10}{F9 02}
-{FB 26}I am Keiko
-Nakao, the
-doctor's
+{FB 26}I am Keiko,
+Nakao's
 wife.{F9 01 01 10}{F9 02}
 
 --- 0A:41F1 ---  CASE_A.007
@@ -99,9 +93,8 @@ wife.{F9 01 01 10}{F9 02}
 # JP | おたのしみください{F9 03 02}
 {FB 1F}{F9 14 01 01}And now,
 everyone,
-please
-enjoy your
-journey
+please enjoy
+your journey
 aboard the
 Japanesque!{F9 03 02}
 

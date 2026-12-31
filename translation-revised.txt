@@ -1,0 +1,43 @@
+# Welcome
+0B:5754
+# Tutorial of deduction mechanic
+0B:57DF
+# Names come from nondialogue.py->TUTORIAL
+0B:580E
+0B:584B
+0B:5856
+0B:58C0
+# Introduction & banter
+0B:7545
+0B:7618
+0B:766E
+0B:7725 # Genta
+0B:7743
+# Introduction in the dining room (pressing START bring here)
+0B:77A4
+0A:40B6 # if talking to the chairman instead of the other people
+0D:40A2 # duplicate
+0E:4094 # duplicate
+0A:40D3
+0D:40BF # duplicate
+0E:40B1 # duplicate
+0A:4112
+0D:40FE # duplicate
+0E:40F0 # duplicate
+0A:413E
+0D:412A # duplicate
+0E:411C # duplicate
+0A:416D
+0D:4159 # duplicate
+0E:414B # duplicate
+0A:41A1
+0D:418D # duplicate
+0E:417F # duplicate
+0A:41D1
+0D:41BD # duplicate
+0E:41AF # duplicate
+0A:41F1
+0D:41DD # duplicate
+0E:41CF # duplicate
+# Conan & the kids
+0B:793F

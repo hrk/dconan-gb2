@@ -106,7 +106,7 @@ TL = {
 '0B:580E': "Once you've gathered some, combine them and start deducing!{PAGE}"
            "Choose the items you want to think about…",
 '0B:584B': "{FB 00}and move them to the right.",
-'0B:5856': "You need at least three items to make a deduction. If not, gather more evidence.{PAGE}"
+'0B:5856': "You need at least three items to make a deduction. Otherwise, gather more evidence.{PAGE}"
            "{FB 00}As soon as you've moved them, the result of the deduction appears.{PAGE}",
 '0B:58C0': "{FB 00}…But be careful. If you make a wrong deduction here, the story won't move forward.{PAGE}"
            "When that happens, try building your deduction again.{PAGE}"
@@ -224,7 +224,7 @@ TL = {
 '0B:793F': "{FC 01}{FB 0B}Hey, Conan! Let's all go explore the Japanesque!{PAGE}"
            "{FB 09}There seem to be lots of rooms besides this dining car.{PAGE}"
            "{FB 11}It's educational, after all.{PAGE}"
-           "{FB 02}Won't we get scolded by your uncle… (It's your bedtime, you know.){PAGE}"
+           "{FB 02}Won't we get scolded by uncle… (It's your bedtime, you know.){PAGE}"
            "{FB 0A}What? Conan, are you scared of getting scolded?{PAGE}"
            "{FB 02}N-no, I'll come too. (Oh well, babysitting duty.){PAGE}"
            "{FB 0B}All right! Japanesque exploration team, move out!{FC 00}",

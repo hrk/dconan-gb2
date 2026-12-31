@@ -1535,8 +1535,7 @@ that happens
 again, I'll
 teach you
 the basics
-of
-detective
+of detective
 work. Listen
 up!
 
@@ -1562,8 +1561,8 @@ I've found.
 # JP | えらんで・・・
 Once you've
 gathered
-some,
-combine them
+some, com-
+bine them
 and start
 deducing!{PAGE}
 Choose the
@@ -1594,16 +1593,16 @@ least three
 items to
 make a
 deduction.
-If not,
+Otherwise,
 gather more
 evidence.{PAGE}
 {FB 00}As soon as
 you've moved
 them, the
 result of
-the
-deduction
-appears.{PAGE}
+the deduc-
+tion will
+appear.{PAGE}
 
 --- 0B:58C0 ---  (continuation)
 # JP | {FB 00}・・・でも　きをつけろよ
@@ -1624,27 +1623,24 @@ appears.{PAGE}
 {FB 00}…But be
 careful. If
 you make a
-wrong
-deduction
-here, the
-story won't
-move
+wrong deduc-
+tion here,
+the story
+won't move
 forward.{PAGE}
 When that
 happens, try
 building
-your
-deduction
-again.{PAGE}
-If your
-deduction is
+your deduc-
+tion again.{PAGE}
+If your de-
+duction is
 right,
-you'll
-surely make
-a new
-discovery or
-hear a new
-story.{PAGE}
+you'll sure-
+ly make a
+new discov-
+ery or hear
+a new story.{PAGE}
 See? Easy,
 right?{PAGE}
 
@@ -3409,7 +3405,7 @@ this.{PAGE}
 Don't jump
 that far
 all of a
-sudden…)
+sudden…){PAGE}
 (It's bad
 enough that
 Hattori and
@@ -3573,12 +3569,10 @@ Takeshi
 Kosaka. You
 are the
 guests I
-have
-invited to
-the
-memorable
-test run of
-the
+have invited
+to the memo-
+rable test
+run of the
 Japanesque.
 Among you,
 our special
@@ -3596,15 +3590,13 @@ great…{PAGE}
 I'm not that
 great…){PAGE}
 {FB 05}(…Why is
-Conan
-blushing
-too?){PAGE}
+Conan blush-
+ing too?){PAGE}
 {FB 1F}This train
 uses the
-latest
-railway
-technology,
-so it
+latest rail-
+way technol-
+ogy, so it
 hardly
 shakes at
 all. Also,
@@ -3669,7 +3661,7 @@ educational,
 after all.{PAGE}
 {FB 02}Won't we get
 scolded by
-your uncle…
+uncle…
 (It's your
 bedtime, you
 know.){PAGE}
