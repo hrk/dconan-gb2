@@ -119,7 +119,7 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   too-short message, message overlapping a pointer table; WARN on a 12-glyph row 3 before a wait. Then applies
   nondialogue2 + gfxpatch + make_title. Writes ROM + IPS.
 - **Draft 7 = draft 5 text (567 / 571 messages translated; the other 4 have no text) + English title screen.**
-  0 errors, 0 warnings. This is the main line.
+  0 errors, 0 warnings. This is the main line. The user now revises the .txt files directly (tl_bNN.py would overwrite).
 - Drafting: tools/tl_bNN.py hold the English as prose per message (control codes in place); tl_tool.py word-wraps it
   (12 glyphs/row, 11 on row 3 of a page; '\n' forced row; leading spaces kept for choice cursors and centred END lines;
   trailing '\n' kept as {NL}); pyphen hyphenation for words longer than a row. Edit EITHER tl_bNN.py (rerun) OR the .txt.
@@ -128,6 +128,23 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   once the main text is final. The main line stays WITHOUT honorifics.
 - Playtest fixes so far: draft 4 - 0A:40B6 / 0D:40A2 / 0E:4094 しめい = "call on someone (to introduce themselves)", not
   "name the culprit". Draft 5 - two notebook messages added (BUG 3).
+
+## Translation memory (tm_report.py, Dec 2026)
+- Purpose: find JP text that occurs more than once so the English stays consistent (user request; design agreed first).
+- Unit = TURN, not page: text between the control codes the build forces to match ({FB} portrait, {F9}, {F7}, {FC},
+  {F8}); turns made only of codes are glued to the previous one. JP pages do not align with English pages (the English
+  re-wraps), turns always do: 1535 turns in 571 messages, 0 mismatches.
+- Sections: 1 should match (identical JP after removing codes, row/page breaks and spaces; different English; a note
+  when only the codes differ, the user keeps each one's codes - so 95%+ near-identical text without code differences
+  goes to fuzzy, by the user's choice) | 2 consistent | 3 shared pages (a JP page inside different turns; sets already
+  in one fuzzy family are left out) | 4 fuzzy families (difflib ratio >= 0.75 on the JP key, min 10 chars,
+  union-find into families, reference = most frequent then longest; JP diff char-level with 1-2 char islands merged,
+  English diff word-level). English compared without codes, row breaks and hyphenation.
+- Revision link: members marked [R] from translation-revised.txt; a group with some revised and some not is flagged
+  PARTLY REVISED (--partial lists only those). --id BB:AAAA filters on one message. Console + tm_report.html.
+- First run on the draft 5 text: 2 should match (0A:5D4D / 0E:55DD "Wh-what's this", 0B:7E14 / 0D:6354 the
+  Yamate-Saeki room), 31 consistent groups (largest: the "evidence not complete" line x17), 1 shared-pages set
+  (0B:5562 / 55B5 ending ranks), 24 fuzzy families (accusation templates with the suspect's name changed, room names, ...).
 
 ## Non-dialogue text (nondialogue2.py, gfxpatch.py)
 - Font-drawn strings (code converter 0x0E6F callers: 0x0BA7 dialogue, 0x1A3D/0x1ABD/0x3A4A/0x3BB2 notebook lists,
@@ -200,8 +217,8 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - PyBoy 2.x; GB1 sm83.py (VRAM/WRAM write logs with PC: used to find the menu map writer) and gbdis.py unchanged.
 - New: chartab2, script2, msgdump, msgset, check_overlap, relocate, translate2, fonttool2, make_templates, tl_tool,
   tl_b01/08/09/0A/0B/0D/0E/0F, build_patch2, ips, nondialogue2, gfxcodec, gfxpatch, header_art, make_title, dualPyBoy2,
-  coverage_report2, compare_run, count_redirects, trace_ptr, autoplay2, jpdump, gfxlog/gfxlog2, findblk, t_marker,
-  t_font2, t_portraits, test_dual2, test_dual3, honor, hon_scan, show_seg.
+  coverage_report2, tm_report, compare_run, count_redirects, trace_ptr, autoplay2, jpdump, gfxlog/gfxlog2, findblk,
+  t_marker, t_font2, t_portraits, test_dual2, test_dual3, honor, hon_scan, show_seg.
 
 ## Open items
 - Title screen: the big 名探偵コナン logo stays as is (only the subtitle under it is translated).
@@ -210,3 +227,4 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   later playthroughs; not reproduced headless either.
 - Accusation scenes, CULPRIT header and culprit remark not yet seen on screen: need save states before each accusation.
 - Credits / staff roll not checked yet.
+- tm_report: possible later step "propagate" (copy a chosen English turn to its twins, then re-wrap) - not built.
