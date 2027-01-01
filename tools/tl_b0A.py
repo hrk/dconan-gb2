@@ -31,7 +31,7 @@ TL = {
 '0A:4431': "{FC 01}{FB 0A}{F9 14 00 00}It's boring here. Let's go somewhere else.{PAGE}"
            "{FB 10}Yeah, it's a bit too difficult for us.{PAGE}"
            "{FB 08}I want to go somewhere else too.{PAGE}"
-           "{FB 00}What should I do?\n I'll come\n I'll stay{F9 06}{F7}{FB 00}I'll come with you.{FC 00}",
+           "{FB 00}Which is it?\n I'll come\n I'll stay{F9 06}{F7}{FB 00}I'll come with you.{FC 00}",
 '0A:44AD': "{FB 00}I'll stay here a little longer.{F9 15 02 01}{PAGE}"
            "{FB 0A}Hmm. Then we'll go exploring on our own!{W}{FC 00}",
 '0A:44E4': "{FB 05}{F9 14 00 02}You kids, it's late. Go back to your room.",
@@ -329,7 +329,7 @@ TL = {
            "As for this crossbow, it's called a survival trap, adapted from a trap for catching animals… Mr. Sakai, I hear hunting is your hobby.{PAGE}"
            "{FB 2B}…Anyone could rig something like that. Besides, during the blackout I was in the conductor's room the whole time giving repair orders. Everyone here heard my voice!{W}",
 '0A:7376': "{FB 03}You faked a breakdown to cause the blackout so you could move Junko's body… And while you moved it, you played a running repair commentary you'd recorded in advance on the train's announcement tape, so it seemed you were in the conductor's room!{PAGE}"
-           "Earlier, the children found this empty cassette case in the conductor's room. I'm sure the tape will turn up in your luggage.{W}",
+           "Earlier, the kids found this empty cassette case in the conductor's room. I'm sure the tape will turn up in your luggage.{W}",
 '0A:7478': "{FB 03}And this plastic sheet has the name \"Saito Electric\" on it… These sheets are kept on board to keep off wind and rain when work is done outside the train in an emergency.{W}",
 '0A:74E7': "{FB 03}Add the blackout trick… and the only person who could do all this is you, Mr. Sakai…!{PAGE}"
            "{FB 2B}Well, a fine deduction. Heh… You win. You deserve to be called a great detective… I thought my plan was perfect… That girl didn't even change color when I came to take her out… Actresses… no, women… are really something…{W}",

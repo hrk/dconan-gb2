@@ -18,11 +18,11 @@ TL = {
            "{FB 10}It seems to be locked.{PAGE}"
            "{FB 0A}Tch. Boring!{PAGE}"
            "{FB 00}(Well, of course. This is the chairman's room.)",
-'0D:425C': "{FB 28}{F9 14 00 01}Hey! What are you children doing there?!{PAGE}"
+'0D:425C': "{FB 28}{F9 14 00 01}Hey! What are you kids doing here?!{PAGE}"
            "{FB 0A}Uh-oh! Run!",
 '0D:428B': "{FB 00}(What's the point of running…)",
 '0D:42A0': "{FB 17}{F9 14 00 03}Oh, Dr. Nakao, what's wrong? Raising your voice like that.{PAGE}"
-           "{FB 2A}Ah, Ms. Hikari. The children were about to get into mischief, so I… By the way, have you finished talking with the chairman?{PAGE}"
+           "{FB 2A}Ah, Ms. Hikari. The kids were about to get into mischief, so I… By the way, have you finished talking with the chairman?{PAGE}"
            "{FB 17}Yes… And you, Doctor?{PAGE}"
            "{FB 28}Yes, I'm delivering his bedtime medicine.{PAGE}"
            "{FB 17}I see… Good night, then.",
@@ -195,7 +195,7 @@ TL = {
            "{FB 09}Sure! Let's take one with you later, Conan!{PAGE}"
            "{FB 01}The culprit was probably someone wearing perfume, hiding in the VIP room's bathroom. Three people wore perfume last night: Ms. Hikari, Ms. Yamate and the doctor's wife, Keiko. By chance, all three wore the same perfume… But the scent I smelled when I met Ms. Hikari in front of the VIP room last night was different from the one left in the bathroom… And the bathroom scent was the same as the perfume Ms. Yamate was wearing just now…!! {FC 0B}So the culprit is either Ms. Yamate or someone wearing the same perfume she wears today. But Ms. Yamate wore a different perfume yesterday…{PAGE}"
            "{F8 1B}Th-that's it! I've got it!!{FC 00}{F9 14 01 00}{F9 14 02 00}{F9 14 03 00}{F9 15 02 04}",
-'0D:6354': "{FB 00}This is Ms. Yamate and Mr. Saeki's room.{F9 0C 1C}",
+'0D:6354': "{FB 00}This is the room of Ms. Yamate and Mr. Saeki.{F9 0C 1C}",
 '0D:636E': "{FB 23}{F9 14 00 03}Oh, little boy. Done playing detective?{PAGE}"
            "{FB 00}(Sniff sniff…) Ms. Yamate, the perfume you're wearing now is different from yesterday's.{PAGE}"
            "{FB 23}My, you noticed. Last night I wore Byzance, but now I'm wearing one with a very similar name, Byzantine.{PAGE}"
@@ -228,7 +228,7 @@ TL = {
            "{FB 08}No, that's not it, ma'am.{PAGE}"
            "{FB 0A}We're the Detective Boys!{PAGE}"
            "{FB 10}We're exploring the Japanesque.{PAGE}"
-           "{FB 26}Then you children should go back to your room and go to sleep.",
+           "{FB 26}Then you kids should go back to your room and go to sleep.",
 '0D:6837': "{FB 2B}……{PAGE}"
            "{FB 00}He's listening to something on headphones… I wonder what tape it is.",
 '0D:6868': "{FB 14}Hi. Did you kids come to look at books too?",

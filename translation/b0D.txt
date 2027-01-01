@@ -125,10 +125,8 @@ room.)
 # JP | なにをしてるんだ？！{PAGE}
 # JP | {FB 0A}ヤベッ！　にげろ！
 {FB 28}{F9 14 00 01}Hey! What
-are you
-children
-doing
-there?!{PAGE}
+are you kids
+doing here?!{PAGE}
 {FB 0A}Uh-oh! Run!
 
 --- 0D:428B ---  (continuation)
@@ -164,14 +162,13 @@ voice like
 that.{PAGE}
 {FB 2A}Ah, Ms.
 Hikari. The
-children
-were about
-to get into
+kids were
+about to
+get into
 mischief,
 so I… By the
 way, have
-you
-finished
+you finished
 talking with
 the
 chairman?{PAGE}
@@ -2176,10 +2173,10 @@ it!!{FC 00}{F9 14 01 00}{F9 14 02 00}{F9 14 03 00}{F9 15 02 04}
 --- 0D:6354 ---  CASE_B.073 T0D_4086.006
 # JP | {FB 00}ここは　やまてさんと
 # JP | さえきさんのへやだ{F9 0C 1C}
-{FB 00}This is Ms.
+{FB 00}This is the
+room of Ms.
 Yamate and
-Mr. Saeki's
-room.{F9 0C 1C}
+Mr. Saeki.{F9 0C 1C}
 
 --- 0D:636E ---  CASE_B.061
 # JP | {FB 23}{F9 14 00 03}あら、ボーヤ
@@ -2492,7 +2489,7 @@ exploring
 the
 Japanesque.{PAGE}
 {FB 26}Then you
-children
+kids
 should go
 back to your
 room and go

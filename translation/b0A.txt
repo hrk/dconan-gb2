@@ -263,8 +263,7 @@ for us.{PAGE}
 {FB 08}I want to go
 somewhere
 else too.{PAGE}
-{FB 00}What should
-I do?
+{FB 00}Which is it?
  I'll come
  I'll stay{F9 06}{F7}{FB 00}I'll come
 with you.{FC 00}
@@ -3336,7 +3335,7 @@ were in the
 conductor's
 room!{PAGE}
 Earlier, the
-children
+kids
 found this
 empty
 cassette

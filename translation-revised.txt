@@ -41,3 +41,55 @@
 0E:41CF # duplicate
 # Conan & the kids
 0B:793F
+# Profiles
+01:4C0A # TODO: T. Kosaka => check abbreviation
+01:4C41
+01:4C6D
+01:4C97
+01:4CCB
+01:4CDF
+01:4CB1 # TODO: T. Nogami => check abbreviation
+01:4C81 # TODO: M.Kodama => check abbreviation
+01:4C5A
+01:4C25
+# Room descriptions
+0B:7CFE # Dining Car
+0B:7D25 # Bar
+# Go down, right
+0B:7E14 # 101, Yamate and Saeki
+0D:6354 # duplicate of the above one except for control codes
+0B:7E2E # 102, Hattori & Haibara
+0B:7E46 # 103, Dr. Nakao
+0B:7D69 #Infirmary
+0B:7F74 # Casino descriptions
+0A:63E8 # Casino dialogue
+0B:7D46 # Kitchen
+0B:7F58
+0B:7D34 # Library
+0B:7DFA # 303, Hikari & Kodama
+0B:7DE7 # 302, Sakai
+0B:7DCC # 301, Junko & Takashi
+0B:7DB9 # 203, Conan & Ran
+0B:7DA6 # 202, Kogoro
+0B:7D93 # 201, Kids
+0B:7D7A # Conductor
+0A:66CE # Sakai talking to Chairman
+0A:670C # Weird followup
+# Romance START - Library
+0A:425B
+0B:7E8F
+0A:4223
+0A:4242
+0A:677C
+0A:42BE
+0A:4431
+0A:67AA
+
+# VIP Room START
+0B:7BCB
+0D:420F
+0D:425C
+0D:428B
+0D:42A0
+0D:4359 # Ayumi & Conan
+0D:4392 # Ran
