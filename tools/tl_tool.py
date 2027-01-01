@@ -36,6 +36,25 @@ def split_word(word, room):
 
 TOK = re.compile(r'(\{[^}]*\}|\n|\f| )')
 
+PAGE_END = re.compile(r'\{PAGE\}|\{W\}|\{CLR\}|\{F7\}')
+
+def fix_choices(lines):
+    """The choice cursor is drawn at rows 2 and 3 of the box: the two option rows before {F7} must be rows 2-3 of
+    one box. If the question wrapped to several rows (or follows other rows on its page), end the row before the
+    question's last row with {PAGE}, so the last box is: question (1 row) / option 1 / option 2."""
+    out = list(lines)
+    for i, l in enumerate(out):
+        if '{F7}' not in l or i < 2: continue
+        head = l.split('{F7}')[0]
+        row = 0                                   # row of line i inside its box
+        for j in range(i - 1, -1, -1):
+            if PAGE_END.search(out[j]): break
+            row += 1
+        if '{F7}' in head: continue
+        if row % 3 != 2 and i >= 3 and not PAGE_END.search(out[i - 3]):
+            out[i - 3] += '{PAGE}'
+    return out
+
 def wrap(src):
     items = [x for x in TOK.split(src) if x != '']
     lines = ['']; width = [0]; row = [0]           # row index inside the page
@@ -72,7 +91,7 @@ def wrap(src):
     trailing_nl = src.endswith('\n')
     while len(lines) > 1 and lines[-1] == '': lines.pop()
     if trailing_nl: lines[-1] += '{NL}'          # keep a trailing newline (FD before FF) as in the JP
-    return lines
+    return fix_choices(lines)
 
 BANK_TITLE = {}
 def write_bank(bank, tl, outdir='../translation'):

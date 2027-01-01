@@ -27,9 +27,21 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   CORRECTION: F9 03 takes 1 arg (stored to $C92C). The first table said 0: data bytes at 0x0C29 desynchronised the linear
   disassembly and hid the CALL $0F3E at 0x0C2F. Lesson: disassemble every handler from its own entry address.
 - Text box: 12 glyphs x 3 rows (canvas tiles A0-C3; a 13th glyph overwrites the frame). Verified in game.
+  Drawing: 0x0BA7 -> 0x0EC2 copies the glyph's 16 bytes from the font to $C705 and queues a VBlank upload into the
+  cell's own canvas tile; cell from column $FFBC / row $FFBD (relevant for a future VWF: the box is a private bitmap).
 - The blinking ▼ arrow of a waiting page sits on row 3, cell 12: that glyph is visible half the time
   (JP does this 248 times) -> build WARNING, not error.
-- Choices: question row + option rows with a leading space (cursor column), then {F9 06}{F7}; {F7} restarts the box.
+- Choices (user report, Jan 2027): the box is [question][ option 1][ option 2]{F7}; the cursor is drawn at rows 2 and
+  3 of the box (column 1, hence the leading space). So the two option rows must be rows 2-3 of ONE box: {F7} must
+  come on the 3rd row of a box (row % 3 == 2). An English question wrapped to 2 rows pushed option 2 onto a new box,
+  with the cursor still on row 2 col 1. F7 (0x0AD9) sets $FFBA bit 4 (choice mode) and clears $FFBE (= choice result,
+  read by F9 08/09 conditional jumps, 0x0C5C). {F9 06} (handler 0x0C4E) only does XOR A / LDH ($FFBE),A, i.e. resets
+  the result to option 1: redundant before {F7}, which does the same; harmless. 8 choice messages in the game
+  (08:7C7A, 0A:4431, 0A:566F, 0A:60C5, 0D:7356 (empty question row), 0E:5F78, 0E:5FD0, 0F:4485).
+  Now: translate2.check() ERRORs when {F7} is not on row 3 of a box (0 false positives on all JP choices);
+  tl_tool.wrap() fixes it by ending the row before the question's last row with {PAGE}. Draft 8 shortened the 3
+  offending questions to one row: 0A:4431 "What to do?", 0A:566F "Who to ask?", 0A:60C5 "Investigate?".
+  Not yet seen on screen after the fix (no save state at a choice).
 - A trailing FD before FF matters: after a full 3-row page it starts a 4th row = an extra wait (minigame lines were
   shortened to 2 rows + newline, as in the JP). Written {NL} at the end of the last line in the translation files.
 
@@ -116,18 +128,19 @@ Translation: Claude drafts everything, the user refines while playing. See claud
   translate2.py self-test: all 571 messages JP -> template -> bytes identical.
 - `build_patch2.py [tdir] [rom] [ips]` (CONAN2_ROM = original): ERROR on row > 12 glyphs, unsupported character,
   control codes different from JP (FB/FC/F8/F9/F7 in order), changed leading prefix, mark-drawing codes, translating a
-  too-short message, message overlapping a pointer table; WARN on a 12-glyph row 3 before a wait. Then applies
-  nondialogue2 + gfxpatch + make_title. Writes ROM + IPS.
-- **Draft 7 = draft 5 text (567 / 571 messages translated; the other 4 have no text) + English title screen.**
-  0 errors, 0 warnings. This is the main line. The user now revises the .txt files directly (tl_bNN.py would overwrite).
+  too-short message, message overlapping a pointer table, choice options not on rows 2-3 of one box; WARN on a
+  12-glyph row 3 before a wait. Then applies nondialogue2 + gfxpatch + make_title. Writes ROM + IPS.
+- **Draft 8 = draft 5 text + 3 one-row choice questions (see Choices) + English title screen.** 567 / 571 translated
+  (the other 4 have no text), 0 errors, 0 warnings. Main line. The user now revises the .txt files directly
+  (tl_bNN.py would overwrite them).
 - Drafting: tools/tl_bNN.py hold the English as prose per message (control codes in place); tl_tool.py word-wraps it
   (12 glyphs/row, 11 on row 3 of a page; '\n' forced row; leading spaces kept for choice cursors and centred END lines;
-  trailing '\n' kept as {NL}); pyphen hyphenation for words longer than a row. Edit EITHER tl_bNN.py (rerun) OR the .txt.
+  trailing '\n' kept as {NL}; choice fix-up, see Choices); pyphen hyphenation for words longer than a row.
 - Honorifics: a variant with the JP honorifics kept (draft 6: tools/honor.py, claude/honorifics.md, English in
   tools/honorifics_variant/tl_bNN.py) was made and set aside by the user for a possible special edition, to be redone
   once the main text is final. The main line stays WITHOUT honorifics.
 - Playtest fixes so far: draft 4 - 0A:40B6 / 0D:40A2 / 0E:4094 しめい = "call on someone (to introduce themselves)", not
-  "name the culprit". Draft 5 - two notebook messages added (BUG 3).
+  "name the culprit". Draft 5 - two notebook messages added (BUG 3). Draft 8 - choice layout (user report).
 
 ## Translation memory (tm_report.py, Dec 2026)
 - Purpose: find JP text that occurs more than once so the English stays consistent (user request; design agreed first).
@@ -145,6 +158,18 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - First run on the draft 5 text: 2 should match (0A:5D4D / 0E:55DD "Wh-what's this", 0B:7E14 / 0D:6354 the
   Yamate-Saeki room), 31 consistent groups (largest: the "evidence not complete" line x17), 1 shared-pages set
   (0B:5562 / 55B5 ending ranks), 24 fuzzy families (accusation templates with the suspect's name changed, room names, ...).
+
+## VWF study (Dec 2026, no code yet, on hold)
+- Feasible: the box is already a private 12x3-tile canvas (see Text box). Needs: pixel cursor, shift+OR into 1-2 tiles,
+  RAM row buffer, 2-tile VBlank uploads, routine in an expansion bank with a bank-0 trampoline (~23 bytes free there).
+  Other font users (notebook lists, pause menu, tutorial list, choice cursor) stay fixed-width.
+- Measured on the draft 5 text (page breaks kept, rows re-wrapped greedily): with the CURRENT font (letters 6 px + 1)
+  9.7 -> 12.6 chars/row, rows -23%, boxes -20%; with a narrower font (avg ~5 px, i/l 2 px) rows -46%, boxes -40%.
+  So VWF pays off mainly together with a new narrower font (caps too).
+- Line splitting: same greedy wrap in pixels, one width table generated from the font art shared by ROM, wrapper,
+  validator and preview; 96 px/row, 88 px on row 3 before a wait, choice rows start at 8 px. Wrap offline (tools), not
+  at runtime. Tools needed: pixel-width build errors, re-wrap command with a marker for deliberate breaks, HTML preview.
+- Open decisions for the user: who designs the narrow font; re-wrap with break marker vs manual breaks + width check.
 
 ## Non-dialogue text (nondialogue2.py, gfxpatch.py)
 - Font-drawn strings (code converter 0x0E6F callers: 0x0BA7 dialogue, 0x1A3D/0x1ABD/0x3A4A/0x3BB2 notebook lists,
@@ -226,5 +251,7 @@ Translation: Claude drafts everything, the user refines while playing. See claud
 - User report (draft 3): same Conan-Kogoro dialogue shown twice after the first body. Not reproduced by the user in
   later playthroughs; not reproduced headless either.
 - Accusation scenes, CULPRIT header and culprit remark not yet seen on screen: need save states before each accusation.
+- Choice screens after the draft 8 fix not yet seen on screen (no save state at a choice).
 - Credits / staff roll not checked yet.
 - tm_report: possible later step "propagate" (copy a chosen English turn to its twins, then re-wrap) - not built.
+- VWF: on hold (see VWF study).

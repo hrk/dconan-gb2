@@ -118,7 +118,14 @@ def check(jp_toks, en_bytes, R_unused=None):
             if n > 12: errs.append('row of %d glyphs (max 12)' % n)
             elif n == 12 and row % 3 == 2 and c in (0xFE, 0xFF): warns.append('12th glyph on row 3 is under the blinking arrow')
             row = 0 if c == 0xFE else row + 1; n = 0
-        elif c in (0xFA, 0xF7): row = 0; n = 0
+        elif c == 0xF7:
+            # choice: the cursor is drawn at rows 2 and 3 of the box, so option 1 and option 2 (the two rows just
+            # before {F7}) must be rows 2-3 of one box, i.e. {F7} must come on the 3rd row of a box.
+            if row % 3 != 2:
+                errs.append('choice: option 2 is on row %d of its box, must be row 3 (the cursor sits on rows 2-3). '
+                            'Shorten the question to 1 row, or end the row before its last row with {PAGE}' % (row % 3 + 1))
+            row = 0; n = 0
+        elif c == 0xFA: row = 0; n = 0
     return errs, warns
 
 if __name__ == '__main__':

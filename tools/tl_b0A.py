@@ -162,7 +162,7 @@ TL = {
            "{FB 00}Odd how?{PAGE}"
            "{FB 31}As if she were frightened of something.{PAGE}"
            "{FB 00}…Frightened? What does that mean…?{PAGE}"
-           "Who should I ask?\n The kids\n Haibara{F9 06}{F7}",
+           "Who to ask?\n The kids\n Haibara{F9 06}{F7}",
 '0A:57C1': "{FB 00}Hey, Ayumi… ……{PAGE}"
            "{FB 08}Okay! Got it!{PAGE}"
            "{FB 0A}Yeah!{PAGE}"
@@ -229,7 +229,7 @@ TL = {
            "{FB 00}Hmm… They're all rich.{PAGE}"
            "{FB 2B}By the way, I hear the police will arrive soon.{PAGE}"
            "{FB 01}(Uh-oh! At this rate, Takashi will be blamed for the murder.)",
-'0A:60C5': "Investigate more?\n Yes\n No{F9 06}{F7}{FB 00}Let's go back to the armory again.{F9 0D 1D}",
+'0A:60C5': "Investigate?\n Yes\n No{F9 06}{F7}{FB 00}Let's go back to the armory again.{F9 0D 1D}",
 '0A:60F3': "{FB 1D}Ugh… I'm sorry, Junko… This is all my fault…{PAGE}"
            "{FB 00}(The chairman is crying…) Um… Mr. Chairman?{PAGE}"
            "{FB 1D}{F9 14 01 02}Hm?… Oh, you're Mr. Mouri's boy. What is it?{PAGE}"

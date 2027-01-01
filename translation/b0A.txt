@@ -1515,8 +1515,7 @@ something.{PAGE}
 {FB 00}…Frightened?
 What does
 that mean…?{PAGE}
-Who should I
-ask?
+Who to ask?
  The kids
  Haibara{F9 06}{F7}
 
@@ -2102,8 +2101,7 @@ murder.)
 # JP | 　する
 # JP | 　しない{F9 06}{F7}{FB 00}もういちど　ぶきこに
 # JP | もどってみるか{F9 0D 1D}
-Investigate
-more?
+Investigate?
  Yes
  No{F9 06}{F7}{FB 00}Let's go
 back to the
